@@ -1,0 +1,8 @@
+# Static site, no build step. The CDP prototype lives in /team and is also served at the site root.
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/"
+  to = "/team/index.html"
+  status = 200
