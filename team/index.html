@@ -6930,8 +6930,8 @@ function epLevel(){const scr=document.querySelector("#screen");if(!scr)return;co
  if(box.querySelector(".pxupb"))return;
  const se=t.seasons[last];const n0=+top.dataset.ep+1;const D=dates(t);const nm=UPT[S.id]||[];
  const items=D.map((d,i)=>{const w=when(d,t);const k=S.id+":"+(n0+i);const on=!!REM[k];
-  return `<div class="pxup"><span class="th" style="background-image:url(${t.art})"><i>${w.short}</i></span><span class="tx"><b>${n0+i}. ${esc(t.daily?"Episode "+(n0+i):(nm[i]||"Episode "+(n0+i)))}</b><span class="upg">${i===0?'<span class="upn">Next</span>':""}<span class="upd">${w.lab}</span></span></span><button type="button" class="rb" data-pxupr="${k}" aria-pressed="${on}" aria-label="Remind me about episode ${n0+i}">${on?CHK:BELL}</button></div>`}).join("");
- const srow=box.querySelector(".pxsrow");const html=`<div class="pxupb" data-k="${S.id}:${EP.sn}"><div class="h"><b>Coming up</b><span>Season ${se.n}</span></div>${items}</div>`;
+  return `<div class="pxup"><span class="th" style="background-image:url(${t.art})"><i>${w.short}</i></span><span class="tx"><b>${n0+i}. ${esc(t.daily?"Episode "+(n0+i):(nm[i]||"Episode "+(n0+i)))}</b><span class="upg"><span class="upd">${w.lab}</span></span></span><button type="button" class="rb" data-pxupr="${k}" aria-pressed="${on}" aria-label="Remind me about episode ${n0+i}">${on?CHK:BELL}</button></div>`}).join("");
+ const srow=box.querySelector(".pxsrow");const html=`<div class="pxupb" data-k="${S.id}:${EP.sn}"><div class="h"><b>Upcoming episodes</b><span>Season ${se.n}</span></div>${items}</div>`;
  srow?srow.insertAdjacentHTML("afterend",html):box.insertAdjacentHTML("afterbegin",html)}
 document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxupr]");if(!b)return;e.stopPropagation();const k=b.dataset.pxupr;REM[k]=!REM[k];b.setAttribute("aria-pressed",REM[k]);b.innerHTML=REM[k]?CHK:BELL;
  const n=k.split(":")[1];toast(REM[k]?`We'll remind you when episode ${n} is out`:"Reminder removed")},true);
