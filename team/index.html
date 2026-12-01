@@ -2168,7 +2168,7 @@ img{display:block;max-width:100%}
     <section class="stp">
       <div class="sth"><span class="sn">4</span><div><b>Page settings</b><small>Switches for the whole page</small></div></div>
       <div class="srow"><span>Promotion banners</span><div class="seg sm" role="group" aria-label="Promotion banners" id="pxBn"><button data-pxbn="1" aria-pressed="false">On</button><button data-pxbn="0" aria-pressed="true">Off</button></div></div>
-      <div class="srow"><span>Cast<small>Names open a page for each person</small></span><div class="seg sm" role="group" aria-label="Cast" id="pxCast"><button data-pxcast="photos" aria-pressed="true">Photos</button><button data-pxcast="names" aria-pressed="false">Names</button></div></div>
+      <div class="srow"><span>Cast<small>Names open a page for each person, or list them under the description</small></span><div class="seg sm" role="group" aria-label="Cast" id="pxCast"><button data-pxcast="photos" aria-pressed="true">Photos</button><button data-pxcast="names" aria-pressed="false">Names</button><button data-pxcast="desc" aria-pressed="false">Under description</button></div></div>
       <div class="srow"><span>Phone<small>Turn it sideways: the trailer goes full screen</small></span><div class="seg sm" role="group" aria-label="Phone orientation" id="pxOr"><button data-pxor="port" aria-pressed="true">Upright</button><button data-pxor="land" aria-pressed="false">Sideways</button></div></div>
       <div class="srow"><span>Next episode (TV)<small>Show-level tag, plus tags on the episode list</small></span><div class="seg sm" role="group" aria-label="Next episode tag" id="pxNx"><button data-pxnx="off" aria-pressed="true">Off</button><button data-pxnx="tag" aria-pressed="false">In tags</button><button data-pxnx="video" aria-pressed="false">On video</button><button data-pxnx="eps" aria-pressed="false">Episodes only</button></div></div>
       <div class="srow"><span>Upcoming release date<small>Where the date sits, and how big</small></span><div class="seg sm" role="group" aria-label="Upcoming release date" id="pxDv"><button data-pxdv="small" aria-pressed="true">Small</button><button data-pxdv="big" aria-pressed="false">Card</button><button data-pxdv="badge" aria-pressed="false">Poster tile</button><button data-pxdv="cal" aria-pressed="false">Calendar</button></div></div>
@@ -5679,6 +5679,13 @@ details.xp[open]>summary{margin-bottom:12px}
 /* details line: "+3 more" reads as a link */
 #screen .pxmeta .pxml2{cursor:pointer}
 #screen .pxmeta .pxml2 i{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.45)}
+
+/* ===== round 96: cast under the description ===== */
+#screen .pxcl{margin:10px 18px 0;font-size:14px;line-height:1.5;color:rgba(255,255,255,.62)}
+#screen .pxcl p+p{margin-top:2px}
+#screen .pxcl span{color:rgba(255,255,255,.5)}
+#screen .pxcl button{display:inline;padding:0;font:inherit;color:rgba(255,255,255,.88);font-weight:500}
+#screen .pxcl button:hover{text-decoration:underline;text-underline-offset:3px}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -6988,6 +6995,27 @@ const _render=window.render;window.render=function(){const r=_render.apply(this,
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;trim()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
 })();
 </script>
+<script>
+/* ===== Round 96: cast written under the description, no Cast tab ===== */
+(()=>{
+const AMB=()=>[1,11].includes(S.o);
+let CD=false,again=false;
+const CREW=/director|producer|writer|music|creator|showrunner/i;
+const ON=()=>CD&&AMB()&&T[S.id]&&T[S.id].c!=="live";
+function line(t){const c=(t.cast||[]).filter(x=>x&&x[1]);if(!c.length)return "";
+ const star=c.filter(x=>!CREW.test(x[2]||"")).slice(0,5),dir=c.filter(x=>/director/i.test(x[2]||""));
+ const nm=x=>`<button type="button" data-person="${esc(x[1])}">${esc(x[1])}</button>`;
+ return `<div class="pxcl">${star.length?`<p><span>Starring</span> ${star.map(nm).join(", ")}</p>`:""}${dir.length?`<p><span>Director</span> ${dir.map(nm).join(", ")}</p>`:""}</div>`}
+function apply(){const scr=document.querySelector("#screen");if(!scr)return;scr.querySelectorAll(".pxcl").forEach(x=>x.remove());if(!ON())return;
+ const t=T[S.id];const ci=(t.tabs||[]).indexOf("Cast");
+ if(ci>=0&&S.tab===ci&&!again){S.tab=0;again=true;try{render()}finally{again=false}return}
+ if(ci>=0)scr.querySelectorAll(`.tabs [data-tab="${ci}"]`).forEach(b=>b.remove());
+ const pg=scr.querySelector("#pg");const at=pg&&(pg.querySelector(":scope>#pxll")||pg.querySelector(":scope>#syn2"));if(at)at.insertAdjacentHTML("afterend",line(t))}
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};
+window.addEventListener("click",e=>{const c=e.target.closest("[data-pxcast]");if(c)CD=c.dataset.pxcast==="desc"},true);
+})();
+</script>
+
 
 
 
