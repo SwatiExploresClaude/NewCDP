@@ -2170,7 +2170,7 @@ img{display:block;max-width:100%}
       <div class="srow"><span>Promotion banners</span><div class="seg sm" role="group" aria-label="Promotion banners" id="pxBn"><button data-pxbn="1" aria-pressed="false">On</button><button data-pxbn="0" aria-pressed="true">Off</button></div></div>
       <div class="srow"><span>Cast<small>Names open a page for each person</small></span><div class="seg sm" role="group" aria-label="Cast" id="pxCast"><button data-pxcast="photos" aria-pressed="true">Photos</button><button data-pxcast="names" aria-pressed="false">Names</button></div></div>
       <div class="srow"><span>Upcoming release date<small>Where the date sits, and how big</small></span><div class="seg sm" role="group" aria-label="Upcoming release date" id="pxDv"><button data-pxdv="small" aria-pressed="true">Small</button><button data-pxdv="big" aria-pressed="false">Card</button><button data-pxdv="badge" aria-pressed="false">Poster tile</button><button data-pxdv="cal" aria-pressed="false">Calendar</button></div></div>
-      <div class="srow"><span>Languages<small>Pill on the video, or in the details line</small></span><div class="seg sm" role="group" aria-label="Languages" id="pxLv"><button data-pxlv="pill" aria-pressed="true">Video pill</button><button data-pxlv="meta" aria-pressed="false">Details line</button></div></div>
+      <div class="srow"><span>Languages<small>Pill on the video (audio only), or in the details line</small></span><div class="seg sm" role="group" aria-label="Languages" id="pxLv"><button data-pxlv="pill" aria-pressed="true">Pill + sheet</button><button data-pxlv="menu" aria-pressed="false">Pill + menu</button><button data-pxlv="meta" aria-pressed="false">Details line</button></div></div>
       <div class="srow"><span>More like this<small>Rails only, or a grid on top</small></span><div class="seg sm" role="group" aria-label="More like this layout" id="pxMlt"><button data-pxmlt="rails" aria-pressed="true">Rails</button><button data-pxmlt="hybrid" aria-pressed="false">Grid + rails</button></div></div>
       <div class="srow"><span>Profile name<small id="profNote">Comments post straight away.</small></span><div class="seg sm" role="group" aria-label="Profile name" id="prof"><button data-p="1" aria-pressed="true">Created</button><button data-p="0" aria-pressed="false">Not yet</button></div></div>
       <div hidden><div class="seg" id="bsSeg"><button data-bs="rails" aria-pressed="true">Rails</button></div></div>
@@ -5490,6 +5490,18 @@ details.xp[open]>summary{margin-bottom:12px}
 #screen.pxlgA .media .pxlg{display:none!important}
 #screen .pxmeta .pxml2{flex:none;display:inline;font:inherit;color:inherit;white-space:nowrap}
 #screen .pxmeta .pxml2 i{margin-left:3px;font-style:normal;font-weight:600;color:#fff}
+/* pill menu: audio only, opens above the pill on the video */
+#screen .pxamenu{position:absolute;z-index:62;min-width:190px;max-height:360px;overflow-y:auto;scrollbar-width:none;padding:6px;border-radius:16px;background:rgba(28,26,26,.78);-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 14px 30px rgba(0,0,0,.4);opacity:0;transform:translateY(-6px) scale(.97);transform-origin:left top;transition:opacity .18s,transform .22s cubic-bezier(.3,1.2,.5,1)}
+#screen .pxamenu::-webkit-scrollbar{display:none}
+#screen .pxamenu.show{opacity:1;transform:none}
+#screen .pxamenu .hd{padding:6px 10px 4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+#screen .pxamenu button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:36px;padding:0 10px;border-radius:10px;font-size:14px;font-weight:500;color:#fff;text-align:left}
+#screen .pxamenu button:hover{background:rgba(255,255,255,.08)}
+#screen .pxamenu button small{margin-left:6px;font-size:11.5px;color:rgba(255,255,255,.5)}
+#screen .pxamenu button svg{width:16px;height:16px;opacity:0}
+#screen .pxamenu button[aria-checked="true"]{background:rgba(255,255,255,.12);font-weight:650}
+#screen .pxamenu button[aria-checked="true"] svg{opacity:1}
+#screen .pxamenu svg,#screen .pxamenu *{position:static}
 
 /* ===== round 90: big release date ===== */
 .pxdate{display:flex;flex-direction:column;align-items:center;margin:22px 18px 0;padding:18px 16px 16px;border-radius:22px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 12px 30px rgba(0,0,0,.25)}
@@ -6625,6 +6637,18 @@ function chip(){const m=document.querySelector("#screen .pxmeta");if(!m)return;m
  if(LV!=="meta"||!AMB())return;const t=T[S.id];if(!t||t.c==="live")return;const L=langsOf(S.id);if(!L.length)return;
  const sp=[...m.children].filter(x=>x.tagName==="SPAN"&&!x.classList.contains("pxml"));const g=sp[sp.length-1];if(g&&sp.length>3)g.textContent=g.textContent.split(",")[0];(g&&sp.length>3?g:m).insertAdjacentHTML(g&&sp.length>3?"beforebegin":"beforeend",`<span class="pxml2" role="button" tabindex="0" data-pxml2 aria-label="Audio in ${esc(L[0])} and ${L.length-1} more languages">${esc(L[0])}${L.length>1?`<i>+${L.length-1} more</i>`:""}</span>`)}
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);chip();return r};
+/* "Pill menu": the pill opens a small audio menu on the video itself */
+const CK='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+function closeMenu(){const m=document.querySelector("#screen .pxamenu");if(!m)return;m.classList.remove("show");const p=document.querySelector("#screen .media .pxlg");p&&p.setAttribute("aria-expanded","false");setTimeout(()=>m.remove(),200)}
+function openMenu(pill){const scr=document.querySelector("#screen");if(!scr)return;const L=langsOf(S.id),cur=lab();
+ scr.insertAdjacentHTML("beforeend",`<div class="pxamenu" role="menu" aria-label="Audio language"><div class="hd">Audio</div>${L.map((l,i)=>`<button type="button" role="menuitemradio" data-pxa="${esc(l)}" aria-checked="${l===cur}" aria-pressed="${l===cur}"><span>${esc(l)}${i===0?"<small>Original</small>":""}</span>${CK}</button>`).join("")}</div>`);
+ pill.setAttribute("aria-expanded","true");const m=scr.querySelector(".pxamenu");const sr=scr.getBoundingClientRect(),pr=pill.getBoundingClientRect(),k=sr.width/scr.offsetWidth;
+ m.style.left=((pr.left-sr.left)/k)+"px";m.style.top=((pr.bottom-sr.top)/k+8)+"px";requestAnimationFrame(()=>m.classList.add("show"));
+ const pg=document.querySelector("#screen #pg");pg&&pg.addEventListener("scroll",closeMenu,{once:true})}
+window.addEventListener("click",e=>{if(LV!=="menu"||!AMB())return;
+ const pill=e.target.closest("#screen .media [data-pxlg]");if(pill){e.stopImmediatePropagation();e.preventDefault();document.querySelector("#screen .pxamenu")?closeMenu():openMenu(pill);return}
+ const it=e.target.closest("#screen .pxamenu [data-pxa]");if(it){const v=it.dataset.pxa;document.querySelectorAll("#screen .pxamenu [data-pxa]").forEach(x=>x.setAttribute("aria-checked",x===it));setTimeout(()=>{const s=document.querySelector("#screen .media .pxlg span");if(s)s.textContent=v;closeMenu()},220);return}
+ if(!e.target.closest("#screen .pxamenu"))closeMenu()},true);
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-pxlv]");if(b){LV=b.dataset.pxlv;document.querySelectorAll("[data-pxlv]").forEach(x=>x.setAttribute("aria-pressed",x===b));if(!AMB()){const o=document.querySelector('#opts [data-o="1"]');if(o)o.click()}else render();return}
  if(e.target.closest("#screen [data-pxml2]")){e.stopPropagation();const p=document.querySelector("#screen .media .pxlg");if(p)p.click();return}
