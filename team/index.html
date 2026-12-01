@@ -2170,7 +2170,7 @@ img{display:block;max-width:100%}
       <div class="srow"><span>Promotion banners</span><div class="seg sm" role="group" aria-label="Promotion banners" id="pxBn"><button data-pxbn="1" aria-pressed="false">On</button><button data-pxbn="0" aria-pressed="true">Off</button></div></div>
       <div class="srow"><span>Cast<small>Names open a page for each person</small></span><div class="seg sm" role="group" aria-label="Cast" id="pxCast"><button data-pxcast="photos" aria-pressed="true">Photos</button><button data-pxcast="names" aria-pressed="false">Names</button></div></div>
       <div class="srow"><span>Phone<small>Turn it sideways: the trailer goes full screen</small></span><div class="seg sm" role="group" aria-label="Phone orientation" id="pxOr"><button data-pxor="port" aria-pressed="true">Upright</button><button data-pxor="land" aria-pressed="false">Sideways</button></div></div>
-      <div class="srow"><span>Next episode (TV)<small>A show-level tag for the upcoming episode</small></span><div class="seg sm" role="group" aria-label="Next episode tag" id="pxNx"><button data-pxnx="off" aria-pressed="true">Off</button><button data-pxnx="tag" aria-pressed="false">In tags</button><button data-pxnx="video" aria-pressed="false">On video</button></div></div>
+      <div class="srow"><span>Next episode (TV)<small>Show-level tag, plus tags on the episode list</small></span><div class="seg sm" role="group" aria-label="Next episode tag" id="pxNx"><button data-pxnx="off" aria-pressed="true">Off</button><button data-pxnx="tag" aria-pressed="false">In tags</button><button data-pxnx="video" aria-pressed="false">On video</button><button data-pxnx="eps" aria-pressed="false">Episodes only</button></div></div>
       <div class="srow"><span>Upcoming release date<small>Where the date sits, and how big</small></span><div class="seg sm" role="group" aria-label="Upcoming release date" id="pxDv"><button data-pxdv="small" aria-pressed="true">Small</button><button data-pxdv="big" aria-pressed="false">Card</button><button data-pxdv="badge" aria-pressed="false">Poster tile</button><button data-pxdv="cal" aria-pressed="false">Calendar</button></div></div>
       <div class="srow"><span>Languages<small>Pill on the video (audio only), or in the details line</small></span><div class="seg sm" role="group" aria-label="Languages" id="pxLv"><button data-pxlv="pill" aria-pressed="true">Pill + sheet</button><button data-pxlv="menu" aria-pressed="false">Pill + menu</button><button data-pxlv="meta" aria-pressed="false">Details line</button></div></div>
       <div class="srow"><span>More like this<small>Rails only, or a grid on top</small></span><div class="seg sm" role="group" aria-label="More like this layout" id="pxMlt"><button data-pxmlt="rails" aria-pressed="true">Rails</button><button data-pxmlt="hybrid" aria-pressed="false">Grid + rails</button></div></div>
@@ -5629,6 +5629,25 @@ details.xp[open]>summary{margin-bottom:12px}
 #screen .pfr .pxnx svg{width:15px;height:15px;flex:none;color:#9FE3DC}
 #screen #pg>.media .pxnxv{position:absolute;left:58px;top:14px;z-index:5;display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 10px;border-radius:15px;background:rgba(20,20,22,.45);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:12.5px;font-weight:650;color:#fff;white-space:nowrap}
 #screen #pg>.media .pxnxv i{width:7px;height:7px;border-radius:50%;background:#5FE0C8;box-shadow:0 0 0 3px rgba(95,224,200,.25)}
+/* episode level */
+#screen .er2 .m .pxnew{display:inline-flex;align-items:center;height:17px;padding:0 6px;margin-right:6px;border-radius:4px;background:#fff;color:#111;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.pxupb{margin:16px 0 6px;padding:12px;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.pxupb .h{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 4px}
+.pxupb .h b{font-size:15px;font-weight:700}
+.pxupb .h span{font-size:12px;color:rgba(255,255,255,.5)}
+.pxup{display:flex;align-items:center;gap:12px;padding:8px 0}
+.pxup+.pxup{border-top:1px solid rgba(255,255,255,.06)}
+.pxup .th{position:relative;flex:none;width:96px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background-size:cover;background-position:center}
+.pxup .th::after{content:"";position:absolute;inset:0;background:rgba(10,10,12,.55);-webkit-backdrop-filter:blur(3px) grayscale(.4);backdrop-filter:blur(3px) grayscale(.4)}
+.pxup .th i{position:absolute;inset:0;z-index:1;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:#fff;text-align:center;padding:0 4px}
+.pxup .tx{flex:1;min-width:0}
+.pxup b{display:block;font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pxup .upg{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}
+.pxup .upn{height:18px;padding:0 6px;border-radius:4px;display:inline-flex;align-items:center;background:rgba(95,224,200,.16);color:#7FE6D6;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.pxup .upd{font-size:12.5px;color:rgba(255,255,255,.65)}
+.pxup .rb{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff}
+.pxup .rb svg{width:18px;height:18px}
+.pxup .rb[aria-pressed="true"]{background:#fff;color:#111}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -6864,11 +6883,38 @@ function next(t){const ss=t.seasons||[];const s=ss[ss.length-1];if(!s)return nul
  if(t.daily)return {short:"New episode tonight",long:`Episode ${n} tonight, 8:30 PM`};
  const d=DAY[S.id]||["Fri","Friday","12 AM"];const ms=parseInt(t.meta[1])||s.n;return {short:`New episode ${d[0]}`,long:`${ms===s.n?`S${s.n} E${n}`:"New episode"} out ${d[1]}, ${d[2]}`}}
 function apply(){const scr=document.querySelector("#screen");if(!scr)return;scr.querySelectorAll(".pxnx,.pxnxv").forEach(x=>x.remove());
- const t=T[S.id];if(NX==="off"||!AMB()||!t||t.c!=="tv")return;const x=next(t);if(!x)return;
+ const t=T[S.id];if(NX==="off"||NX==="eps"||!AMB()||!t||t.c!=="tv")return;const x=next(t);if(!x)return;
  if(NX==="tag"){const r=scr.querySelector("#pg .pfr");if(!r)return;const f=r.querySelector(".pxt");const h=`<span class="pxt pxnx">${CAL}${x.short}</span>`;f?f.insertAdjacentHTML("afterend",h):r.insertAdjacentHTML("afterbegin",h);
   let g=0;while(r.scrollWidth>r.clientWidth+1&&g++<4){const ts=[...r.querySelectorAll(".pxt:not(.pxnx)")];if(ts.length<2)break;ts[ts.length-1].remove()}}
  if(NX==="video"){const m=scr.querySelector("#pg>.media");if(m)m.insertAdjacentHTML("beforeend",`<span class="pxnxv"><i></i>${x.long}</span>`)}}
-const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};
+/* ---------- episode level: NEW on the latest episode, "Coming up" with dated tags ---------- */
+const WD=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const BELL='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+const CHK='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const UPT={tlou:["The Bridge","Lantern Light"],panchayat:["Chunav","Nayi Subah"],farzi:["Episode 9","Episode 10"],stranger:["The Rightside Up","Chapter Nine"]};
+const REM={};
+function dates(t){const today=new Date();today.setHours(0,0,0,0);const out=[];
+ if(t.daily){for(let i=0;i<2;i++){const d=new Date(today);d.setDate(d.getDate()+i);out.push(d)}return out}
+ const dn=(DAY[S.id]||["Fri","Friday"])[1];const wd=WD.indexOf(dn);const d=new Date(today);let k=(wd-d.getDay()+7)%7;if(k===0)k=7;d.setDate(d.getDate()+k);out.push(new Date(d));d.setDate(d.getDate()+7);out.push(new Date(d));return out}
+function when(d,t){const today=new Date();today.setHours(0,0,0,0);const n=Math.round((d-today)/864e5);const tm=t.daily?"8:30 PM":(DAY[S.id]||[0,0,"12 AM"])[2];
+ const lab=n===0?"Tonight":n===1?"Tomorrow":n<7?WD[d.getDay()]:`${WD[d.getDay()].slice(0,3)}, ${d.getDate()} ${MO[d.getMonth()]}`;return {lab:`${lab} · ${tm}`,short:n===0?"Tonight":n===1?"Tomorrow":n<7?"This "+WD[d.getDay()].slice(0,3):`${d.getDate()} ${MO[d.getMonth()]}`}}
+function epLevel(){const scr=document.querySelector("#screen");if(!scr)return;const box=scr.querySelector("#eps");
+ const t=T[S.id];const on=NX!=="off"&&AMB()&&t&&t.c==="tv"&&box;
+ scr.querySelectorAll(".pxupb").forEach(x=>{if(!on||x.dataset.k!==S.id+":"+EP.sn)x.remove()});scr.querySelectorAll(".pxnew").forEach(x=>{if(!on)x.remove()});if(!on)return;
+ const last=t.seasons.length-1;if(EP.sn!==last){box.querySelectorAll(".pxnew").forEach(x=>x.remove());return}
+ const rows=[...box.querySelectorAll(":scope>.er2")];if(!rows.length)return;
+ const top=rows.reduce((a,r)=>(+r.dataset.ep>+a.dataset.ep?r:a),rows[0]);
+ rows.forEach(r=>{const has=r.querySelector(".pxnew");if(r===top&&!has){const m=r.querySelector(".m");m&&m.insertAdjacentHTML("afterbegin",'<span class="pxnew">New</span>')}else if(r!==top&&has)has.remove()});
+ if(box.querySelector(".pxupb"))return;
+ const se=t.seasons[last];const n0=+top.dataset.ep+1;const D=dates(t);const nm=UPT[S.id]||[];
+ const items=D.map((d,i)=>{const w=when(d,t);const k=S.id+":"+(n0+i);const on=!!REM[k];
+  return `<div class="pxup"><span class="th" style="background-image:url(${t.art})"><i>${w.short}</i></span><span class="tx"><b>${n0+i}. ${esc(t.daily?"Episode "+(n0+i):(nm[i]||"Episode "+(n0+i)))}</b><span class="upg">${i===0?'<span class="upn">Next</span>':""}<span class="upd">${w.lab}</span></span></span><button type="button" class="rb" data-pxupr="${k}" aria-pressed="${on}" aria-label="Remind me about episode ${n0+i}">${on?CHK:BELL}</button></div>`}).join("");
+ const srow=box.querySelector(".pxsrow");const html=`<div class="pxupb" data-k="${S.id}:${EP.sn}"><div class="h"><b>Coming up</b><span>Season ${se.n}</span></div>${items}</div>`;
+ srow?srow.insertAdjacentHTML("afterend",html):box.insertAdjacentHTML("afterbegin",html)}
+document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxupr]");if(!b)return;e.stopPropagation();const k=b.dataset.pxupr;REM[k]=!REM[k];b.setAttribute("aria-pressed",REM[k]);b.innerHTML=REM[k]?CHK:BELL;
+ const n=k.split(":")[1];toast(REM[k]?`We'll remind you when episode ${n} is out`:"Reminder removed")},true);
+let mo=null,qd=0;function watch(){const s=document.querySelector("#scaler");if(!s||mo)return;mo=new MutationObserver(()=>{if(qd)return;qd=requestAnimationFrame(()=>{qd=0;epLevel()})});mo.observe(s,{childList:true,subtree:true})}
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();watch();epLevel();return r};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pxnx]");if(!b)return;NX=b.dataset.pxnx;document.querySelectorAll("[data-pxnx]").forEach(x=>x.setAttribute("aria-pressed",x===b));
  if(!AMB()){const o=document.querySelector('#opts [data-o="1"]');if(o)o.click()}
  if(NX!=="off"&&S.c!=="tv"){const c=document.querySelector('#cases [data-c="tv"]');if(c){c.click();return}}render()},true);
