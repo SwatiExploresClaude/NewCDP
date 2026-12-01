@@ -2170,6 +2170,7 @@ img{display:block;max-width:100%}
       <div class="srow"><span>Promotion banners</span><div class="seg sm" role="group" aria-label="Promotion banners" id="pxBn"><button data-pxbn="1" aria-pressed="false">On</button><button data-pxbn="0" aria-pressed="true">Off</button></div></div>
       <div class="srow"><span>Cast<small>Names open a page for each person</small></span><div class="seg sm" role="group" aria-label="Cast" id="pxCast"><button data-pxcast="photos" aria-pressed="true">Photos</button><button data-pxcast="names" aria-pressed="false">Names</button></div></div>
       <div class="srow"><span>Phone<small>Turn it sideways: the trailer goes full screen</small></span><div class="seg sm" role="group" aria-label="Phone orientation" id="pxOr"><button data-pxor="port" aria-pressed="true">Upright</button><button data-pxor="land" aria-pressed="false">Sideways</button></div></div>
+      <div class="srow"><span>Next episode (TV)<small>A show-level tag for the upcoming episode</small></span><div class="seg sm" role="group" aria-label="Next episode tag" id="pxNx"><button data-pxnx="off" aria-pressed="true">Off</button><button data-pxnx="tag" aria-pressed="false">In tags</button><button data-pxnx="video" aria-pressed="false">On video</button></div></div>
       <div class="srow"><span>Upcoming release date<small>Where the date sits, and how big</small></span><div class="seg sm" role="group" aria-label="Upcoming release date" id="pxDv"><button data-pxdv="small" aria-pressed="true">Small</button><button data-pxdv="big" aria-pressed="false">Card</button><button data-pxdv="badge" aria-pressed="false">Poster tile</button><button data-pxdv="cal" aria-pressed="false">Calendar</button></div></div>
       <div class="srow"><span>Languages<small>Pill on the video (audio only), or in the details line</small></span><div class="seg sm" role="group" aria-label="Languages" id="pxLv"><button data-pxlv="pill" aria-pressed="true">Pill + sheet</button><button data-pxlv="menu" aria-pressed="false">Pill + menu</button><button data-pxlv="meta" aria-pressed="false">Details line</button></div></div>
       <div class="srow"><span>More like this<small>Rails only, or a grid on top</small></span><div class="seg sm" role="group" aria-label="More like this layout" id="pxMlt"><button data-pxmlt="rails" aria-pressed="true">Rails</button><button data-pxmlt="hybrid" aria-pressed="false">Grid + rails</button></div></div>
@@ -5583,14 +5584,11 @@ details.xp[open]>summary{margin-bottom:12px}
 #screen.pxsoonon .pxnote{display:none!important}
 
 /* ===== round 92: landscape full screen ===== */
-.device.pxland{width:876px!important;height:417px!important}
-.device.pxland::before{left:180px!important;top:-3px!important;width:64px!important;height:4px!important;box-shadow:84px 0 0 #2a2a2e!important}
-.device.pxland::after{right:auto!important;left:230px!important;top:auto!important;bottom:-3px!important;width:96px!important;height:4px!important}
-.device.pxland .screen{width:852px!important;height:393px!important}
-.device.pxland .island{top:50%!important;left:12px!important;transform:translateY(-50%)!important;width:35px!important;height:122px!important}
-.device.pxland .sbar{display:none!important}
-.device.pxland .homebar{z-index:120!important;background:rgba(255,255,255,.6)!important}
-.device.pxland .screen>*:not(.pxfull):not(.island):not(.homebar){visibility:hidden}
+.device.pxland{transform-origin:50% 50%}
+.device.pxland .sbar,.device.pxland .homebar{opacity:0;transition:opacity .3s}
+.pxfsbg{position:absolute;inset:0;z-index:105;background:#000;opacity:0;pointer-events:none;font-style:normal}
+.device.pxland .pxfull:not(.fixed){position:absolute;inset:auto;transform-origin:50% 50%;overflow:hidden}
+.pxfull .hb{position:absolute;left:50%;bottom:7px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:rgba(255,255,255,.55);pointer-events:none}
 /* the player */
 .pxfull{position:absolute;inset:0;z-index:110;background:#000;color:#fff;overflow:hidden;cursor:pointer;animation:fi .3s}
 .pxfull.fixed{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:2147483000}
@@ -5622,6 +5620,14 @@ details.xp[open]>summary{margin-bottom:12px}
 /* full-screen button on the trailer, next to mute */
 .screen.amb:not(.lvp):not(.pxsoonon) #pg>.media .fsb{display:grid!important;right:54px!important;bottom:10px!important;width:34px!important;height:34px!important;font-size:15px!important;border-radius:50%;background:rgba(20,20,22,.42)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:0!important}
 .screen.amb #pg>.media .fsb svg{width:16px;height:16px}
+.device.pxland .pxfull:not(.fixed){animation:none}
+#screen.pxfson #pg>.media video,#screen.pxfson #pg>.media>img{visibility:hidden}
+
+/* ===== round 93: next-episode tag (TV) ===== */
+#screen .pfr .pxnx{color:#9FE3DC!important}
+#screen .pfr .pxnx svg{width:15px;height:15px;flex:none;color:#9FE3DC}
+#screen #pg>.media .pxnxv{position:absolute;left:58px;top:14px;z-index:5;display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 10px;border-radius:15px;background:rgba(20,20,22,.45);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:12.5px;font-weight:650;color:#fff;white-space:nowrap}
+#screen #pg>.media .pxnxv i{width:7px;height:7px;border-radius:50%;background:#5FE0C8;box-shadow:0 0 0 3px rgba(95,224,200,.25)}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -6761,28 +6767,59 @@ function playerHTML(fixed){const t=T[S.id];const v=inline();const img=document.q
   <div class="tb"><button type="button" data-fsx aria-label="Exit full screen">${I.back}</button><span class="tt"><b>${esc(t.name)}</b><small>${src?"Trailer":"Coming soon"}</small></span>${lang?`<span class="lg">${esc(lang)}</span>`:""}</div>
   ${src?`<div class="mc"><button type="button" data-fsk="-10" aria-label="Back 10 seconds">${I.b10}</button><button type="button" class="pp" data-fspp aria-label="Pause">${I.pause}</button><button type="button" data-fsk="10" aria-label="Forward 10 seconds">${I.f10}</button></div>
   <div class="bb"><span class="tm" data-fscur>0:00</span><span class="sk" data-fssk><i></i></span><span class="tm" data-fsdur>0:00</span><button type="button" data-fsm aria-label="${v&&v.muted?"Unmute":"Mute"}">${v&&v.muted?I.mute:I.vol}</button><button type="button" data-fsx aria-label="Exit full screen">${I.shrink}</button></div>`:""}
+  ${fixed?"":'<span class="hb"></span>'}
  </div>`}
 function wire(el){const v=el.querySelector("video"),src=inline();if(!v)return;
  v.addEventListener("loadedmetadata",()=>{try{v.currentTime=src?src.currentTime:0}catch(e){}v.play().catch(()=>{})},{once:true});
  v.addEventListener("timeupdate",()=>{const c=el.querySelector("[data-fscur]"),d=el.querySelector("[data-fsdur]"),i=el.querySelector("[data-fssk] i");if(c)c.textContent=mmss(v.currentTime);if(d)d.textContent=mmss(v.duration);if(i&&v.duration)i.style.width=(v.currentTime/v.duration*100)+"%"});
- if(src)src.pause();poke(el)}
+ if(src)src.pause();if(el.classList.contains("fixed"))poke(el)}
 function poke(el){el.classList.add("ui");clearTimeout(hideT);hideT=setTimeout(()=>{const v=el.querySelector("video");if(v&&!v.paused)el.classList.remove("ui")},3000)}
 function handBack(el){const v=el&&el.querySelector("video"),src=inline();if(v&&src){try{src.currentTime=v.currentTime}catch(e){}src.muted=v.muted;src.play().catch(()=>{})}}
-/* the mock phone turns on its side */
-function enter(){if(LAND)return;if(!AMB()){const o=document.querySelector('#opts [data-o="1"]');if(o)o.click()}
- const scr=document.querySelector("#screen"),dev=scr&&scr.closest(".device");if(!scr||!dev)return;LAND=true;
+/* the mock phone turns on its side: the device rotates, the trailer swings round to fill it */
+const RM=matchMedia("(prefers-reduced-motion: reduce)");
+const DUR=()=>RM.matches?1:720, EASE="cubic-bezier(.55,0,.2,1)";
+const SW=393,SH=852,DW=417,DH=876;
+let busy=false;
+function scaleK(w,h){const st=document.querySelector("#stage");const narrow=innerWidth<=900,aw=st.clientWidth-(narrow?32:64),ah=narrow?Math.min(innerHeight*.9,h):st.clientHeight-56;return Math.max(.3,Math.min(1,aw/w,ah/h))}
+const ROT=`translate(${(DH-DW)/2}px,${-(DH-DW)/2}px) rotate(-90deg)`;
+const FULL={left:(SW-SH)/2+"px",top:(SH-SW)/2+"px",width:SH+"px",height:SW+"px",transform:"rotate(90deg)",borderRadius:"0px"};
+function boxOf(scr){const m=scr.querySelector("#pg>.media");if(!m)return {left:"18px",top:"110px",width:(SW-36)+"px",height:((SW-36)*9/16)+"px",transform:"rotate(0deg)",borderRadius:"14px"};
+ const a=scr.getBoundingClientRect(),b=m.getBoundingClientRect(),k=a.width/SW;
+ return {left:(b.left-a.left)/k+"px",top:(b.top-a.top)/k+"px",width:b.width/k+"px",height:b.height/k+"px",transform:"rotate(0deg)",borderRadius:getComputedStyle(m).borderTopLeftRadius||"14px"}}
+function setBox(el,b){Object.assign(el.style,b)}
+function enter(instant){if(LAND||busy)return;if(!AMB()){const o=document.querySelector('#opts [data-o="1"]');if(o)o.click()}
+ const scr=document.querySelector("#screen"),dev=scr&&scr.closest(".device"),f=document.querySelector("#fit"),sc=document.querySelector("#scaler");if(!scr||!dev||!f||!sc)return;
  if(window.setView&&scr.classList.contains("discuss"))setView("watch");
  document.querySelectorAll("#screen .pxamenu,#screen #pxls,#screen #pxrm").forEach(x=>x.remove());
- dev.classList.add("pxland");scr.insertAdjacentHTML("beforeend",playerHTML(false));wire(scr.querySelector(".pxfull"));fitL();sync()}
-function exit(){if(!LAND)return;LAND=false;const scr=document.querySelector("#screen");const el=scr&&scr.querySelector(".pxfull:not(.fixed)");handBack(el);el&&el.remove();
- const dev=scr&&scr.closest(".device");dev&&dev.classList.remove("pxland");if(typeof fit==="function")fit();sync()}
+ LAND=true;sync();
+ const from=boxOf(scr);
+ scr.insertAdjacentHTML("beforeend",`<i class="pxfsbg"></i>`+playerHTML(false));const el=scr.querySelector(".pxfull:not(.fixed)"),bg=scr.querySelector(".pxfsbg");
+ el.classList.remove("ui");setBox(el,from);wire(el);scr.classList.add("pxfson");
+ const k0=scaleK(DW,DH),k1=scaleK(DH,DW),d=instant?1:DUR();
+ dev.classList.add("pxland");
+ if(instant){dev.style.transform=ROT;f.style.width=DH*k1+"px";f.style.height=DW*k1+"px";sc.style.transform=`scale(${k1})`;setBox(el,FULL);bg.style.opacity=1;poke(el);return}
+ busy=true;
+ dev.animate([{transform:"none"},{transform:ROT}],{duration:d,easing:EASE,fill:"forwards"});
+ f.animate([{width:DW*k0+"px",height:DH*k0+"px"},{width:DH*k1+"px",height:DW*k1+"px"}],{duration:d,easing:EASE,fill:"forwards"});
+ sc.animate([{transform:`scale(${k0})`},{transform:`scale(${k1})`}],{duration:d,easing:EASE,fill:"forwards"});
+ bg.animate([{opacity:0},{opacity:1}],{duration:d*.7,delay:d*.15,easing:"ease-out",fill:"forwards"});
+ const a=el.animate([from,FULL],{duration:d,easing:EASE,fill:"forwards"});
+ a.finished.then(()=>{dev.getAnimations().forEach(x=>{x.commitStyles();x.cancel()});[f,sc,bg,el].forEach(n=>n.getAnimations().forEach(x=>{x.commitStyles();x.cancel()}));busy=false;poke(el)})}
+function exit(instant){if(!LAND||busy)return;const scr=document.querySelector("#screen"),dev=scr&&scr.closest(".device"),f=document.querySelector("#fit"),sc=document.querySelector("#scaler");
+ const el=scr&&scr.querySelector(".pxfull:not(.fixed)"),bg=scr&&scr.querySelector(".pxfsbg");LAND=false;sync();handBack(el);
+ const done=()=>{el&&el.remove();bg&&bg.remove();scr&&scr.classList.remove("pxfson");if(dev){dev.classList.remove("pxland");dev.style.transform=""}if(typeof fit==="function")fit();busy=false};
+ if(instant||!dev||!el){done();return}
+ busy=true;el.classList.remove("ui");const to=boxOf(scr),d=DUR(),k0=scaleK(DH,DW),k1=scaleK(DW,DH);
+ el.animate([Object.assign({},FULL,{opacity:1}),Object.assign({},to,{opacity:1})],{duration:d,easing:EASE,fill:"forwards"});setTimeout(()=>{scr.classList.remove("pxfson");el.animate([{opacity:1},{opacity:0}],{duration:160,fill:"forwards"})},d);
+ bg.animate([{opacity:1},{opacity:0}],{duration:d*.7,delay:d*.15,easing:"ease-in",fill:"forwards"});
+ f.animate([{width:DH*k0+"px",height:DW*k0+"px"},{width:DW*k1+"px",height:DH*k1+"px"}],{duration:d,easing:EASE,fill:"forwards"});
+ sc.animate([{transform:`scale(${k0})`},{transform:`scale(${k1})`}],{duration:d,easing:EASE,fill:"forwards"});
+ const a=dev.animate([{transform:ROT},{transform:"none"}],{duration:d,easing:EASE,fill:"forwards"});
+ a.finished.then(()=>new Promise(r=>setTimeout(r,170))).then(()=>{[dev,f,sc].forEach(n=>n.getAnimations().forEach(x=>x.cancel()));f.style.width="";f.style.height="";done()})}
 function sync(){document.querySelectorAll("[data-pxor]").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.pxor==="land")===LAND))}
-function fitL(){if(!LAND)return;const st=document.querySelector("#stage"),f=document.querySelector("#fit"),sc=document.querySelector("#scaler");if(!st||!f||!sc)return;
- const w=876,h=417,narrow=innerWidth<=900,aw=st.clientWidth-(narrow?32:64),ah=narrow?Math.min(innerHeight*.9,h):st.clientHeight-56;
- const k=Math.max(.3,Math.min(1,aw/w,ah/h));sc.style.transform=`scale(${k})`;f.style.width=w*k+"px";f.style.height=h*k+"px"}
+function fitL(){if(!LAND||busy)return;const f=document.querySelector("#fit"),sc=document.querySelector("#scaler");if(!f||!sc)return;const k=scaleK(DH,DW);sc.style.transform=`scale(${k})`;f.style.width=DH*k+"px";f.style.height=DW*k+"px"}
 addEventListener("resize",()=>setTimeout(fitL,0));if(window.ResizeObserver){const st=document.getElementById("stage");st&&new ResizeObserver(()=>setTimeout(fitL,0)).observe(st)}
-const _render=window.render;window.render=function(){const was=LAND;if(was){const el=document.querySelector("#screen .pxfull:not(.fixed)");handBack(el)}LAND=false;const d=document.querySelector(".device.pxland");d&&d.classList.remove("pxland");
- const r=_render.apply(this,arguments);if(was)setTimeout(enter,60);return r};
+const _render=window.render;window.render=function(){const was=LAND;if(was)exit(true);const r=_render.apply(this,arguments);if(was)setTimeout(()=>enter(true),60);return r};
 /* a real phone turned sideways */
 const mq=matchMedia("(orientation: landscape) and (pointer: coarse) and (max-height: 540px)");
 function real(){const on=mq.matches&&AMB();let el=document.querySelector("body>.pxfull.fixed");
@@ -6803,6 +6840,28 @@ document.addEventListener("click",e=>{
 addEventListener("keydown",e=>{if(e.key==="Escape"&&LAND)exit()});
 })();
 </script>
+<script>
+/* ===== Round 93: TV shows, a show-level tag for the next episode ===== */
+(()=>{
+const AMB=()=>[1,11].includes(S.o);
+let NX="off";
+const DAY={tlou:["Sun","Sunday","9 PM"],farzi:["Fri","Friday","12 AM"],panchayat:["Fri","Friday","12 AM"],stranger:["Thu","Thursday","6:30 AM"]};
+const CAL='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>';
+function next(t){const ss=t.seasons||[];const s=ss[ss.length-1];if(!s)return null;const n=(s.eps?s.eps.length:s.count||0)+1;
+ if(t.daily)return {short:"New episode tonight",long:`Episode ${n} tonight, 8:30 PM`};
+ const d=DAY[S.id]||["Fri","Friday","12 AM"];const ms=parseInt(t.meta[1])||s.n;return {short:`New episode ${d[0]}`,long:`${ms===s.n?`S${s.n} E${n}`:"New episode"} out ${d[1]}, ${d[2]}`}}
+function apply(){const scr=document.querySelector("#screen");if(!scr)return;scr.querySelectorAll(".pxnx,.pxnxv").forEach(x=>x.remove());
+ const t=T[S.id];if(NX==="off"||!AMB()||!t||t.c!=="tv")return;const x=next(t);if(!x)return;
+ if(NX==="tag"){const r=scr.querySelector("#pg .pfr");if(!r)return;const f=r.querySelector(".pxt");const h=`<span class="pxt pxnx">${CAL}${x.short}</span>`;f?f.insertAdjacentHTML("afterend",h):r.insertAdjacentHTML("afterbegin",h);
+  let g=0;while(r.scrollWidth>r.clientWidth+1&&g++<4){const ts=[...r.querySelectorAll(".pxt:not(.pxnx)")];if(ts.length<2)break;ts[ts.length-1].remove()}}
+ if(NX==="video"){const m=scr.querySelector("#pg>.media");if(m)m.insertAdjacentHTML("beforeend",`<span class="pxnxv"><i></i>${x.long}</span>`)}}
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pxnx]");if(!b)return;NX=b.dataset.pxnx;document.querySelectorAll("[data-pxnx]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ if(!AMB()){const o=document.querySelector('#opts [data-o="1"]');if(o)o.click()}
+ if(NX!=="off"&&S.c!=="tv"){const c=document.querySelector('#cases [data-c="tv"]');if(c){c.click();return}}render()},true);
+})();
+</script>
+
 
 
 
