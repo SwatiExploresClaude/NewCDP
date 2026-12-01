@@ -2169,6 +2169,7 @@ img{display:block;max-width:100%}
       <div class="sth"><span class="sn">4</span><div><b>Page settings</b><small>Switches for the whole page</small></div></div>
       <div class="srow"><span>Promotion banners</span><div class="seg sm" role="group" aria-label="Promotion banners" id="pxBn"><button data-pxbn="1" aria-pressed="false">On</button><button data-pxbn="0" aria-pressed="true">Off</button></div></div>
       <div class="srow"><span>Cast<small>Names open a page for each person</small></span><div class="seg sm" role="group" aria-label="Cast" id="pxCast"><button data-pxcast="photos" aria-pressed="true">Photos</button><button data-pxcast="names" aria-pressed="false">Names</button></div></div>
+      <div class="srow"><span>Phone<small>Turn it sideways: the trailer goes full screen</small></span><div class="seg sm" role="group" aria-label="Phone orientation" id="pxOr"><button data-pxor="port" aria-pressed="true">Upright</button><button data-pxor="land" aria-pressed="false">Sideways</button></div></div>
       <div class="srow"><span>Upcoming release date<small>Where the date sits, and how big</small></span><div class="seg sm" role="group" aria-label="Upcoming release date" id="pxDv"><button data-pxdv="small" aria-pressed="true">Small</button><button data-pxdv="big" aria-pressed="false">Card</button><button data-pxdv="badge" aria-pressed="false">Poster tile</button><button data-pxdv="cal" aria-pressed="false">Calendar</button></div></div>
       <div class="srow"><span>Languages<small>Pill on the video (audio only), or in the details line</small></span><div class="seg sm" role="group" aria-label="Languages" id="pxLv"><button data-pxlv="pill" aria-pressed="true">Pill + sheet</button><button data-pxlv="menu" aria-pressed="false">Pill + menu</button><button data-pxlv="meta" aria-pressed="false">Details line</button></div></div>
       <div class="srow"><span>More like this<small>Rails only, or a grid on top</small></span><div class="seg sm" role="group" aria-label="More like this layout" id="pxMlt"><button data-pxmlt="rails" aria-pressed="true">Rails</button><button data-pxmlt="hybrid" aria-pressed="false">Grid + rails</button></div></div>
@@ -5580,6 +5581,47 @@ details.xp[open]>summary{margin-bottom:12px}
 #screen.pxsoonon .acts>*{flex:none!important}
 /* upcoming: no line under Remind me (tap "Reminder set" to change it) */
 #screen.pxsoonon .pxnote{display:none!important}
+
+/* ===== round 92: landscape full screen ===== */
+.device.pxland{width:876px!important;height:417px!important}
+.device.pxland::before{left:180px!important;top:-3px!important;width:64px!important;height:4px!important;box-shadow:84px 0 0 #2a2a2e!important}
+.device.pxland::after{right:auto!important;left:230px!important;top:auto!important;bottom:-3px!important;width:96px!important;height:4px!important}
+.device.pxland .screen{width:852px!important;height:393px!important}
+.device.pxland .island{top:50%!important;left:12px!important;transform:translateY(-50%)!important;width:35px!important;height:122px!important}
+.device.pxland .sbar{display:none!important}
+.device.pxland .homebar{z-index:120!important;background:rgba(255,255,255,.6)!important}
+.device.pxland .screen>*:not(.pxfull):not(.island):not(.homebar){visibility:hidden}
+/* the player */
+.pxfull{position:absolute;inset:0;z-index:110;background:#000;color:#fff;overflow:hidden;cursor:pointer;animation:fi .3s}
+.pxfull.fixed{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:2147483000}
+.pxfull video,.pxfull>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.pxfull .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 65%,rgba(0,0,0,.65));opacity:0;transition:opacity .25s;pointer-events:none}
+.pxfull .tb,.pxfull .mc,.pxfull .bb{opacity:0;pointer-events:none;transition:opacity .25s}
+.pxfull.ui .sh,.pxfull.ui .tb,.pxfull.ui .mc,.pxfull.ui .bb{opacity:1;pointer-events:auto}
+.pxfull:not(.fixed) .tb{left:64px!important}
+.pxfull .tb{position:absolute;left:20px;right:24px;top:18px;display:flex;align-items:center;gap:12px}
+.pxfull button{display:grid;place-items:center;color:#fff}
+.pxfull .tb button{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.pxfull svg{width:22px;height:22px}
+.pxfull .tt{flex:1;min-width:0}
+.pxfull .tt b{display:block;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pxfull .tt small{font-size:12.5px;color:rgba(255,255,255,.65)}
+.pxfull .lg{height:30px;padding:0 12px;border-radius:15px;display:grid;place-items:center;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.pxfull .mc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:56px}
+.pxfull .mc svg{width:30px;height:30px}
+.pxfull .mc .pp{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.pxfull .mc .pp svg{width:28px;height:28px}
+.pxfull .bb{position:absolute;left:64px;right:28px;bottom:20px;display:flex;align-items:center;gap:14px}
+.pxfull.fixed .bb{left:24px}
+.pxfull .tm{font-size:12.5px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.85);min-width:34px}
+.pxfull .sk{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.28);position:relative;cursor:pointer}
+.pxfull .sk::before{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+.pxfull .sk i{display:block;height:100%;width:0;border-radius:2px;background:#fff;position:relative}
+.pxfull .sk i::after{content:"";position:absolute;right:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff}
+.pxfull .bb button{width:36px;height:36px}
+/* full-screen button on the trailer, next to mute */
+.screen.amb:not(.lvp):not(.pxsoonon) #pg>.media .fsb{display:grid!important;right:54px!important;bottom:10px!important;width:34px!important;height:34px!important;font-size:15px!important;border-radius:50%;background:rgba(20,20,22,.42)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:0!important}
+.screen.amb #pg>.media .fsb svg{width:16px;height:16px}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -6695,6 +6737,73 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-pxdv]");if
  render()},true);
 })();
 </script>
+<script>
+/* ===== Round 92: tilt to landscape, the trailer carries on full screen ===== */
+(()=>{
+const AMB=()=>[1,11].includes(S.o);
+const svg=p=>`<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const I={back:svg('<path d="m15 18-6-6 6-6"/>'),
+ play:'<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>',
+ pause:'<svg aria-hidden="true" viewBox="0 0 24 24"><rect fill="currentColor" x="6" y="4" width="4" height="16" rx="1"/><rect fill="currentColor" x="14" y="4" width="4" height="16" rx="1"/></svg>',
+ b10:svg('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'),f10:svg('<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>'),
+ mute:svg('<path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/>'),vol:svg('<path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>'),
+ shrink:svg('<path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/>'),
+ expand:svg('<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>'),
+ rot:svg('<rect width="12" height="18" x="6" y="3" rx="2"/><path d="M12 18h.01"/>')};
+let LAND=false,hideT=0;
+const inline=()=>document.querySelector("#screen #pg>.media video");
+const mmss=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function playerHTML(fixed){const t=T[S.id];const v=inline();const img=document.querySelector("#screen #pg>.media img.sart, #screen #pg>.media>img");
+ const src=v?v.currentSrc||v.getAttribute("src"):"";const poster=(img&&img.getAttribute("src"))||t.art;const lang=(document.querySelector("#screen .media .pxlg span")||{}).textContent||"";
+ return `<div class="pxfull${fixed?" fixed":""} ui" role="dialog" aria-label="${esc(t.name)} trailer, full screen">
+  ${src?`<video src="${src}" poster="${poster}" playsinline loop ${v&&v.muted?"muted":""}></video>`:`<img src="${poster}" alt="${esc(t.name)}">`}
+  <span class="sh"></span>
+  <div class="tb"><button type="button" data-fsx aria-label="Exit full screen">${I.back}</button><span class="tt"><b>${esc(t.name)}</b><small>${src?"Trailer":"Coming soon"}</small></span>${lang?`<span class="lg">${esc(lang)}</span>`:""}</div>
+  ${src?`<div class="mc"><button type="button" data-fsk="-10" aria-label="Back 10 seconds">${I.b10}</button><button type="button" class="pp" data-fspp aria-label="Pause">${I.pause}</button><button type="button" data-fsk="10" aria-label="Forward 10 seconds">${I.f10}</button></div>
+  <div class="bb"><span class="tm" data-fscur>0:00</span><span class="sk" data-fssk><i></i></span><span class="tm" data-fsdur>0:00</span><button type="button" data-fsm aria-label="${v&&v.muted?"Unmute":"Mute"}">${v&&v.muted?I.mute:I.vol}</button><button type="button" data-fsx aria-label="Exit full screen">${I.shrink}</button></div>`:""}
+ </div>`}
+function wire(el){const v=el.querySelector("video"),src=inline();if(!v)return;
+ v.addEventListener("loadedmetadata",()=>{try{v.currentTime=src?src.currentTime:0}catch(e){}v.play().catch(()=>{})},{once:true});
+ v.addEventListener("timeupdate",()=>{const c=el.querySelector("[data-fscur]"),d=el.querySelector("[data-fsdur]"),i=el.querySelector("[data-fssk] i");if(c)c.textContent=mmss(v.currentTime);if(d)d.textContent=mmss(v.duration);if(i&&v.duration)i.style.width=(v.currentTime/v.duration*100)+"%"});
+ if(src)src.pause();poke(el)}
+function poke(el){el.classList.add("ui");clearTimeout(hideT);hideT=setTimeout(()=>{const v=el.querySelector("video");if(v&&!v.paused)el.classList.remove("ui")},3000)}
+function handBack(el){const v=el&&el.querySelector("video"),src=inline();if(v&&src){try{src.currentTime=v.currentTime}catch(e){}src.muted=v.muted;src.play().catch(()=>{})}}
+/* the mock phone turns on its side */
+function enter(){if(LAND)return;if(!AMB()){const o=document.querySelector('#opts [data-o="1"]');if(o)o.click()}
+ const scr=document.querySelector("#screen"),dev=scr&&scr.closest(".device");if(!scr||!dev)return;LAND=true;
+ if(window.setView&&scr.classList.contains("discuss"))setView("watch");
+ document.querySelectorAll("#screen .pxamenu,#screen #pxls,#screen #pxrm").forEach(x=>x.remove());
+ dev.classList.add("pxland");scr.insertAdjacentHTML("beforeend",playerHTML(false));wire(scr.querySelector(".pxfull"));fitL();sync()}
+function exit(){if(!LAND)return;LAND=false;const scr=document.querySelector("#screen");const el=scr&&scr.querySelector(".pxfull:not(.fixed)");handBack(el);el&&el.remove();
+ const dev=scr&&scr.closest(".device");dev&&dev.classList.remove("pxland");if(typeof fit==="function")fit();sync()}
+function sync(){document.querySelectorAll("[data-pxor]").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.pxor==="land")===LAND))}
+function fitL(){if(!LAND)return;const st=document.querySelector("#stage"),f=document.querySelector("#fit"),sc=document.querySelector("#scaler");if(!st||!f||!sc)return;
+ const w=876,h=417,narrow=innerWidth<=900,aw=st.clientWidth-(narrow?32:64),ah=narrow?Math.min(innerHeight*.9,h):st.clientHeight-56;
+ const k=Math.max(.3,Math.min(1,aw/w,ah/h));sc.style.transform=`scale(${k})`;f.style.width=w*k+"px";f.style.height=h*k+"px"}
+addEventListener("resize",()=>setTimeout(fitL,0));if(window.ResizeObserver){const st=document.getElementById("stage");st&&new ResizeObserver(()=>setTimeout(fitL,0)).observe(st)}
+const _render=window.render;window.render=function(){const was=LAND;if(was){const el=document.querySelector("#screen .pxfull:not(.fixed)");handBack(el)}LAND=false;const d=document.querySelector(".device.pxland");d&&d.classList.remove("pxland");
+ const r=_render.apply(this,arguments);if(was)setTimeout(enter,60);return r};
+/* a real phone turned sideways */
+const mq=matchMedia("(orientation: landscape) and (pointer: coarse) and (max-height: 540px)");
+function real(){const on=mq.matches&&AMB();let el=document.querySelector("body>.pxfull.fixed");
+ if(on&&!el){document.body.insertAdjacentHTML("beforeend",playerHTML(true));el=document.querySelector("body>.pxfull.fixed");wire(el)}
+ else if(!on&&el){handBack(el);el.remove()}}
+mq.addEventListener?mq.addEventListener("change",real):mq.addListener(real);setTimeout(real,800);
+/* controls */
+document.addEventListener("click",e=>{
+ const o=e.target.closest("[data-pxor]");if(o){o.dataset.pxor==="land"?enter():exit();return}
+ const fsb=e.target.closest('#screen #pg>.media [data-act="fs"]');if(fsb&&AMB()&&T[S.id]&&T[S.id].c!=="live"){e.stopImmediatePropagation();e.preventDefault();enter();return}
+ const el=e.target.closest(".pxfull");if(!el)return;e.stopPropagation();const v=el.querySelector("video");
+ if(e.target.closest("[data-fsx]")){if(el.classList.contains("fixed")){handBack(el);el.remove()}else exit();return}
+ if(v&&e.target.closest("[data-fspp]")){const b=e.target.closest("[data-fspp]");v.paused?v.play():v.pause();b.innerHTML=v.paused?I.play:I.pause;b.setAttribute("aria-label",v.paused?"Play":"Pause");poke(el);return}
+ const k=e.target.closest("[data-fsk]");if(v&&k){v.currentTime=Math.max(0,Math.min((v.duration||0)-.5,v.currentTime+(+k.dataset.fsk)));poke(el);return}
+ const m=e.target.closest("[data-fsm]");if(v&&m){v.muted=!v.muted;m.innerHTML=v.muted?I.mute:I.vol;m.setAttribute("aria-label",v.muted?"Unmute":"Mute");poke(el);return}
+ const sk=e.target.closest("[data-fssk]");if(v&&sk&&v.duration){const r=sk.getBoundingClientRect();v.currentTime=(e.clientX-r.left)/r.width*v.duration;poke(el);return}
+ el.classList.contains("ui")&&!e.target.closest("button")?el.classList.remove("ui"):poke(el)},true);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&LAND)exit()});
+})();
+</script>
+
 
 
 
