@@ -5585,7 +5585,8 @@ details.xp[open]>summary{margin-bottom:12px}
 
 /* ===== round 92: landscape full screen ===== */
 .device.pxland{transform-origin:50% 50%}
-.device.pxland .sbar,.device.pxland .homebar{opacity:0;transition:opacity .3s}
+.device.pxland2 .sbar,.device.pxland2 .homebar{opacity:0;transition:opacity .3s}
+.device.pxland{box-shadow:0 60px 120px rgba(0,0,0,.6),0 0 0 1px #000,inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 0 0 4px #0b0b0c}
 .pxfsbg{position:absolute;inset:0;z-index:105;background:#000;opacity:0;pointer-events:none;font-style:normal}
 .device.pxland .pxfull:not(.fixed){position:absolute;inset:auto;transform-origin:50% 50%;overflow:hidden}
 .pxfull .hb{position:absolute;left:50%;bottom:7px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:rgba(255,255,255,.55);pointer-events:none}
@@ -6787,35 +6788,46 @@ function boxOf(scr){const m=scr.querySelector("#pg>.media");if(!m)return {left:"
  const a=scr.getBoundingClientRect(),b=m.getBoundingClientRect(),k=a.width/SW;
  return {left:(b.left-a.left)/k+"px",top:(b.top-a.top)/k+"px",width:b.width/k+"px",height:b.height/k+"px",transform:"rotate(0deg)",borderRadius:getComputedStyle(m).borderTopLeftRadius||"14px"}}
 function setBox(el,b){Object.assign(el.style,b)}
-function enter(instant){if(LAND||busy)return;if(!AMB()){const o=document.querySelector('#opts [data-o="1"]');if(o)o.click()}
+/* Stage 1: the phone tilts (the page stays fixed to the glass, so it turns with it).
+   Stage 2: once it is sideways, the screen rotates and the trailer grows to landscape. */
+const SLOW=()=>window.__pxSlow||1;const T1=()=>RM.matches?1:1150*SLOW(), GAP=()=>RM.matches?0:220*SLOW(), T2=()=>RM.matches?1:700*SLOW();
+const TILT="cubic-bezier(.45,.05,.25,1)", SNAP="cubic-bezier(.3,.85,.25,1)";
+const tf=(x,r,s)=>`translate(${x}px,${-x}px) rotate(${r}deg) scale(${s})`, X=(DH-DW)/2;
+const TILT_IN=[{transform:tf(0,0,1),offset:0},{transform:tf(X*.14,-12,.985),offset:.22},{transform:tf(X*.62,-58,.955),offset:.6},{transform:tf(X*1.02,-93,.99),offset:.86},{transform:tf(X,-90,1),offset:1}];
+const TILT_OUT=[{transform:tf(X,-90,1),offset:0},{transform:tf(X*.86,-78,.985),offset:.22},{transform:tf(X*.38,-32,.955),offset:.6},{transform:tf(-X*.02,3,.99),offset:.86},{transform:tf(0,0,1),offset:1}];
+const settle=nodes=>nodes.forEach(n=>n&&n.getAnimations().forEach(x=>{try{x.commitStyles()}catch(e){}x.cancel()}));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function frame(k0,k1,d,f,sc){f.animate([{width:(k0[1]?DH:DW)*k0[0]+"px",height:(k0[1]?DW:DH)*k0[0]+"px"},{width:(k1[1]?DH:DW)*k1[0]+"px",height:(k1[1]?DW:DH)*k1[0]+"px"}],{duration:d,easing:TILT,fill:"forwards"});
+ sc.animate([{transform:`scale(${k0[0]})`},{transform:`scale(${k1[0]})`}],{duration:d,easing:TILT,fill:"forwards"})}
+async function enter(instant){if(LAND||busy)return;if(!AMB()){const o=document.querySelector('#opts [data-o="1"]');if(o)o.click()}
  const scr=document.querySelector("#screen"),dev=scr&&scr.closest(".device"),f=document.querySelector("#fit"),sc=document.querySelector("#scaler");if(!scr||!dev||!f||!sc)return;
  if(window.setView&&scr.classList.contains("discuss"))setView("watch");
  document.querySelectorAll("#screen .pxamenu,#screen #pxls,#screen #pxrm").forEach(x=>x.remove());
- LAND=true;sync();
- const from=boxOf(scr);
- scr.insertAdjacentHTML("beforeend",`<i class="pxfsbg"></i>`+playerHTML(false));const el=scr.querySelector(".pxfull:not(.fixed)"),bg=scr.querySelector(".pxfsbg");
- el.classList.remove("ui");setBox(el,from);wire(el);scr.classList.add("pxfson");
- const k0=scaleK(DW,DH),k1=scaleK(DH,DW),d=instant?1:DUR();
+ LAND=true;sync();const k0=scaleK(DW,DH),k1=scaleK(DH,DW);
  dev.classList.add("pxland");
- if(instant){dev.style.transform=ROT;f.style.width=DH*k1+"px";f.style.height=DW*k1+"px";sc.style.transform=`scale(${k1})`;setBox(el,FULL);bg.style.opacity=1;poke(el);return}
+ const mkPlayer=()=>{const from=boxOf(scr);scr.insertAdjacentHTML("beforeend",`<i class="pxfsbg"></i>`+playerHTML(false));const el=scr.querySelector(".pxfull:not(.fixed)");el.classList.remove("ui");setBox(el,from);wire(el);scr.classList.add("pxfson");return [el,scr.querySelector(".pxfsbg"),from]};
+ if(instant){dev.style.transform=ROT;f.style.width=DH*k1+"px";f.style.height=DW*k1+"px";sc.style.transform=`scale(${k1})`;dev.classList.add("pxland2");const [el,bg]=mkPlayer();setBox(el,FULL);bg.style.opacity=1;poke(el);return}
  busy=true;
- dev.animate([{transform:"none"},{transform:ROT}],{duration:d,easing:EASE,fill:"forwards"});
- f.animate([{width:DW*k0+"px",height:DH*k0+"px"},{width:DH*k1+"px",height:DW*k1+"px"}],{duration:d,easing:EASE,fill:"forwards"});
- sc.animate([{transform:`scale(${k0})`},{transform:`scale(${k1})`}],{duration:d,easing:EASE,fill:"forwards"});
- bg.animate([{opacity:0},{opacity:1}],{duration:d*.7,delay:d*.15,easing:"ease-out",fill:"forwards"});
- const a=el.animate([from,FULL],{duration:d,easing:EASE,fill:"forwards"});
- a.finished.then(()=>{dev.getAnimations().forEach(x=>{x.commitStyles();x.cancel()});[f,sc,bg,el].forEach(n=>n.getAnimations().forEach(x=>{x.commitStyles();x.cancel()}));busy=false;poke(el)})}
-function exit(instant){if(!LAND||busy)return;const scr=document.querySelector("#screen"),dev=scr&&scr.closest(".device"),f=document.querySelector("#fit"),sc=document.querySelector("#scaler");
+ /* stage 1: tilt */
+ const a=dev.animate(TILT_IN,{duration:T1(),easing:"linear",fill:"forwards"});frame([k0,0],[k1,1],T1(),f,sc);
+ await a.finished;settle([dev,f,sc]);await wait(GAP());
+ /* stage 2: the screen turns to landscape */
+ dev.classList.add("pxland2");const [el,bg,from]=mkPlayer();
+ bg.animate([{opacity:0},{opacity:1}],{duration:T2()*.8,easing:"ease-out",fill:"forwards"});
+ await el.animate([from,FULL],{duration:T2(),easing:SNAP,fill:"forwards"}).finished;settle([el,bg]);busy=false;poke(el)}
+async function exit(instant){if(!LAND||busy)return;const scr=document.querySelector("#screen"),dev=scr&&scr.closest(".device"),f=document.querySelector("#fit"),sc=document.querySelector("#scaler");
  const el=scr&&scr.querySelector(".pxfull:not(.fixed)"),bg=scr&&scr.querySelector(".pxfsbg");LAND=false;sync();handBack(el);
- const done=()=>{el&&el.remove();bg&&bg.remove();scr&&scr.classList.remove("pxfson");if(dev){dev.classList.remove("pxland");dev.style.transform=""}if(typeof fit==="function")fit();busy=false};
+ const done=()=>{el&&el.remove();bg&&bg.remove();scr&&scr.classList.remove("pxfson");if(dev){dev.classList.remove("pxland","pxland2");dev.style.transform=""}f.style.width="";f.style.height="";if(typeof fit==="function")fit();busy=false};
  if(instant||!dev||!el){done();return}
- busy=true;el.classList.remove("ui");const to=boxOf(scr),d=DUR(),k0=scaleK(DH,DW),k1=scaleK(DW,DH);
- el.animate([Object.assign({},FULL,{opacity:1}),Object.assign({},to,{opacity:1})],{duration:d,easing:EASE,fill:"forwards"});setTimeout(()=>{scr.classList.remove("pxfson");el.animate([{opacity:1},{opacity:0}],{duration:160,fill:"forwards"})},d);
- bg.animate([{opacity:1},{opacity:0}],{duration:d*.7,delay:d*.15,easing:"ease-in",fill:"forwards"});
- f.animate([{width:DH*k0+"px",height:DW*k0+"px"},{width:DW*k1+"px",height:DH*k1+"px"}],{duration:d,easing:EASE,fill:"forwards"});
- sc.animate([{transform:`scale(${k0})`},{transform:`scale(${k1})`}],{duration:d,easing:EASE,fill:"forwards"});
- const a=dev.animate([{transform:ROT},{transform:"none"}],{duration:d,easing:EASE,fill:"forwards"});
- a.finished.then(()=>new Promise(r=>setTimeout(r,170))).then(()=>{[dev,f,sc].forEach(n=>n.getAnimations().forEach(x=>x.cancel()));f.style.width="";f.style.height="";done()})}
+ busy=true;el.classList.remove("ui");const k0=scaleK(DH,DW),k1=scaleK(DW,DH);
+ /* stage 1: tilt back upright; the landscape picture turns with the phone */
+ const a=dev.animate(TILT_OUT,{duration:T1(),easing:"linear",fill:"forwards"});frame([k0,1],[k1,0],T1(),f,sc);
+ await a.finished;settle([dev,f,sc]);await wait(GAP());
+ /* stage 2: the screen turns back to portrait and the trailer settles into the page */
+ dev.classList.remove("pxland2");const to=boxOf(scr);
+ bg.animate([{opacity:1},{opacity:0}],{duration:T2()*.8,delay:T2()*.15,easing:"ease-in",fill:"forwards"});
+ await el.animate([FULL,to],{duration:T2(),easing:SNAP,fill:"forwards"}).finished;
+ scr.classList.remove("pxfson");await el.animate([{opacity:1},{opacity:0}],{duration:180,fill:"forwards"}).finished;done()}
 function sync(){document.querySelectorAll("[data-pxor]").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.pxor==="land")===LAND))}
 function fitL(){if(!LAND||busy)return;const f=document.querySelector("#fit"),sc=document.querySelector("#scaler");if(!f||!sc)return;const k=scaleK(DH,DW);sc.style.transform=`scale(${k})`;f.style.width=DH*k+"px";f.style.height=DW*k+"px"}
 addEventListener("resize",()=>setTimeout(fitL,0));if(window.ResizeObserver){const st=document.getElementById("stage");st&&new ResizeObserver(()=>setTimeout(fitL,0)).observe(st)}
