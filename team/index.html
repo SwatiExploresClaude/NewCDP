@@ -5670,6 +5670,15 @@ details.xp[open]>summary{margin-bottom:12px}
 .pxrxp.show .row button:nth-child(2){transition-delay:30ms}.pxrxp.show .row button:nth-child(3){transition-delay:60ms}.pxrxp.show .row button:nth-child(4){transition-delay:90ms}.pxrxp.show .row button:nth-child(5){transition-delay:120ms}
 .pxrxf{position:absolute;z-index:65;width:32px;height:32px;pointer-events:none;animation:pxrxf 1.5s cubic-bezier(.2,.7,.3,1) forwards;opacity:0}
 @keyframes pxrxf{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:1;transform:translate(calc(var(--dx)*.2),-30px) scale(1.1)}100%{opacity:0;transform:translate(var(--dx),-200px) scale(.9)}}
+
+/* ===== round 95 ===== */
+/* React lines up with Watchlist and Share: same 30px icon box */
+#screen .acts .pxreact .ic{width:30px!important;height:30px!important}
+#screen .acts .pxreact .ic svg{width:27px!important;height:27px!important}
+#screen .acts .pxreact .ic img{width:30px!important;height:30px!important}
+/* details line: "+3 more" reads as a link */
+#screen .pxmeta .pxml2{cursor:pointer}
+#screen .pxmeta .pxml2 i{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.45)}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -6970,6 +6979,16 @@ window.addEventListener("click",e=>{
  if(!e.target.closest("#screen .pxrxp"))close()},true);
 })();
 </script>
+<script>
+/* ===== Round 95: cast shows actors only, no character names ===== */
+(()=>{
+const CREW=/director|producer|writer|music|creator|showrunner/i;
+function trim(){document.querySelectorAll("#screen .castg>div>small, #screen .pxcnr small").forEach(s=>{if(!CREW.test(s.textContent))s.remove()})}
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);trim();return r};
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;trim()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
+})();
+</script>
+
 
 
 
