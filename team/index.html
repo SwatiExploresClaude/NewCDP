@@ -5648,6 +5648,28 @@ details.xp[open]>summary{margin-bottom:12px}
 .pxup .rb{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff}
 .pxup .rb svg{width:18px;height:18px}
 .pxup .rb[aria-pressed="true"]{background:#fff;color:#111}
+
+/* ===== round 94: React on upcoming titles ===== */
+#screen .acts .pxreact{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:52px;font-size:12px;color:rgba(255,255,255,.82)}
+#screen .acts .pxreact .ic{width:25px;height:25px;display:grid;place-items:center;color:#fff}
+#screen .acts .pxreact .ic svg{width:25px;height:25px}
+#screen .acts .pxreact .ic img{width:27px;height:27px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+#screen .acts .pxreact.on span:last-child{color:#fff;font-weight:600}
+#screen .acts .pxreact:active{transform:scale(.94)}
+.pxrxp{position:absolute;z-index:64;padding:10px;border-radius:22px;background:rgba(32,29,28,.86);-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 18px 40px rgba(0,0,0,.45);opacity:0;transform:translateY(8px) scale(.94);transform-origin:var(--ax,50%) 100%;transition:opacity .18s,transform .26s cubic-bezier(.3,1.35,.5,1)}
+.pxrxp.show{opacity:1;transform:none}
+.pxrxp::after{content:"";position:absolute;bottom:-6px;left:var(--ax,50%);width:12px;height:12px;margin-left:-6px;transform:rotate(45deg);background:rgba(32,29,28,.86);box-shadow:1px 1px 0 rgba(255,255,255,.1)}
+.pxrxp .row{display:flex;gap:4px}
+.pxrxp button{display:flex;flex-direction:column;align-items:center;gap:4px;width:58px;padding:8px 0 6px;border-radius:14px;color:rgba(255,255,255,.7);transition:background .15s}
+.pxrxp button img{width:38px;height:38px;object-fit:contain;transition:transform .2s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 3px 5px rgba(0,0,0,.3))}
+.pxrxp button:hover img,.pxrxp button:focus-visible img{transform:translateY(-3px) scale(1.12)}
+.pxrxp button small{font-size:11px;font-weight:600}
+.pxrxp button[aria-checked="true"]{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75);color:#fff}
+.pxrxp .row button{opacity:0;transform:translateY(6px)}
+.pxrxp.show .row button{opacity:1;transform:none;transition:opacity .2s,transform .3s cubic-bezier(.3,1.5,.5,1),background .15s}
+.pxrxp.show .row button:nth-child(2){transition-delay:30ms}.pxrxp.show .row button:nth-child(3){transition-delay:60ms}.pxrxp.show .row button:nth-child(4){transition-delay:90ms}.pxrxp.show .row button:nth-child(5){transition-delay:120ms}
+.pxrxf{position:absolute;z-index:65;width:32px;height:32px;pointer-events:none;animation:pxrxf 1.5s cubic-bezier(.2,.7,.3,1) forwards;opacity:0}
+@keyframes pxrxf{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:1;transform:translate(calc(var(--dx)*.2),-30px) scale(1.1)}100%{opacity:0;transform:translate(var(--dx),-200px) scale(.9)}}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -6920,6 +6942,35 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-pxnx]");if
  if(NX!=="off"&&S.c!=="tv"){const c=document.querySelector('#cases [data-c="tv"]');if(c){c.click();return}}render()},true);
 })();
 </script>
+<script>
+/* ===== Round 94: upcoming titles, React instead of Like / Dislike / Superlike ===== */
+(()=>{
+const SOON=()=>[1,11].includes(S.o)&&/^soon/.test(S.sub||"")&&T[S.id]&&T[S.id].c!=="live";
+const RX=[["happy","Happy"],["love","Love"],["excited","Excited"],["wow","Wow"],["sad","Sad"]];
+const ICON='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11v1a10 10 0 1 1-9-10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/><path d="M16 5h6"/><path d="M19 2v6"/></svg>';
+const mine=()=>((U.rx||{})[S.id])||"";
+const btn=()=>{const m=mine(),r=RX.find(x=>x[0]===m);return `<button type="button" class="pxreact${m?" on":""}" data-pxreact aria-haspopup="true" aria-expanded="false" aria-label="${r?"Your reaction: "+r[1]+". Change it":"React"}"><span class="ic">${r?`<img src="assets/rx/${r[0]}.png" alt="">`:ICON}</span><span>${r?r[1]:"React"}</span></button>`};
+function swap(){if(!SOON())return;const a=document.querySelector("#screen #pg .acts");if(!a)return;const r=a.querySelector(":scope>.rate2");if(r)r.outerHTML=btn();else{const b=a.querySelector("[data-pxreact]");if(b)b.outerHTML=btn()}}
+function close(){const p=document.querySelector("#screen .pxrxp");if(!p)return;p.classList.remove("show");document.querySelector("#screen [data-pxreact]")?.setAttribute("aria-expanded","false");setTimeout(()=>p.remove(),180)}
+function open(b){const scr=document.querySelector("#screen");close();const m=mine();
+ scr.insertAdjacentHTML("beforeend",`<div class="pxrxp" role="menu" aria-label="React"><div class="row">${RX.map(r=>`<button type="button" role="menuitemradio" aria-checked="${m===r[0]}" data-pxrxv="${r[0]}" aria-label="${r[1]}"><img src="assets/rx/${r[0]}.png" alt=""><small>${r[1]}</small></button>`).join("")}</div></div>`);
+ const p=scr.querySelector(".pxrxp"),sr=scr.getBoundingClientRect(),br=b.getBoundingClientRect(),k=sr.width/scr.offsetWidth;
+ const cx=(br.left+br.width/2-sr.left)/k,w=p.offsetWidth,left=Math.max(12,Math.min(scr.offsetWidth-w-12,cx-w/2));
+ p.style.left=left+"px";p.style.top=((br.top-sr.top)/k-p.offsetHeight-10)+"px";p.style.setProperty("--ax",(cx-left)+"px");
+ b.setAttribute("aria-expanded","true");requestAnimationFrame(()=>p.classList.add("show"));
+ const pg=scr.querySelector("#pg");pg&&pg.addEventListener("scroll",close,{once:true})}
+function burst(src,from){const scr=document.querySelector("#screen");if(!scr||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const sr=scr.getBoundingClientRect(),r=from.getBoundingClientRect(),k=sr.width/scr.offsetWidth;
+ for(let i=0;i<6;i++){const im=document.createElement("img");im.src=src;im.alt="";im.className="pxrxf";im.style.left=((r.left+r.width/2-sr.left)/k-16+(Math.random()*40-20))+"px";im.style.top=((r.top-sr.top)/k)+"px";im.style.setProperty("--dx",(Math.random()*80-40)+"px");im.style.animationDelay=(i*70)+"ms";scr.appendChild(im);setTimeout(()=>im.remove(),1600+i*70)}}
+const _render=window.render;window.render=function(){close();const r=_render.apply(this,arguments);swap();return r};
+window.addEventListener("click",e=>{
+ const b=e.target.closest("#screen [data-pxreact]");if(b){e.stopImmediatePropagation();e.preventDefault();document.querySelector("#screen .pxrxp")?close():open(b);return}
+ const v=e.target.closest("#screen [data-pxrxv]");if(v){e.stopImmediatePropagation();const k=v.dataset.pxrxv;U.rx=U.rx||{};const same=U.rx[S.id]===k;U.rx[S.id]=same?"":k;save();
+  document.querySelectorAll("#screen [data-pxrxv]").forEach(x=>x.setAttribute("aria-checked",!same&&x===v));
+  const name=RX.find(x=>x[0]===k)[1];setTimeout(()=>{close();swap();const nb=document.querySelector("#screen [data-pxreact]");if(!same&&nb)burst(`assets/rx/${k}.png`,nb);toast(same?"Reaction removed":`You reacted ${name}`)},160);return}
+ if(!e.target.closest("#screen .pxrxp"))close()},true);
+})();
+</script>
+
 
 
 
