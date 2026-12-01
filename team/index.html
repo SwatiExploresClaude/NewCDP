@@ -2172,7 +2172,7 @@ img{display:block;max-width:100%}
       <div class="srow"><span>Phone<small>Turn it sideways: the trailer goes full screen</small></span><div class="seg sm" role="group" aria-label="Phone orientation" id="pxOr"><button data-pxor="port" aria-pressed="true">Upright</button><button data-pxor="land" aria-pressed="false">Sideways</button></div></div>
       <div class="srow"><span>Next episode (TV)<small>Show-level tag, plus tags on the episode list</small></span><div class="seg sm" role="group" aria-label="Next episode tag" id="pxNx"><button data-pxnx="off" aria-pressed="true">Off</button><button data-pxnx="tag" aria-pressed="false">In tags</button><button data-pxnx="video" aria-pressed="false">On video</button><button data-pxnx="eps" aria-pressed="false">Episodes only</button></div></div>
       <div class="srow"><span>Upcoming release date<small>Where the date sits, and how big</small></span><div class="seg sm" role="group" aria-label="Upcoming release date" id="pxDv"><button data-pxdv="small" aria-pressed="true">Small</button><button data-pxdv="big" aria-pressed="false">Card</button><button data-pxdv="badge" aria-pressed="false">Poster tile</button><button data-pxdv="cal" aria-pressed="false">Calendar</button></div></div>
-      <div class="srow"><span>Languages<small>Pill on the video (audio only), or in the details line</small></span><div class="seg sm" role="group" aria-label="Languages" id="pxLv"><button data-pxlv="pill" aria-pressed="true">Pill + sheet</button><button data-pxlv="menu" aria-pressed="false">Pill + menu</button><button data-pxlv="meta" aria-pressed="false">Details line</button></div></div>
+      <div class="srow"><span>Languages<small>Pill on the video (audio only), or in the details line</small></span><div class="seg sm" role="group" aria-label="Languages" id="pxLv"><button data-pxlv="menu" aria-pressed="true">Pill + menu</button><button data-pxlv="meta" aria-pressed="false">Details line</button></div></div>
       <div class="srow"><span>More like this<small>Rails only, or a grid on top</small></span><div class="seg sm" role="group" aria-label="More like this layout" id="pxMlt"><button data-pxmlt="rails" aria-pressed="true">Rails</button><button data-pxmlt="hybrid" aria-pressed="false">Grid + rails</button></div></div>
       <div class="srow"><span>Profile name<small id="profNote">Comments post straight away.</small></span><div class="seg sm" role="group" aria-label="Profile name" id="prof"><button data-p="1" aria-pressed="true">Created</button><button data-p="0" aria-pressed="false">Not yet</button></div></div>
       <div hidden><div class="seg" id="bsSeg"><button data-bs="rails" aria-pressed="true">Rails</button></div></div>
@@ -5623,6 +5623,9 @@ details.xp[open]>summary{margin-bottom:12px}
 .screen.amb #pg>.media .fsb svg{width:16px;height:16px}
 .device.pxland .pxfull:not(.fixed){animation:none}
 #screen.pxfson #pg>.media video,#screen.pxfson #pg>.media>img{visibility:hidden}
+/* while the phone turns, frosted glass inside it is flat: re-blurring every frame makes the turn stutter */
+#scaler .device.pxtilt *,#scaler .device.pxtilt #screen *,#scaler .device.pxtilt #screen #pg *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#scaler .pbg.pxnobefore::before{display:none!important}
 
 /* ===== round 93: next-episode tag (TV) ===== */
 #screen .pfr .pxnx{color:#9FE3DC!important}
@@ -6736,7 +6739,7 @@ document.addEventListener("click",e=>{if(e.target.closest("#screen [data-rmedit]
 /* ===== Round 89: two ways to show languages ===== */
 (()=>{
 const AMB=()=>[1,11].includes(S.o);
-let LV="pill";
+let LV="menu";
 const lab=()=>{const s=document.querySelector("#screen .media .pxlg span");return s?s.textContent.trim():(langsOf(S.id)[0]||"")};
 function chip(){const m=document.querySelector("#screen .pxmeta");if(!m)return;m.querySelector(".pxml2")?.remove();
  const scr=document.querySelector("#screen");scr&&scr.classList.toggle("pxlgA",LV==="meta"&&AMB());
@@ -6838,7 +6841,18 @@ const RM=matchMedia("(prefers-reduced-motion: reduce)");
 const DUR=()=>RM.matches?1:720, EASE="cubic-bezier(.55,0,.2,1)";
 const SW=393,SH=852,DW=417,DH=876;
 let busy=false,gen=0;
-function abort(){gen++;const scr=document.querySelector("#screen"),dev=scr&&scr.closest(".device");[dev,document.querySelector("#fit"),document.querySelector("#scaler"),scr&&scr.querySelector(".pxfull:not(.fixed)"),scr&&scr.querySelector(".pxfsbg")].forEach(n=>n&&n.getAnimations().forEach(x=>x.cancel()));busy=false}
+/* while turning: the ambient blurred video is swapped for a pre-blurred still (cheap to rotate) */
+function freezeGlow(on){const scr=document.querySelector("#screen");if(!scr)return;scr.querySelectorAll(".pxglowc").forEach(c=>c.remove());scr.querySelectorAll(".pxnobefore").forEach(p=>p.classList.remove("pxnobefore"));scr.querySelectorAll(".pbg .pbv").forEach(v=>{v.style.visibility="";if(v.dataset.pxwas){delete v.dataset.pxwas;v.play().catch(()=>{})}});if(!on)return;
+ scr.querySelectorAll(".pbg .pbv").forEach(v=>{try{if(!v.videoWidth)return;const W=72,H=Math.round(W*v.videoHeight/v.videoWidth)||40,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.filter="blur(2.5px) saturate(1.5) brightness(.95)";x.drawImage(v,0,0,W,H);
+  const cs=getComputedStyle(v);c.className="pxglowc";Object.assign(c.style,{position:"absolute",left:v.offsetLeft+"px",top:v.offsetTop+"px",width:v.offsetWidth+"px",height:v.offsetHeight+"px",transform:cs.transform,transformOrigin:cs.transformOrigin,opacity:cs.opacity,objectFit:cs.objectFit,pointerEvents:"none"});
+  v.after(c);v.style.visibility="hidden";if(!v.paused){v.dataset.pxwas="1";v.pause()}}catch(e){}});
+ scr.querySelectorAll(".pbg").forEach(p=>{try{const cs=getComputedStyle(p,"::before");const m=/url\("?([^")]+)"?\)/.exec(cs.backgroundImage||"");if(!m||cs.display==="none")return;
+  const im=new Image();im.src=m[1];if(!im.complete||!im.naturalWidth)return;const W=64,H=Math.round(W*im.naturalHeight/im.naturalWidth)||36,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const f=(cs.filter||"").replace(/blur\(([\d.]+)px\)/,(s,n)=>`blur(${Math.max(1.5,n*W/Math.max(1,p.offsetWidth+2*Math.abs(parseFloat(cs.left)||0)))}px)`);x.filter=f&&f!=="none"?f:"none";x.drawImage(im,0,0,W,H);
+  c.className="pxglowc pxglowb";Object.assign(c.style,{position:"absolute",top:cs.top,left:cs.left,right:cs.right,bottom:cs.bottom,width:"auto",height:"auto",opacity:cs.opacity,objectFit:"cover",objectPosition:cs.backgroundPosition,zIndex:cs.zIndex==="auto"?"":cs.zIndex,transform:cs.transform==="none"?"":cs.transform,pointerEvents:"none"});
+  c.style.width=`calc(100% - ${cs.left} - ${cs.right})`;c.style.height=`calc(100% - ${cs.top} - ${cs.bottom})`;
+  p.prepend(c);p.classList.add("pxnobefore")}catch(e){}})}
+function abort(){gen++;freezeGlow(false);document.querySelector(".device")?.classList.remove("pxtilt");const scr=document.querySelector("#screen"),dev=scr&&scr.closest(".device");[dev,document.querySelector("#fit"),document.querySelector("#scaler"),scr&&scr.querySelector(".pxfull:not(.fixed)"),scr&&scr.querySelector(".pxfsbg")].forEach(n=>n&&n.getAnimations().forEach(x=>x.cancel()));busy=false}
 function scaleK(w,h){const st=document.querySelector("#stage");const narrow=innerWidth<=900,aw=st.clientWidth-(narrow?32:64),ah=narrow?Math.min(innerHeight*.9,h):st.clientHeight-56;return Math.max(.3,Math.min(1,aw/w,ah/h))}
 const ROT=`translate(${(DH-DW)/2}px,${-(DH-DW)/2}px) rotate(-90deg)`;
 const FULL={left:(SW-SH)/2+"px",top:(SH-SW)/2+"px",width:SH+"px",height:SW+"px",transform:"rotate(90deg)",borderRadius:"0px"};
@@ -6848,15 +6862,16 @@ function boxOf(scr){const m=scr.querySelector("#pg>.media");if(!m)return {left:"
 function setBox(el,b){Object.assign(el.style,b)}
 /* Stage 1: the phone tilts (the page stays fixed to the glass, so it turns with it).
    Stage 2: once it is sideways, the screen rotates and the trailer grows to landscape. */
-const SLOW=()=>window.__pxSlow||1;const T1=()=>RM.matches?1:1150*SLOW(), GAP=()=>RM.matches?0:220*SLOW(), T2=()=>RM.matches?1:700*SLOW();
-const TILT="cubic-bezier(.45,.05,.25,1)", SNAP="cubic-bezier(.3,.85,.25,1)";
+const SLOW=()=>window.__pxSlow||1;const T1=()=>RM.matches?1:820*SLOW(), GAP=()=>RM.matches?0:90*SLOW(), T2=()=>RM.matches?1:520*SLOW();
+const TILT="cubic-bezier(.65,0,.35,1)", SNAP="cubic-bezier(.22,.8,.26,1)";
 const tf=(x,r,s)=>`translate(${x}px,${-x}px) rotate(${r}deg) scale(${s})`, X=(DH-DW)/2;
-const TILT_IN=[{transform:tf(0,0,1),offset:0},{transform:tf(X*.14,-12,.985),offset:.22},{transform:tf(X*.62,-58,.955),offset:.6},{transform:tf(X*1.02,-93,.99),offset:.86},{transform:tf(X,-90,1),offset:1}];
-const TILT_OUT=[{transform:tf(X,-90,1),offset:0},{transform:tf(X*.86,-78,.985),offset:.22},{transform:tf(X*.38,-32,.955),offset:.6},{transform:tf(-X*.02,3,.99),offset:.86},{transform:tf(0,0,1),offset:1}];
+const TILT_IN=[{transform:tf(0,0,1)},{transform:tf(X,-90,1)}];
+const TILT_OUT=[{transform:tf(X,-90,1)},{transform:tf(0,0,1)}];
 const settle=nodes=>nodes.forEach(n=>n&&n.getAnimations().forEach(x=>{try{x.commitStyles()}catch(e){}x.cancel()}));
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function frame(k0,k1,d,f,sc){f.animate([{width:(k0[1]?DH:DW)*k0[0]+"px",height:(k0[1]?DW:DH)*k0[0]+"px"},{width:(k1[1]?DH:DW)*k1[0]+"px",height:(k1[1]?DW:DH)*k1[0]+"px"}],{duration:d,easing:TILT,fill:"forwards"});
- sc.animate([{transform:`scale(${k0[0]})`},{transform:`scale(${k1[0]})`}],{duration:d,easing:TILT,fill:"forwards"})}
+/* transform-only: the stage box takes its final size once, the scaler glides from where the phone was */
+function frame(k0,k1,d,f,sc,land){const a=f.getBoundingClientRect();f.style.width=(land?DH:DW)*k1+"px";f.style.height=(land?DW:DH)*k1+"px";const b=f.getBoundingClientRect();
+ const dx=a.left-b.left,dy=a.top-b.top;sc.animate([{transform:`translate(${dx}px,${dy}px) scale(${k0})`},{transform:`translate(0px,0px) scale(${k1})`}],{duration:d,easing:TILT,fill:"forwards"})}
 async function enter(instant){if(instant&&busy)abort();if(LAND||busy)return;const my=++gen;if(!AMB()){const o=document.querySelector('#opts [data-o="1"]');if(o)o.click()}
  const scr=document.querySelector("#screen"),dev=scr&&scr.closest(".device"),f=document.querySelector("#fit"),sc=document.querySelector("#scaler");if(!scr||!dev||!f||!sc)return;
  if(window.setView&&scr.classList.contains("discuss"))setView("watch");
@@ -6867,19 +6882,19 @@ async function enter(instant){if(instant&&busy)abort();if(LAND||busy)return;cons
  if(instant){dev.style.transform=ROT;f.style.width=DH*k1+"px";f.style.height=DW*k1+"px";sc.style.transform=`scale(${k1})`;dev.classList.add("pxland2");const [el,bg]=mkPlayer();setBox(el,FULL);bg.style.opacity=1;poke(el);return}
  busy=true;
  /* stage 1: tilt */
- const a=dev.animate(TILT_IN,{duration:T1(),easing:"linear",fill:"forwards"});frame([k0,0],[k1,1],T1(),f,sc);
+ dev.style.willChange="transform";dev.classList.add("pxtilt");freezeGlow(true);const iv=inline();iv&&iv.pause();const a=dev.animate(TILT_IN,{duration:T1(),easing:TILT,fill:"forwards"});frame(k0,k1,T1(),f,sc,true);
  await a.finished.catch(()=>{});if(my!==gen)return;settle([dev,f,sc]);await wait(GAP());if(my!==gen)return;
  /* stage 2: the screen turns to landscape */
  dev.classList.add("pxland2");const [el,bg,from]=mkPlayer();
  bg.animate([{opacity:0},{opacity:1}],{duration:T2()*.8,easing:"ease-out",fill:"forwards"});
- await el.animate([from,FULL],{duration:T2(),easing:SNAP,fill:"forwards"}).finished.catch(()=>{});if(my!==gen)return;settle([el,bg]);busy=false;poke(el)}
+ await el.animate([from,FULL],{duration:T2(),easing:SNAP,fill:"forwards"}).finished.catch(()=>{});if(my!==gen)return;settle([el,bg]);dev.style.willChange="";dev.classList.remove("pxtilt");freezeGlow(false);busy=false;poke(el)}
 async function exit(instant){if(instant&&busy){abort();LAND=true}if(!LAND||busy)return;const my=++gen;const scr=document.querySelector("#screen"),dev=scr&&scr.closest(".device"),f=document.querySelector("#fit"),sc=document.querySelector("#scaler");
  const el=scr&&scr.querySelector(".pxfull:not(.fixed)"),bg=scr&&scr.querySelector(".pxfsbg");LAND=false;sync();handBack(el);if(instant&&scr)scr.querySelectorAll(".pxfull:not(.fixed),.pxfsbg").forEach(x=>x.remove());
- const done=()=>{el&&el.remove();bg&&bg.remove();scr&&scr.classList.remove("pxfson");if(dev){dev.classList.remove("pxland","pxland2");dev.style.transform=""}f.style.width="";f.style.height="";if(typeof fit==="function")fit();busy=false};
+ const done=()=>{el&&el.remove();bg&&bg.remove();scr&&scr.classList.remove("pxfson");if(dev){dev.classList.remove("pxland","pxland2");dev.style.transform="";dev.style.willChange="";dev.classList.remove("pxtilt");freezeGlow(false)}f.style.width="";f.style.height="";if(typeof fit==="function")fit();busy=false};
  if(instant||!dev||!el){done();return}
  busy=true;el.classList.remove("ui");const k0=scaleK(DH,DW),k1=scaleK(DW,DH);
  /* stage 1: tilt back upright; the landscape picture turns with the phone */
- const a=dev.animate(TILT_OUT,{duration:T1(),easing:"linear",fill:"forwards"});frame([k0,1],[k1,0],T1(),f,sc);
+ dev.style.willChange="transform";dev.classList.add("pxtilt");freezeGlow(true);const a=dev.animate(TILT_OUT,{duration:T1(),easing:TILT,fill:"forwards"});frame(k0,k1,T1(),f,sc,false);
  await a.finished.catch(()=>{});if(my!==gen)return;settle([dev,f,sc]);await wait(GAP());if(my!==gen)return;
  /* stage 2: the screen turns back to portrait and the trailer settles into the page */
  dev.classList.remove("pxland2");const to=boxOf(scr);
