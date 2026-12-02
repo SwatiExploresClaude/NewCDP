@@ -6638,7 +6638,7 @@ function freeHTML(t){const out=[];const sv=EP.rg;EP.rg=0;
   out.push(`<div class="pxfs"><b>Season ${se.n}</b><span>${L.length} free episode${L.length>1?"s":""}</span></div><div class="pxfree" data-pxfk="${S.id}:${si}">${L.map(e=>epRow(t,e).replace(/<span class="fpm">Free preview<\/span>/g,"").replace(/<span class="ebd free">FREE<\/span>/g,"")).join("")}</div>`)});
  EP.rg=sv;
  const n=out.length?out.join(""):`<p class="pxfnone">No free episodes in this series yet.</p>`;
- return `<div class="pxfreew"><p class="pxfh">Watch these without a subscription.</p>${n}</div>`}
+ return `<div class="pxfreew">${n}</div>`}
 
 /* ---------- details line: every audio language, the line scrolls sideways ---------- */
 
