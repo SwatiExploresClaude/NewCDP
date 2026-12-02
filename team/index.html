@@ -5766,6 +5766,24 @@ details.xp[open]>summary{margin-bottom:12px}
 
 /* no full-screen button on the portrait page: turning the phone is the way into full screen */
 #scaler #screen .media .fsb,#scaler #screen .media [data-act="fs"]{display:none!important}
+
+/* ===== round 100 ===== */
+/* partner logo on the trailer: smaller, fades once it plays */
+#scaler #screen #pg>.media .cpb{width:24px!important;height:24px!important;top:12px!important;right:12px!important;transition:opacity .8s ease}
+#scaler #screen #pg>.media .cpb img{width:24px!important;height:24px!important}
+#scaler #screen #pg>.media .cpb.pxcpf{opacity:0!important;pointer-events:none}
+/* text title: tighter spacing under it */
+#scaler #screen #pg>.logo.ttext{margin-top:18px!important}
+#scaler #screen #pg>.logo.ttext .tth{line-height:1.1!important}
+#scaler #screen #pg>.logo.ttext+.pfr{margin-top:8px!important}
+#scaler #screen #pg>.logo.ttext+.pfr+.pxmeta{margin-top:8px!important}
+/* TV watch button: episode number */
+#screen .play .pxse{margin-left:6px;font-weight:600;opacity:.7}
+/* details line: two genres, slightly tighter */
+#scaler #screen .pxmeta{font-size:13.5px!important}
+#scaler #screen .pxmeta>span+span::before{margin:0 7px!important}
+#scaler #screen .pxmeta.pxtight{padding-left:12px!important;padding-right:12px!important}
+#scaler #screen .pxmeta.pxtight>span+span::before{margin:0 5px!important}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -6821,7 +6839,7 @@ const lab=()=>{const s=document.querySelector("#screen .media .pxlg span");retur
 function chip(){const m=document.querySelector("#screen .pxmeta");if(!m)return;m.querySelector(".pxml2")?.remove();
  const scr=document.querySelector("#screen");scr&&scr.classList.toggle("pxlgA",LV==="meta"&&AMB());
  if(LV!=="meta"||!AMB())return;const t=T[S.id];if(!t||t.c==="live")return;const L=langsOf(S.id);if(!L.length)return;
- const sp=[...m.children].filter(x=>x.tagName==="SPAN"&&!x.classList.contains("pxml"));const g=sp[sp.length-1];if(g&&sp.length>3)g.textContent=g.textContent.split(",")[0];(g&&sp.length>3?g:m).insertAdjacentHTML(g&&sp.length>3?"beforebegin":"beforeend",`<span class="pxml2" role="button" tabindex="0" data-pxml2 aria-label="Audio in ${esc(L[0])} and ${L.length-1} more languages">${esc(L[0])}${L.length>1?`<i>+${L.length-1} more</i>`:""}</span>`)}
+ const sp=[...m.children].filter(x=>x.tagName==="SPAN"&&!x.classList.contains("pxml"));const g=sp[sp.length-1];(g&&sp.length>3?g:m).insertAdjacentHTML(g&&sp.length>3?"beforebegin":"beforeend",`<span class="pxml2" role="button" tabindex="0" data-pxml2 aria-label="Audio in ${esc(L[0])} and ${L.length-1} more languages">${esc(L[0])}${L.length>1?`<i>+${L.length-1} more</i>`:""}</span>`)}
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);chip();return r};
 setTimeout(chip,0);addEventListener("load",()=>setTimeout(chip,0));
 /* "Pill menu": the pill opens a small audio menu on the video itself */
@@ -7211,6 +7229,27 @@ window.bodyHTML=function(id,t,one){if(AMB()&&t.c==="live"&&t.tabs[S.tab]==="Sche
 document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxschr]");if(!b)return;e.stopPropagation();const k=b.dataset.pxschr;REM[k]=!REM[k];b.setAttribute("aria-pressed",REM[k]);b.innerHTML=REM[k]?CHK:BELL;toast(REM[k]?"We'll remind you before it starts":"Reminder removed")},true);
 })();
 </script>
+<script>
+/* ===== Round 100: TV "Watch now S1 E1"; partner logo fades once the trailer plays ===== */
+(()=>{
+const AMB=()=>[1,11].includes(S.o);
+const _cta=window.ctaHTML;
+window.ctaHTML=function(t){const h=_cta(t);if(!AMB()||!t||t.c!=="tv")return h;
+ const s=1;
+ return h.replace(/(<button class="play[^"]*"[^>]*>(?:<svg[\s\S]*?<\/svg>)?\s*)Watch now(\s*<\/button>)/,`$1Watch now <span class="pxse">S${s} E1</span>$2`)};
+/* fade the partner logo a moment after the trailer is playing */
+function arm(){const m=document.querySelector("#screen #pg>.media");if(!m)return;const c=m.querySelector(".cpb");if(!c||c.dataset.pxf)return;c.dataset.pxf="1";
+ const go=()=>c.classList.add("pxcpf");const v=m.querySelector("video");
+ if(m.querySelector("iframe"))setTimeout(go,2500);else if(v){if(!v.paused&&v.currentTime>0)setTimeout(go,1800);else v.addEventListener("playing",()=>setTimeout(go,1800),{once:true})}}
+/* details line: shrink a little until both genres fit */
+function fitMeta(){const m=document.querySelector("#screen #pg .pxmeta");if(!m)return;m.style.removeProperty("font-size");m.classList.remove("pxtight");
+ const over=()=>m.scrollWidth>m.clientWidth+1;if(!over())return;m.classList.add("pxtight");for(const fs of [13,12.5,12]){if(!over())break;m.style.setProperty("font-size",fs+"px","important")}}
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);arm();fitMeta();return r};
+setTimeout(fitMeta,0);addEventListener("load",()=>setTimeout(fitMeta,50));document.addEventListener("click",e=>{if(e.target.closest("#screen [data-pxa]"))setTimeout(fitMeta,60)},true);
+setTimeout(arm,0);addEventListener("load",()=>setTimeout(arm,0));
+})();
+</script>
+
 
 
 
