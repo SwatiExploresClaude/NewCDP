@@ -5736,6 +5736,10 @@ details.xp[open]>summary{margin-bottom:12px}
 #screen .pxcl span{color:rgba(255,255,255,.5)}
 #screen .pxcl button{display:inline;padding:0;font:inherit;color:rgba(255,255,255,.88);font-weight:500}
 #screen .pxcl button:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ===== round 98 ===== */
+.pxlvn .im .lv{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 7px;border-radius:5px;background:#E8433A;font-size:10.5px;font-weight:800;letter-spacing:.05em;color:#fff}
+.pxlvn .im .lv i{width:5px;height:5px;border-radius:50%;background:#fff;position:static!important;display:block!important;box-shadow:none!important}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -5830,7 +5834,7 @@ window.mediaHTML=function(t){let h0=_media(t);if(useYT(t)&&!/class="ytf fg/.test
 /* ---------- tabs ---------- */
 function orderTabs(){Object.values(T).forEach(t=>{if(!t.tabs)return;if(!t._tabs)t._tabs=t.tabs.slice();
  if(!AMB()){t.tabs=t._tabs.slice();return}
- if(t.c==="live"){t.tabs=S.sub==="jhm"?[...t._tabs.filter(x=>x!=="Discover"),"Discover"]:[...t._tabs.filter(x=>x!=="Discover"),"Languages","Discover"];return}
+ if(t.c==="live"){t.tabs=S.sub==="jhm"?[...t._tabs.filter(x=>x!=="Discover"&&x!=="Highlights"),"Discover"]:[...t._tabs.filter(x=>x!=="Discover"&&x!=="Highlights"),"Languages","Discover"];return}
  const ep=t._tabs.includes("Episodes")?["Episodes"]:[];const rest=t._tabs.filter(x=>x!=="Reviews"&&x!=="Discover"&&x!=="Episodes");t.tabs=[...ep,...(ep.length?["Free"]:[]),"Reviews","Discover",...rest.filter(x=>x!=="Extras")]})}
 const _tabs=window.tabsHTML;
 window.tabsHTML=function(t){if(!AMB())return _tabs(t);
@@ -7135,6 +7139,25 @@ const _render=window.render;window.render=function(){const r=_render.apply(this,
 let q=0;new MutationObserver(()=>{if(q||!ON())return;q=requestAnimationFrame(()=>{q=0;strip()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
 })();
 </script>
+<script>
+/* ===== Round 98: live, no "match so far"; Extras folded into More like this as the last rail ===== */
+(()=>{
+const AMB=()=>[1,11].includes(S.o);
+const LIVE=()=>AMB()&&T[S.id]&&T[S.id].c==="live";
+const PLAY='<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>';
+const _lh=window.liveHead;window.liveHead=function(t){const h=_lh(t);return AMB()?h.replace(/<div class="pxms">[\s\S]*?<\/p><\/div>/,""):h};
+const poster=k=>{const x=T[k];return `<button class="pxp pxrp" data-go="${k}" aria-label="${esc(x.name)}"><span class="im" style="background-image:url(${x.portrait||x.art})"></span><b>${esc(x.name)}</b><small>${esc(x.c==="tv"?String(x.meta[1]||""):String(x.meta[0]||"")+" · "+String(x.meta[3]||"").split(",")[0])}</small></button>`};
+const wide=k=>{const x=T[k];return `<button class="pxex pxlvn" data-go="${k}" aria-label="${esc(x.name)}, live"><span class="im" style="background-image:url(${x.art})"><span class="lv"><i></i>LIVE</span></span><b>${esc(x.name)}</b></button>`};
+function highlights(t){const d=document.createElement("div");d.innerHTML=typeof liveHlHTML==="function"?liveHlHTML(t):"";
+ return [...d.querySelectorAll(".hlc")].map(b=>{const im=b.querySelector(".im"),dur=(b.querySelector(".d")||{}).textContent||"";return `<button class="pxex" data-act="trailer"><span class="im" style="${im?im.getAttribute("style"):""}"><i>${PLAY}</i><em>${esc(dur.trim())}</em></span><b>${esc((b.querySelector("b")||{}).textContent||"")}</b></button>`}).join("")}
+const rail=(title,sub,inner)=>inner?`<section class="pxrl"><div class="pxrh"><b>${title}</b>${sub?`<span>${sub}</span>`:""}</div><div class="pxrr">${inner}</div></section>`:"";
+const _body=window.bodyHTML;
+window.bodyHTML=function(id,t,one){if(!LIVE()||t.tabs[S.tab]!=="Discover")return _body(id,t,one);
+ const live=(ORDER.live||[]).filter(k=>T[k]&&k!==S.id),more=[...(ORDER.movie||[]),...(ORDER.tv||[])].filter(k=>T[k]).slice(0,8);
+ return `<div class="pxrails">${rail("Live now","Other matches",live.map(wide).join(""))}${rail("Popular on Xstream","",more.map(poster).join(""))}${rail("Highlights","From this match",highlights(t))}</div>`};
+})();
+</script>
+
 
 
 
