@@ -2338,7 +2338,7 @@ function syncSub(){const a=$("#ambSub");if(!a)return;a.hidden=S.o!==1;const os=$
 $("#bsSeg").onclick=e=>{const b=e.target.closest("[data-bs]");if(!b)return;S.bs=b.dataset.bs;$$("#bsSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()};
 $("#optOther").onclick=e=>{e.stopPropagation();if(S.o===1){S.o=6;S.view="watch";render()}};
 $("#otherSub").onclick=e=>{e.stopPropagation();const b=e.target.closest("[data-o]");if(!b)return;S.o=+b.dataset.o;S.view="watch";render()};
-$("#ambSub").onclick=e=>{e.stopPropagation();const b=e.target.closest("button");if(!b)return;if(b.dataset.sub!==undefined)S.sub=b.dataset.sub;if(b.dataset.cta)S.cta=b.dataset.cta;render()};
+$("#ambSub").onclick=e=>{if(e.target.closest("[data-pxcta]"))return;e.stopPropagation();const b=e.target.closest("button");if(!b)return;if(b.dataset.sub!==undefined)S.sub=b.dataset.sub;if(b.dataset.cta)S.cta=b.dataset.cta;render()};
 $("#opts").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;S.o=+b.dataset.o;S.view="watch";$$("#opts .opt").forEach(x=>x.setAttribute("aria-pressed",x===b));render()};
 $("#prof").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.p==="0"){U.name="";save()}setProf(b.dataset.p==="1")};
 function ldavHTML(){return (!S.prof&&!U.name)?`<span class="ldav anon" aria-label="No profile name yet">?</span>`:`<span class="ldav" style="${U.col?"background:"+U.col:""}">${esc((U.name||"V")[0].toUpperCase())}</span>`}
@@ -6129,7 +6129,7 @@ const ICX={crown:svg('<path d="M11.6 3.3a.5.5 0 0 1 .9 0l3 5.6a1 1 0 0 0 1.5.3l4
  gift:svg('<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>')};
 const _cta2=window.ctaHTML;
 window.ctaHTML=function(t){if(!AMB()||t.c==="live"||S.sub==="cta"||LAYOUT==="old")return _cta2(t);const note=n=>`<p class="ctanote pxnote">${n}</p>`;
- if(PCTA==="resume"){const sv=[S.sub,S.cta];S.sub="cta";S.cta="resume";const h=_cta2(t);S.sub=sv[0];S.cta=sv[1];return h+note("Continue from 1h 42m · Start over")}
+ if(PCTA==="resume"){const sv=[S.sub,S.cta];S.sub="cta";S.cta="resume";const h=_cta2(t);S.sub=sv[0];S.cta=sv[1];return h+note(t.c==="tv"?"Pick up where you left off · Start over":"Continue from 1h 42m · Start over")}
  if(PCTA==="subscribe")return `<button class="play pxcv" data-act="play">${ICX.crown}Subscribe to watch</button>${note("Included in Xstream Play · Plans from ₹149 a month")}`;
  if(PCTA==="upgrade")return `<button class="play pxcv" data-act="play">${ICX.up}Upgrade to watch</button>${note(`${(typeof PARTNER==="object"&&PARTNER[S.id])||"JioHotstar"} is not in your current subscription`)}`;
  if(PCTA==="claim")return `<button class="play" data-act="play">${IC.play}Claim and watch</button>${note("Already available with your ₹349 subscription")}`;
