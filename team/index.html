@@ -5789,6 +5789,25 @@ details.xp[open]>summary{margin-bottom:12px}
 #screen .pxls .pxlist{list-style:none}
 #screen .pxls .pxlist .row{cursor:default!important;background:none!important}
 #screen .pxls .pxlist .row:active{transform:none!important}
+
+/* ===== round 101: Taarak Mehta (long title, daily show) breathes ===== */
+/* long text titles: one calm size, two tidy lines */
+#scaler #screen #pg>.logo .t.block{font-size:30px!important;line-height:1.08!important;letter-spacing:.04em!important;max-width:320px;margin:0 auto;text-wrap:balance}
+#scaler #screen #pg>.logo:has(.t.block){margin-top:26px!important}
+#scaler #screen #pg>.logo:has(.t.block)+.pfr{margin-top:16px!important}
+/* episodes: one way to see more (View more), the old "Show more" only after that */
+#scaler #screen #eps .pxvm~.emore{display:none!important}
+#scaler #screen #eps .emore{margin-top:20px!important}
+/* range chips sit apart from the season row and the list */
+#scaler #screen #eps .rgpills{margin-top:14px!important;margin-bottom:6px!important;gap:8px}
+#scaler #screen #eps .rgpills button{height:30px!important;border-radius:15px!important;border:0!important;background:rgba(255,255,255,.06)!important;font-size:12.5px!important}
+#scaler #screen #eps .rgpills button[aria-pressed="true"]{background:rgba(255,255,255,.18)!important}
+/* more air between episode rows */
+#scaler #screen #eps>.er2{margin-top:20px!important}
+#scaler #screen #eps>.er2 .d{margin-top:4px}
+/* one style for FREE everywhere */
+#scaler #screen .er2 .ebd.free{background:none!important;padding:0!important;margin-left:8px!important;color:#89CBC7!important;font-size:11px!important;font-weight:800!important;letter-spacing:.06em!important;line-height:1!important}
+#scaler #screen #eps>.pxvm{margin-top:14px!important}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
