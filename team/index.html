@@ -7207,6 +7207,7 @@ function apply(){const scr=document.querySelector("#screen");if(!scr)return;scr.
  const pg=scr.querySelector("#pg");const at=pg&&(pg.querySelector(":scope>#pxll")||pg.querySelector(":scope>#syn2"));if(at)at.insertAdjacentHTML("afterend",line(t))}
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};
 window.addEventListener("click",e=>{const c=e.target.closest("[data-pxcast]");if(c)CD=c.dataset.pxcast==="desc"},true);
+setTimeout(()=>{if(typeof render==="function")render()},0);
 })();
 </script>
 <script>
