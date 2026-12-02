@@ -5740,6 +5740,30 @@ details.xp[open]>summary{margin-bottom:12px}
 /* ===== round 98 ===== */
 .pxlvn .im .lv{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 7px;border-radius:5px;background:#E8433A;font-size:10.5px;font-weight:800;letter-spacing:.05em;color:#fff}
 .pxlvn .im .lv i{width:5px;height:5px;border-radius:50%;background:#fff;position:static!important;display:block!important;box-shadow:none!important}
+
+/* ===== round 99: live Schedule tab ===== */
+.pxsch{padding-top:6px}
+.pxsch-h{margin:14px 0 2px;font-size:13.5px;color:rgba(255,255,255,.6)}
+.pxsch-g{margin-top:16px}
+.pxsch-g .pxs6{display:block;font-size:16px;font-weight:700;margin-bottom:4px}
+.pxsch-r{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.pxsch-r .pxs1{flex:none;width:52px;height:62px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.pxsch-r .pxs1 small{font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.pxsch-r .pxs1 b{font-size:20px;font-weight:700;line-height:1.1}
+.pxsch-r .pxs2{flex:1;min-width:0}
+.pxsch-r .pxs3{display:flex;align-items:center;gap:6px;font-size:14.5px;white-space:nowrap;overflow:hidden}
+.pxsch-r .pxs3 b{font-weight:650;overflow:hidden;text-overflow:ellipsis}
+.pxsch-r .pxs3 em{font-style:normal;font-size:12px;color:rgba(255,255,255,.45);margin:0 2px}
+.pxsch-r .pxs3 img{flex:none;width:20px;height:14px;object-fit:cover;border-radius:2px}
+.pxsch-r .pxs3 i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:7px;font-weight:800}
+.pxsch-r .pxs4{display:block;margin-top:3px;font-size:12.5px;color:rgba(255,255,255,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pxsch-r .pxs7{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff}
+.pxsch-r .pxs7 svg{width:18px;height:18px}
+.pxsch-r .pxs7[aria-pressed="true"]{background:#fff;color:#111}
+.pxsch-none{margin-top:20px;color:rgba(255,255,255,.6)}
+.pxsch-g .pxs6{color:#fff}
+.pxsch-r .pxs2,.pxsch-r .pxs3,.pxsch-r .pxs4{opacity:1;visibility:visible}
+#screen .pxsch-r .pxs3 b{color:#fff!important}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -5834,7 +5858,7 @@ window.mediaHTML=function(t){let h0=_media(t);if(useYT(t)&&!/class="ytf fg/.test
 /* ---------- tabs ---------- */
 function orderTabs(){Object.values(T).forEach(t=>{if(!t.tabs)return;if(!t._tabs)t._tabs=t.tabs.slice();
  if(!AMB()){t.tabs=t._tabs.slice();return}
- if(t.c==="live"){t.tabs=S.sub==="jhm"?[...t._tabs.filter(x=>x!=="Discover"&&x!=="Highlights"),"Discover"]:[...t._tabs.filter(x=>x!=="Discover"&&x!=="Highlights"),"Languages","Discover"];return}
+ if(t.c==="live"){t.tabs=S.sub==="jhm"?[...t._tabs.filter(x=>x!=="Discover"&&x!=="Highlights"),"Schedule","Discover"]:[...t._tabs.filter(x=>x!=="Discover"&&x!=="Highlights"),"Languages","Schedule","Discover"];return}
  const ep=t._tabs.includes("Episodes")?["Episodes"]:[];const rest=t._tabs.filter(x=>x!=="Reviews"&&x!=="Discover"&&x!=="Episodes");t.tabs=[...ep,...(ep.length?["Free"]:[]),"Reviews","Discover",...rest.filter(x=>x!=="Extras")]})}
 const _tabs=window.tabsHTML;
 window.tabsHTML=function(t){if(!AMB())return _tabs(t);
@@ -7157,6 +7181,34 @@ window.bodyHTML=function(id,t,one){if(!LIVE()||t.tabs[S.tab]!=="Discover")return
  return `<div class="pxrails">${rail("Live now","Other matches",live.map(wide).join(""))}${rail("Popular on Xstream","",more.map(poster).join(""))}${rail("Highlights","From this match",highlights(t))}</div>`};
 })();
 </script>
+<script>
+/* ===== Round 99: live, a Schedule tab with upcoming matches ===== */
+(()=>{
+const AMB=()=>[1,11].includes(S.o);
+const svg=p=>`<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const BELL=svg('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'),CHK=svg('<path d="M20 6 9 17l-5-5"/>');
+const IN={n:"India",img:"assets/r/live_in.png"},AU={n:"Australia",img:"assets/r/live_au.png"};
+const C=(n,c,bg,fg)=>({n,crest:c,bg,fg});
+const RMA=C("Real Madrid","RMA","#F4F1E8","#1B2A6B"),MCI=C("Man City","MCI","#6CABDD","#0B2545"),BAY=C("Bayern","FCB","#DC052D","#fff"),PSG=C("PSG","PSG","#004170","#fff"),ARS=C("Arsenal","ARS","#EF0107","#fff"),BAR=C("Barcelona","BAR","#A50044","#FDB913"),INT=C("Inter","INT","#0068A8","#fff"),LIV=C("Liverpool","LIV","#C8102E","#fff");
+const F=(n,c)=>({n,crest:c,bg:"#2A2A2E",fg:"#fff"});
+/* d = days from today, then teams, title line, venue, time */
+const SCH={
+ final:{head:"India vs Australia, ODI and T20I series",groups:[["Rest of the series",[[5,IN,AU,"3rd ODI","M. Chinnaswamy Stadium, Bengaluru","1:30 PM"]]],["T20I series",[[8,IN,AU,"1st T20I","Eden Gardens, Kolkata","7:00 PM"],[10,IN,AU,"2nd T20I","Narendra Modi Stadium, Ahmedabad","7:00 PM"],[13,IN,AU,"3rd T20I","Wankhede Stadium, Mumbai","7:00 PM"]]]]},
+ derby:{head:"UEFA Champions League, quarter-finals",groups:[["This round",[[1,ARS,BAR,"Quarter-final, 1st leg","Emirates Stadium, London","12:30 AM"],[2,LIV,INT,"Quarter-final, 1st leg","Anfield, Liverpool","12:30 AM"]]],["Second legs",[[7,MCI,RMA,"Quarter-final, 2nd leg","Etihad Stadium, Manchester","12:30 AM"],[8,PSG,BAY,"Quarter-final, 2nd leg","Parc des Princes, Paris","12:30 AM"]]]]},
+ ufc:{head:"Upcoming UFC events",groups:[["Next events",[[11,F("Makhachev","IM"),F("Tsarukyan","AT"),"UFC 301 · Lightweight title","T-Mobile Arena, Las Vegas","8:30 AM"],[18,F("Adesanya","IA"),F("Strickland","SS"),"UFC Fight Night · Middleweight","UFC Apex, Las Vegas","6:00 AM"],[25,F("Pantoja","AP"),F("Royval","BR"),"UFC 302 · Flyweight title","Madison Square Garden, New York","8:30 AM"]]]]}};
+const REM={};
+const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function day(n){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return d}
+const side=t=>t.img?`<img src="${t.img}" alt="">`:`<i style="background:${t.bg};color:${t.fg}">${esc(t.crest)}</i>`;
+function schedHTML(t){const s=SCH[S.id];if(!s)return `<p class="pxsch-none">No upcoming matches yet.</p>`;
+ return `<div class="pxsch"><p class="pxsch-h">${esc(s.head)}</p>${s.groups.map(g=>`<div class="pxsch-g"><b class="pxs6">${esc(g[0])}</b>${g[1].map(m=>{const d=day(m[0]),k=S.id+":"+m[3]+":"+m[1].n;const on=!!REM[k];const when=WD[d.getDay()];
+  return `<div class="pxsch-r"><span class="pxs1"><small>${MO[d.getMonth()]}</small><b>${d.getDate()}</b><small>${when}</small></span><span class="pxs2"><span class="pxs3">${side(m[1])}<b>${esc(m[1].n)}</b><em>vs</em>${side(m[2])}<b>${esc(m[2].n)}</b></span><span class="pxs4">${esc(m[3])}</span><span class="pxs4">${esc(m[5])} · ${esc(m[4])}</span></span><button type="button" class="pxs7" data-pxschr="${esc(k)}" aria-pressed="${on}" aria-label="Remind me about ${esc(m[1].n)} vs ${esc(m[2].n)}">${on?CHK:BELL}</button></div>`}).join("")}</div>`).join("")}</div>`}
+const _body=window.bodyHTML;
+window.bodyHTML=function(id,t,one){if(AMB()&&t.c==="live"&&t.tabs[S.tab]==="Schedule")return schedHTML(t);return _body(id,t,one)};
+document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxschr]");if(!b)return;e.stopPropagation();const k=b.dataset.pxschr;REM[k]=!REM[k];b.setAttribute("aria-pressed",REM[k]);b.innerHTML=REM[k]?CHK:BELL;toast(REM[k]?"We'll remind you before it starts":"Reminder removed")},true);
+})();
+</script>
+
 
 
 
