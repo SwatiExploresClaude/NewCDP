@@ -7277,7 +7277,7 @@ function arm(){const m=document.querySelector("#screen #pg>.media");if(!m)return
  const go=()=>c.classList.add("pxcpf");const v=m.querySelector("video");
  if(m.querySelector("iframe"))setTimeout(go,2500);else if(v){if(!v.paused&&v.currentTime>0)setTimeout(go,1800);else v.addEventListener("playing",()=>setTimeout(go,1800),{once:true})}}
 /* details line: shrink a little until both genres fit */
-function fitMeta(){const m=document.querySelector("#screen #pg .pxmeta");if(!m)return;m.style.removeProperty("font-size");m.classList.remove("pxtight");
+function fitMeta(){return;const m=document.querySelector("#screen #pg .pxmeta");if(!m)return;m.style.removeProperty("font-size");m.classList.remove("pxtight");
  const over=()=>m.scrollWidth>m.clientWidth+1;if(!over())return;m.classList.add("pxtight");for(const fs of [13,12.5,12]){if(!over())break;m.style.setProperty("font-size",fs+"px","important")}}
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);arm();fitMeta();return r};
 setTimeout(fitMeta,0);addEventListener("load",()=>setTimeout(fitMeta,50));document.addEventListener("click",e=>{if(e.target.closest("#screen [data-pxa]"))setTimeout(fitMeta,60)},true);
