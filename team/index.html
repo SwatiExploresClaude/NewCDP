@@ -2171,6 +2171,7 @@ img{display:block;max-width:100%}
       <div class="srow"><span>Cast<small>Names open a page for each person, or list them under the description</small></span><div class="seg sm" role="group" aria-label="Cast" id="pxCast"><button data-pxcast="photos" aria-pressed="true">Photos</button><button data-pxcast="names" aria-pressed="false">Names</button><button data-pxcast="desc" aria-pressed="false">Under description</button></div></div>
       <div class="srow"><span>Phone<small>Turn it sideways: the trailer goes full screen</small></span><div class="seg sm" role="group" aria-label="Phone orientation" id="pxOr"><button data-pxor="port" aria-pressed="true">Upright</button><button data-pxor="land" aria-pressed="false">Sideways</button></div></div>
       <div class="srow"><span>Next episode (TV)<small>Show-level tag, plus tags on the episode list</small></span><div class="seg sm" role="group" aria-label="Next episode tag" id="pxNx"><button data-pxnx="off" aria-pressed="true">Off</button><button data-pxnx="tag" aria-pressed="false">In tags</button><button data-pxnx="video" aria-pressed="false">On video</button><button data-pxnx="eps" aria-pressed="false">Episodes only</button></div></div>
+      <div class="srow"><span>Partner logo<small>Where the channel partner shows</small></span><div class="seg sm" role="group" aria-label="Partner logo position" id="pxCp"><button data-pxcp="video" aria-pressed="true">On trailer</button><button data-pxcp="cta" aria-pressed="false">Under button</button><button data-pxcp="tags" aria-pressed="false">In tags</button></div></div>
       <div class="srow"><span>Upcoming release date<small>Where the date sits, and how big</small></span><div class="seg sm" role="group" aria-label="Upcoming release date" id="pxDv"><button data-pxdv="small" aria-pressed="true">Small</button><button data-pxdv="big" aria-pressed="false">Card</button><button data-pxdv="badge" aria-pressed="false">Poster tile</button><button data-pxdv="cal" aria-pressed="false">Calendar</button></div></div>
       <div class="srow"><span>More like this<small>Rails only, or a grid on top</small></span><div class="seg sm" role="group" aria-label="More like this layout" id="pxMlt"><button data-pxmlt="rails" aria-pressed="true">Rails</button><button data-pxmlt="hybrid" aria-pressed="false">Grid + rails</button></div></div>
       <div class="srow"><span>Profile name<small id="profNote">Comments post straight away.</small></span><div class="seg sm" role="group" aria-label="Profile name" id="prof"><button data-p="1" aria-pressed="true">Created</button><button data-p="0" aria-pressed="false">Not yet</button></div></div>
@@ -5811,6 +5812,12 @@ details.xp[open]>summary{margin-bottom:12px}
 
 
 #scaler #screen #pg>.media video.pxytfb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1!important;z-index:1}
+
+/* partner logo positions */
+#scaler #screen.pxcpoff #pg>.media .cpb{display:none!important}
+#scaler #screen .ctanote.pxcpw{display:flex!important;align-items:center;justify-content:center;gap:7px}
+#scaler #screen .ctanote .pxcpn{width:18px;height:18px;border-radius:5px;object-fit:cover;flex:none}
+#scaler #screen .pfr .pxcpt img{width:17px!important;height:17px!important;border-radius:4px;object-fit:cover}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -7307,6 +7314,19 @@ function fallback(){const t=T[S.id];if(!t||!t.video)return;const scr=document.qu
 function arm(){const my=++gen;clearTimeout(tm);tm=setTimeout(()=>{if(my===gen)fallback()},5000)}
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);arm();return r};
 setTimeout(arm,0);
+})();
+</script>
+<script>
+/* ===== Round 104: partner logo position (on trailer / under the Watch button / in the tags) ===== */
+(()=>{let CP="video";
+function apply(){const scr=document.querySelector("#screen");if(!scr)return;scr.querySelectorAll(".pxcpn,.pxcpt").forEach(x=>x.remove());scr.classList.remove("pxcpoff");
+ const amb=[1,11].includes(S.o);if(CP==="video"||!amb)return;const c=scr.querySelector("#pg>.media .cpb");if(!c)return;const img=c.querySelector("img");if(!img)return;
+ const name=(img.getAttribute("alt")||"").trim(),src=img.getAttribute("src");scr.classList.add("pxcpoff");
+ if(CP==="cta"){const n=scr.querySelector("#pg .ctanote");const h=`<img class="pxcpn" src="${src}" alt="">`;if(n){n.classList.add("pxcpw");n.insertAdjacentHTML("afterbegin",h)}else{const pl=scr.querySelector("#pg .play");pl&&pl.insertAdjacentHTML("afterend",`<p class="ctanote pxnote pxcpw pxcpt">${h}On ${name}</p>`)}}
+ if(CP==="tags"){const r=scr.querySelector("#pg .pfr");if(!r)return;r.insertAdjacentHTML("afterbegin",`<span class="pxt pxcpt"><img src="${src}" alt="">${name}</span>`);let g=0;while(r.scrollWidth>r.clientWidth+1&&g++<3){const ts=[...r.querySelectorAll(".pxt:not(.pxcpt)")];if(ts.length<2)break;ts[ts.length-1].remove()}}}
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pxcp]");if(!b)return;CP=b.dataset.pxcp;document.querySelectorAll("[data-pxcp]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ if(![1,11].includes(S.o)){const o=document.querySelector('#opts [data-o="1"]');if(o){o.click();return}}render()},true);
 })();
 </script>
 </body></html>
