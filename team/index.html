@@ -2172,7 +2172,6 @@ img{display:block;max-width:100%}
       <div class="srow"><span>Phone<small>Turn it sideways: the trailer goes full screen</small></span><div class="seg sm" role="group" aria-label="Phone orientation" id="pxOr"><button data-pxor="port" aria-pressed="true">Upright</button><button data-pxor="land" aria-pressed="false">Sideways</button></div></div>
       <div class="srow"><span>Next episode (TV)<small>Show-level tag, plus tags on the episode list</small></span><div class="seg sm" role="group" aria-label="Next episode tag" id="pxNx"><button data-pxnx="off" aria-pressed="true">Off</button><button data-pxnx="tag" aria-pressed="false">In tags</button><button data-pxnx="video" aria-pressed="false">On video</button><button data-pxnx="eps" aria-pressed="false">Episodes only</button></div></div>
       <div class="srow"><span>Upcoming release date<small>Where the date sits, and how big</small></span><div class="seg sm" role="group" aria-label="Upcoming release date" id="pxDv"><button data-pxdv="small" aria-pressed="true">Small</button><button data-pxdv="big" aria-pressed="false">Card</button><button data-pxdv="badge" aria-pressed="false">Poster tile</button><button data-pxdv="cal" aria-pressed="false">Calendar</button></div></div>
-      <div class="srow"><span>Languages<small>Pill on the video (audio only), or in the details line</small></span><div class="seg sm" role="group" aria-label="Languages" id="pxLv"><button data-pxlv="menu" aria-pressed="true">Pill + menu</button><button data-pxlv="meta" aria-pressed="false">Details line</button></div></div>
       <div class="srow"><span>More like this<small>Rails only, or a grid on top</small></span><div class="seg sm" role="group" aria-label="More like this layout" id="pxMlt"><button data-pxmlt="rails" aria-pressed="true">Rails</button><button data-pxmlt="hybrid" aria-pressed="false">Grid + rails</button></div></div>
       <div class="srow"><span>Profile name<small id="profNote">Comments post straight away.</small></span><div class="seg sm" role="group" aria-label="Profile name" id="prof"><button data-p="1" aria-pressed="true">Created</button><button data-p="0" aria-pressed="false">Not yet</button></div></div>
       <div hidden><div class="seg" id="bsSeg"><button data-bs="rails" aria-pressed="true">Rails</button></div></div>
@@ -6817,13 +6816,14 @@ document.addEventListener("click",e=>{if(e.target.closest("#screen [data-rmedit]
 /* ===== Round 89: two ways to show languages ===== */
 (()=>{
 const AMB=()=>[1,11].includes(S.o);
-let LV="menu";
+let LV="meta";
 const lab=()=>{const s=document.querySelector("#screen .media .pxlg span");return s?s.textContent.trim():(langsOf(S.id)[0]||"")};
 function chip(){const m=document.querySelector("#screen .pxmeta");if(!m)return;m.querySelector(".pxml2")?.remove();
  const scr=document.querySelector("#screen");scr&&scr.classList.toggle("pxlgA",LV==="meta"&&AMB());
  if(LV!=="meta"||!AMB())return;const t=T[S.id];if(!t||t.c==="live")return;const L=langsOf(S.id);if(!L.length)return;
  const sp=[...m.children].filter(x=>x.tagName==="SPAN"&&!x.classList.contains("pxml"));const g=sp[sp.length-1];if(g&&sp.length>3)g.textContent=g.textContent.split(",")[0];(g&&sp.length>3?g:m).insertAdjacentHTML(g&&sp.length>3?"beforebegin":"beforeend",`<span class="pxml2" role="button" tabindex="0" data-pxml2 aria-label="Audio in ${esc(L[0])} and ${L.length-1} more languages">${esc(L[0])}${L.length>1?`<i>+${L.length-1} more</i>`:""}</span>`)}
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);chip();return r};
+setTimeout(chip,0);addEventListener("load",()=>setTimeout(chip,0));
 /* "Pill menu": the pill opens a small audio menu on the video itself */
 const CK='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 function closeMenu(){const m=document.querySelector("#screen .pxamenu");if(!m)return;m.classList.remove("show");const p=document.querySelector("#screen .media .pxlg");p&&p.setAttribute("aria-expanded","false");setTimeout(()=>m.remove(),200)}
