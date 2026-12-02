@@ -5809,6 +5809,8 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen .er2 .ebd.free{background:none!important;padding:0!important;margin-left:8px!important;color:#89CBC7!important;font-size:11px!important;font-weight:800!important;letter-spacing:.06em!important;line-height:1!important}
 #scaler #screen #eps>.pxvm{margin-top:14px!important}
 
+
+#scaler #screen #pg>.media video.pxytfb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1!important;z-index:1}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -7294,4 +7296,17 @@ setTimeout(arm,0);addEventListener("load",()=>setTimeout(arm,0));
 
 
 
+<script>
+/* ===== Round 103: if a YouTube trailer can't start (blocked or offline), play the title's own clip instead ===== */
+(()=>{let tm=0,gen=0;
+function fallback(){const t=T[S.id];if(!t||!t.video)return;const scr=document.querySelector("#screen");if(!scr)return;
+ scr.querySelectorAll("iframe.ytf").forEach(fr=>{if(fr.classList.contains("ld"))return;const fg=fr.classList.contains("fg");
+  const v=document.createElement("video");v.src=t.video;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");
+  if(fg){v.className="pxytfb";const img=fr.parentElement.querySelector(":scope>img");if(img){const op=img.getAttribute("style");if(op)v.setAttribute("style",op)}}else{v.className="pbv on"}
+  fr.replaceWith(v);v.play().catch(()=>{});if(fg)fr.parentElement&&fr.parentElement.classList.add("playing")})}
+function arm(){const my=++gen;clearTimeout(tm);tm=setTimeout(()=>{if(my===gen)fallback()},5000)}
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);arm();return r};
+setTimeout(arm,0);
+})();
+</script>
 </body></html>
