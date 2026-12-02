@@ -5784,6 +5784,11 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen .pxmeta>span+span::before{margin:0 7px!important}
 #scaler #screen .pxmeta.pxtight{padding-left:12px!important;padding-right:12px!important}
 #scaler #screen .pxmeta.pxtight>span+span::before{margin:0 5px!important}
+
+/* languages sheet: a read-only list */
+#screen .pxls .pxlist{list-style:none}
+#screen .pxls .pxlist .row{cursor:default!important;background:none!important}
+#screen .pxls .pxlist .row:active{transform:none!important}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -5849,7 +5854,7 @@ window.bannersHTML=function(t){return AMB()&&!BANNER?"":_bn(t)};
 const SUBS=["Off","English","Hindi"];let curSub="English";
 function langSheet(){const L=langsOf(S.id),cur=curLang();
  return `<div class="pxls" id="pxls"><div class="scrim" data-pxlx></div><div class="card" role="dialog" aria-label="Languages"><div class="grab"></div><h3>Audio languages</h3><p class="sub">Available in ${L.length} languages</p>
-  <div class="rows">${L.map((l,i)=>`<button class="row" data-pxa="${esc(l)}" aria-pressed="${l===cur}"><span><b>${esc(l)}</b><small>${i===0?"Original audio":"Dubbed"}</small></span><i class="rd"></i></button>`).join("")}</div>
+  <ul class="rows pxlist">${L.map((l,i)=>`<li class="row"><span><b>${esc(l)}</b><small>${i===0?"Original audio":"Dubbed"}</small></span></li>`).join("")}</ul>
   <button class="done" data-pxlx>Done</button></div></div>`}
 function openLangs(){const scr=$("#screen");let el=$("#pxls");if(el)el.remove();scr.insertAdjacentHTML("beforeend",langSheet());el=$("#pxls");requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("show")))}
 function closeLangs(){const el=$("#pxls");if(!el)return;el.classList.remove("show");setTimeout(()=>el.remove(),350)}
