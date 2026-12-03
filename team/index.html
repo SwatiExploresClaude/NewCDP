@@ -2167,6 +2167,7 @@ img{display:block;max-width:100%}
     </section>
     <section class="stp">
       <div class="sth"><span class="sn">4</span><div><b>Page settings</b><small>Switches for the whole page</small></div></div>
+      <div class="srow"><span>Style<small>Overall look of the page</small></span><div class="seg sm" role="group" aria-label="Page style" id="pxSt"><button data-pxst="" aria-pressed="true">Current</button><button data-pxst="refined" aria-pressed="false">Refined</button><button data-pxst="editorial" aria-pressed="false">Editorial</button><button data-pxst="panels" aria-pressed="false">Panels</button></div></div>
       <div class="srow"><span>Icons<small>Tags, Discuss and Reviews</small></span><div class="seg sm" role="group" aria-label="Icon style" id="pxIc"><button data-pxic="3d" aria-pressed="true">3D</button><button data-pxic="glass" aria-pressed="false">Frosted glass</button></div></div>
       <div class="srow"><span>Promotion banners</span><div class="seg sm" role="group" aria-label="Promotion banners" id="pxBn"><button data-pxbn="1" aria-pressed="false">On</button><button data-pxbn="0" aria-pressed="true">Off</button></div></div>
       <div class="srow"><span>Phone<small>Turn it sideways: the trailer goes full screen</small></span><div class="seg sm" role="group" aria-label="Phone orientation" id="pxOr"><button data-pxor="port" aria-pressed="true">Upright</button><button data-pxor="land" aria-pressed="false">Sideways</button></div></div>
@@ -5823,6 +5824,69 @@ details.xp[open]>summary{margin-bottom:12px}
 
 /* frosted glass icons: a touch larger than the 3D set at the same box size */
 #screen img.pxgl{transform:scale(1.18)}
+
+/* ================= page styles ================= */
+/* ---- Refined: centred, airy, quiet ---- */
+#scaler #screen.pxs-refined #pg>.logo{margin-top:32px!important}
+#scaler #screen.pxs-refined #pg>.pfr{margin-top:20px!important;gap:18px!important}
+#scaler #screen.pxs-refined #pg>.pfr .pxt{font-size:13px!important;font-weight:500!important;color:rgba(255,255,255,.78)!important;gap:6px!important}
+#scaler #screen.pxs-refined #pg>.pfr .pxt img{width:15px!important;height:15px!important;opacity:.9}
+#scaler #screen.pxs-refined #pg>.pxmeta{margin-top:10px!important;font-size:12.5px!important;letter-spacing:.02em;color:rgba(255,255,255,.5)!important}
+#scaler #screen.pxs-refined #pg>.pxmeta>span+span::before{content:"·"!important;margin:0 8px!important;color:rgba(255,255,255,.3)!important}
+#scaler #screen.pxs-refined #pg>.play{margin-top:32px!important;height:50px!important;border-radius:25px!important;font-size:15.5px!important;font-weight:600!important;letter-spacing:.01em}
+#scaler #screen.pxs-refined #pg>.ctanote{margin-top:12px!important;font-size:12px!important;color:rgba(255,255,255,.42)!important}
+#scaler #screen.pxs-refined #pg>.acts{margin:30px 18px 0!important;padding:18px 8px!important;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+#scaler #screen.pxs-refined #pg>.acts button,#scaler #screen.pxs-refined #pg>.acts .rate2>button{font-size:11.5px!important;color:rgba(255,255,255,.6)!important;gap:8px!important}
+#scaler #screen.pxs-refined #pg>.acts svg{width:22px!important;height:22px!important;stroke-width:1.6}
+#scaler #screen.pxs-refined #pg>.syn2{margin-top:26px!important;font-size:14.5px!important;line-height:1.65!important;color:rgba(255,255,255,.72)!important}
+#scaler #screen.pxs-refined #pg>.pxcl{margin-top:14px!important;font-size:13px!important;line-height:1.7!important}
+#scaler #screen.pxs-refined #pg>.tabs{margin-top:40px!important;gap:28px!important}
+#scaler #screen.pxs-refined #pg>.tabs button{font-size:15px!important;font-weight:500!important}
+#scaler #screen.pxs-refined #pg>.tabs button[aria-selected="true"]{font-weight:600!important}
+
+/* ---- Editorial: left aligned, magazine rhythm ---- */
+#scaler #screen.pxs-editorial #pg>.logo{margin:30px 18px 0!important;padding:0!important;justify-content:flex-start!important}
+#scaler #screen.pxs-editorial #pg>.logo .t{text-align:left!important}
+#scaler #screen.pxs-editorial #pg>.logo img{max-height:52px!important;width:auto!important;translate:none!important;object-position:left center}
+#scaler #screen.pxs-editorial #pg>.pfr{justify-content:flex-start!important;margin:18px 18px 0!important;gap:16px!important}
+#scaler #screen.pxs-editorial #pg>.pfr .pxt{font-size:13px!important;font-weight:600!important;color:#fff!important}
+#scaler #screen.pxs-editorial #pg>.pfr .pxt img{width:15px!important;height:15px!important}
+#scaler #screen.pxs-editorial #pg>.pxmeta{padding:0 18px!important;margin-top:8px!important;font-size:13px!important;color:rgba(255,255,255,.55)!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)!important;mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)!important}
+#scaler #screen.pxs-editorial #pg>.pxmeta>span:first-child{margin-left:0!important}
+#scaler #screen.pxs-editorial #pg>.play{margin-top:26px!important;height:50px!important;border-radius:12px!important;font-size:15.5px!important}
+#scaler #screen.pxs-editorial #pg>.ctanote{text-align:left!important;margin:10px 18px 0!important;font-size:12.5px!important;color:rgba(255,255,255,.45)!important}
+#scaler #screen.pxs-editorial #pg>.acts{justify-content:flex-start!important;gap:28px!important;margin:24px 18px 0!important;padding:0!important}
+#scaler #screen.pxs-editorial #pg>.acts button,#scaler #screen.pxs-editorial #pg>.acts .rate2>button{min-width:0!important;font-size:11.5px!important;color:rgba(255,255,255,.62)!important}
+#scaler #screen.pxs-editorial #pg>.acts svg{width:22px!important;height:22px!important}
+#scaler #screen.pxs-editorial #pg>.syn2{margin-top:30px!important;font-size:15px!important;line-height:1.65!important;color:rgba(255,255,255,.8)!important}
+#scaler #screen.pxs-editorial #pg>.pxlab{margin:30px 18px 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.09);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+#scaler #screen.pxs-editorial #pg>.pxlab+.syn2{margin-top:8px!important;padding-top:0!important;border-top:0!important}
+#scaler #screen.pxs-editorial #pg>.pxcl{margin-top:18px!important;font-size:13.5px!important;line-height:1.7!important}
+#scaler #screen.pxs-editorial #pg>.pxcl span{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)!important;margin-top:10px}
+#scaler #screen.pxs-editorial #pg>.tabs{margin-top:36px!important}
+#scaler #screen.pxs-editorial #pg>.tabs button{font-size:13px!important;font-weight:700!important;letter-spacing:.08em;text-transform:uppercase}
+
+/* ---- Panels: information grouped on soft cards ---- */
+#scaler #screen.pxs-panels #pg>.pxpan{margin:16px 12px 0;padding:20px 6px 18px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.035));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.05)}
+#scaler #screen.pxs-panels #pg>.pxpan.pa{margin-top:-24px;position:relative;z-index:2;padding-top:24px;-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%)}
+#scaler #screen.pxs-panels #pg>.pxpan.pa>.logo{margin-top:0!important}
+#scaler #screen.pxs-panels #pg>.pxpan .pfr{margin-top:16px!important}
+#scaler #screen.pxs-panels #pg>.pxpan .pfr .pxt{font-size:13px!important}
+#scaler #screen.pxs-panels #pg>.pxpan .pxmeta{margin-top:10px!important;font-size:12.5px!important}
+#scaler #screen.pxs-panels #pg>.pxpan .play{margin:22px 12px 0!important;width:calc(100% - 24px)!important;border-radius:16px!important;height:50px!important}
+#scaler #screen.pxs-panels #pg>.pxpan .ctanote{margin-top:10px!important;font-size:12px!important}
+#scaler #screen.pxs-panels #pg>.pxpan .acts{margin:18px 6px 0!important;padding:16px 10px 0!important;border-top:1px solid rgba(255,255,255,.07)}
+#scaler #screen.pxs-panels #pg>.pxpan .acts svg{width:22px!important;height:22px!important}
+#scaler #screen.pxs-panels #pg>.pxpan .acts button,#scaler #screen.pxs-panels #pg>.pxpan .acts .rate2>button{font-size:11.5px!important}
+#scaler #screen.pxs-panels #pg>.pxpan.pb{padding:18px 4px}
+#scaler #screen.pxs-panels #pg>.pxpan.pb .syn2{margin:0 14px!important;font-size:14.5px!important;line-height:1.6!important}
+#scaler #screen.pxs-panels #pg>.pxpan.pb .pxcl{margin:12px 14px 0!important;font-size:13px!important}
+#scaler #screen.pxs-panels #pg>.tabs{margin-top:26px!important}
+
+/* every style: Rate lines up with the other actions */
+#scaler #screen[class*="pxs-"] #pg .acts .rt2{width:22px!important;height:22px!important;display:grid!important;place-items:center}
+#scaler #screen[class*="pxs-"] #pg .acts .rt2 svg{width:22px!important;height:22px!important}
+#scaler #screen.pxs-editorial #pg>.pfr{margin-top:20px!important}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -7344,6 +7408,19 @@ function swap(){const scr=document.querySelector("#screen");if(!scr)return;const
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);swap();return r};
 let q=0;new MutationObserver(()=>{if(q||IC2!=="glass")return;q=requestAnimationFrame(()=>{q=0;swap()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pxic]");if(!b)return;IC2=b.dataset.pxic;document.querySelectorAll("[data-pxic]").forEach(x=>x.setAttribute("aria-pressed",x===b));swap()},true);
+})();
+</script>
+<script>
+/* ===== Round 106: page styles (Current / Refined / Editorial / Panels) ===== */
+(()=>{let ST="";
+function apply(){const scr=document.querySelector("#screen");if(!scr)return;["refined","editorial","panels"].forEach(k=>scr.classList.toggle("pxs-"+k,ST===k&&[1,11].includes(S.o)));
+ const pg=scr.querySelector("#pg");if(!pg)return;pg.querySelectorAll(":scope>.pxpan").forEach(w=>{while(w.firstChild)w.before(w.firstChild);w.remove()});
+ if(ST==="panels"&&[1,11].includes(S.o)){const grp=(sel,cls)=>{const els=sel.map(q=>pg.querySelector(":scope>"+q)).filter(Boolean);if(!els.length)return;const w=document.createElement("div");w.className="pxpan "+cls;els[0].before(w);els.forEach(e=>w.appendChild(e))};
+  grp([".logo",".pfr",".pxmeta",".play",".pxcta",".ctanote",".acts"],"pa");grp([".syn2","#pxll",".pxcl"],"pb")}
+ pg.querySelectorAll(":scope>.pxlab").forEach(x=>x.remove());if(ST==="editorial"&&[1,11].includes(S.o)){const sy=pg.querySelector(":scope>.syn2");if(sy)sy.insertAdjacentHTML("beforebegin",'<div class="pxlab">Story</div>');if(typeof fitSyn==="function")requestAnimationFrame(fitSyn)}}
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pxst]");if(!b)return;ST=b.dataset.pxst;document.querySelectorAll("[data-pxst]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ if(![1,11].includes(S.o)){const o=document.querySelector('#opts [data-o="1"]');if(o){o.click();return}}render()},true);
 })();
 </script>
 </body></html>
