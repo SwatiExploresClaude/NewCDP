@@ -6252,7 +6252,7 @@ function aboutSheet(t){const L=langsOf(S.id);const g=(typeof gensOf==="function"
  return `<div class="pxls pxab" id="pxls"><div class="scrim" data-pxlx></div><div class="card" role="dialog" aria-label="About ${esc(t.name)}"><div class="grab"></div><button type="button" class="ab-x" data-pxlx aria-label="Close">${svg('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>')}</button>
   <h3>${esc(t.name)}</h3><p class="sub">${esc(g)}</p>
   <p class="ab-syn">${esc(t.syn||"")}</p>
-  <div class="ab-lg" id="pxabL"><div><span>Audio</span><b>${L.slice(0,2).map(esc).join(", ")}${L.length>2?` <button type="button" class="ab-more" data-pxabm data-all="${esc(L.join(", "))}">+${L.length-2} more</button>`:""}</b></div><div><span>Subtitles</span><b>English, Hindi</b></div></div>
+  <div class="ab-lg" id="pxabL"><div><span>Audio</span><b>${L.map(esc).join(", ")}</b></div><div><span>Subtitles</span><b>English, Hindi</b></div></div>
   <div class="ab-b"><span>${esc(t.meta[0])}</span><span>${esc(t.meta[1])}</span><i>${esc(t.meta[2])}</i>${BADGES.map(b=>`<i>${b}</i>`).join("")}</div>
   ${star.length?`<h4>Cast and crew</h4>${row("Starring",star.map(c=>esc(c[1])).join(", "))}${dir.length?row("Director",dir.map(c=>esc(c[1])).join(", ")):""}`:""}
   <h4>Information</h4>${row("Released",esc(t.meta[0]))}${row("Runtime",esc(t.meta[1]))}${row("Rated",esc(t.meta[2]))}${row("Genre",esc(g))}
