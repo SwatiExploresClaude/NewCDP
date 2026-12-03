@@ -2167,7 +2167,7 @@ img{display:block;max-width:100%}
     </section>
     <section class="stp">
       <div class="sth"><span class="sn">4</span><div><b>Page settings</b><small>Switches for the whole page</small></div></div>
-      <div class="srow"><span>Icons<small>Tags, Discuss and Reviews</small></span><div class="seg sm" role="group" aria-label="Icon style" id="pxIc"><button data-pxic="3d" aria-pressed="true">3D</button><button data-pxic="glass" aria-pressed="false">Liquid glass</button></div></div>
+      <div class="srow"><span>Icons<small>Tags, Discuss and Reviews</small></span><div class="seg sm" role="group" aria-label="Icon style" id="pxIc"><button data-pxic="3d" aria-pressed="true">3D</button><button data-pxic="glass" aria-pressed="false">Frosted glass</button></div></div>
       <div class="srow"><span>Promotion banners</span><div class="seg sm" role="group" aria-label="Promotion banners" id="pxBn"><button data-pxbn="1" aria-pressed="false">On</button><button data-pxbn="0" aria-pressed="true">Off</button></div></div>
       <div class="srow"><span>Phone<small>Turn it sideways: the trailer goes full screen</small></span><div class="seg sm" role="group" aria-label="Phone orientation" id="pxOr"><button data-pxor="port" aria-pressed="true">Upright</button><button data-pxor="land" aria-pressed="false">Sideways</button></div></div>
       <div class="srow"><span>Next episode (TV)<small>Show-level tag, plus tags on the episode list</small></span><div class="seg sm" role="group" aria-label="Next episode tag" id="pxNx"><button data-pxnx="off" aria-pressed="true">Off</button><button data-pxnx="tag" aria-pressed="false">In tags</button><button data-pxnx="video" aria-pressed="false">On video</button><button data-pxnx="eps" aria-pressed="false">Episodes only</button></div></div>
@@ -5821,8 +5821,8 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen .pfr .pxcpt img{width:17px!important;height:17px!important;border-radius:4px;object-fit:cover}
 
 
-/* liquid glass icons: a touch larger and brighter than the 3D set at the same box size */
-#screen img.pxgl{transform:scale(1.22);filter:brightness(1.18) saturate(1.15)}
+/* frosted glass icons: a touch larger than the 3D set at the same box size */
+#screen img.pxgl{transform:scale(1.18)}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -7336,7 +7336,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-pxcp]");if
 })();
 </script>
 <script>
-/* ===== Round 105: icons as 3D or liquid glass ===== */
+/* ===== Round 105: icons as 3D or frosted glass (vivid shape behind a frosted glyph) ===== */
 (()=>{let IC2="3d";
 const GL=/assets\/x3d\/(star|medal|headphones|trophy|popcorn|calendar|clapper|discuss1?|reviews)\.png/;
 function swap(){const scr=document.querySelector("#screen");if(!scr)return;const on=IC2==="glass";
