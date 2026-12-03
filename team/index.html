@@ -5952,7 +5952,7 @@ window.bannersHTML=function(t){return AMB()&&!BANNER?"":_bn(t)};
 const SUBS=["Off","English","Hindi"];let curSub="English";
 function langSheet(){const L=langsOf(S.id),cur=curLang();
  return `<div class="pxls" id="pxls"><div class="scrim" data-pxlx></div><div class="card" role="dialog" aria-label="Languages"><div class="grab"></div><h3>Audio languages</h3><p class="sub">Available in ${L.length} languages</p>
-  <ul class="rows pxlist">${L.map((l,i)=>`<li class="row"><span><b>${esc(l)}</b><small>${i===0?"Original audio":"Dubbed"}</small></span></li>`).join("")}</ul>
+  <ul class="rows pxlist">${L.map((l,i)=>`<li class="row"><span><b>${esc(l)}</b></span></li>`).join("")}</ul>
   <button class="done" data-pxlx>Done</button></div></div>`}
 function openLangs(){const scr=$("#screen");let el=$("#pxls");if(el)el.remove();scr.insertAdjacentHTML("beforeend",langSheet());el=$("#pxls");requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("show")))}
 function closeLangs(){const el=$("#pxls");if(!el)return;el.classList.remove("show");setTimeout(()=>el.remove(),350)}
@@ -6674,7 +6674,7 @@ const AMB=()=>[1,11].includes(S.o);
 const STEP=5;let lim=STEP,limKey="";
 function poster(k){const x=T[k];return `<button class="pxp pxrp" data-go="${k}" aria-label="${esc(x.name)}"><span class="im" style="background-image:url(${x.portrait||x.art})"></span><b>${esc(x.name)}</b><small>${esc(x.c==="tv"?String(x.meta[1]||"Series"):x.meta[0]+" · "+String(x.meta[3]||"").split(",")[0])}</small></button>`}
 function moreRail(){const tv=(ORDER.tv||[]).filter(k=>T[k]&&k!==S.id);const mv=(ORDER.movie||[]).filter(k=>T[k]);const keys=tv.concat(mv).slice(0,10);
- return `<div class="pxrails pxepm"><section class="pxrl"><div class="pxrh"><b>More like this</b><span>Shows you might like</span></div><div class="pxrr">${keys.map(poster).join("")}</div></section></div>`}
+ return `<div class="pxrails pxepm"><section class="pxrl"><div class="pxrh"><b>More like this</b></div><div class="pxrr">${keys.map(poster).join("")}</div></section></div>`}
 const _body=window.bodyHTML;
 window.bodyHTML=function(id,t,one){const h=_body(id,t,one);if(AMB()&&t.c==="tv"&&t.tabs[S.tab]==="Episodes")return h+moreRail();return h};
 const LIM={};
@@ -7181,8 +7181,8 @@ let NX="off";
 const DAY={tlou:["Sun","Sunday","9 PM"],farzi:["Fri","Friday","12 AM"],panchayat:["Fri","Friday","12 AM"],stranger:["Thu","Thursday","6:30 AM"]};
 const CAL='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>';
 function next(t){const ss=t.seasons||[];const s=ss[ss.length-1];if(!s)return null;const n=(s.eps?s.eps.length:s.count||0)+1;
- if(t.daily)return {short:"New episode tonight",long:`Episode ${n} tonight, 8:30 PM`};
- const d=DAY[S.id]||["Fri","Friday","12 AM"];const ms=parseInt(t.meta[1])||s.n;return {short:`New episode ${d[0]}`,long:`${ms===s.n?`S${s.n} E${n}`:"New episode"} out ${d[1]}, ${d[2]}`}}
+ if(t.daily)return {short:"New Episode",long:`Episode ${n} tonight, 8:30 PM`};
+ const d=DAY[S.id]||["Fri","Friday","12 AM"];const ms=parseInt(t.meta[1])||s.n;return {short:`New Episode`,long:`${ms===s.n?`S${s.n} E${n}`:"New episode"} out ${d[1]}, ${d[2]}`}}
 function apply(){const scr=document.querySelector("#screen");if(!scr)return;scr.querySelectorAll(".pxnx,.pxnxv").forEach(x=>x.remove());
  const t=T[S.id];if(NX==="off"||NX==="eps"||!AMB()||!t||t.c!=="tv")return;const x=next(t);if(!x)return;
  if(NX==="tag"){const r=scr.querySelector("#pg .pfr");if(!r)return;const f=r.querySelector(".pxt");const h=`<span class="pxt pxnx"><img src="assets/x3d/calendar.png" alt="">${x.short}</span>`;f?f.insertAdjacentHTML("afterend",h):r.insertAdjacentHTML("afterbegin",h);
