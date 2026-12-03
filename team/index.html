@@ -5890,6 +5890,30 @@ details.xp[open]>summary{margin-bottom:12px}
 
 /* glow layer: fade its own bottom/sides so browsers that crop a blur at the layer edge never show a line */
 #scaler #screen .pbg>.pbv,#scaler #screen .pbg>video,#scaler #screen .pbg>iframe.ytf,#scaler #screen .pbg>.pxytbg,#scaler #screen .pbg>.pxglowc{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 45%,rgba(0,0,0,.55) 70%,transparent 96%),linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%)!important;-webkit-mask-composite:source-in!important;mask-image:linear-gradient(180deg,#000 0%,#000 45%,rgba(0,0,0,.55) 70%,transparent 96%),linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%)!important;mask-composite:intersect!important}
+
+/* write a review */
+#screen .pxwr{margin:18px 0 6px;padding:16px;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+#screen .pxwr .hd b{display:block;font-size:16px;font-weight:700;color:#fff!important}
+#screen .pxwr{opacity:1!important}
+#screen .pxwr .hd span{display:block;margin-top:2px;font-size:13px;color:rgba(255,255,255,.55)}
+#screen .pxwr .ops{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+#screen .pxwr .ops button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border-radius:14px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.75)}
+#screen .pxwr .ops button[aria-pressed="true"]{background:rgba(255,255,255,.14);color:#fff}
+#screen .pxwr .ops .ri{width:26px;height:26px;display:grid;place-items:center;color:#fff}
+#screen .pxwr .ops .ri svg{width:24px;height:24px}
+#screen .pxwr .ops small{font-size:12px;font-weight:600}
+#screen .pxwr .tx{display:block;width:100%;margin-top:10px;height:44px;padding:0 14px;border-radius:12px;text-align:left;background:rgba(255,255,255,.07);color:rgba(255,255,255,.45);font-size:14px}
+/* live chat reactions */
+#screen #ldf .pxlrx{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08)}
+#screen #ldf .pxlrx img{width:24px;height:24px}
+#screen .pxlrt{display:flex;justify-content:space-around;margin:0 14px 8px;padding:6px;border-radius:22px;background:rgba(40,40,44,.92);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);max-height:0;opacity:0;overflow:hidden;padding-top:0;padding-bottom:0;transition:all .22s}
+#screen .pxlrt.show{max-height:64px;opacity:1;padding-top:6px;padding-bottom:6px}
+#screen .pxlrt button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+#screen .pxlrt button:active{transform:scale(.85)}
+#screen .pxlrt img{width:30px;height:30px}
+#screen .pxlfl{position:absolute;bottom:90px;width:28px;height:28px;z-index:6;pointer-events:none;animation:pxlfl 2.5s ease-out forwards;opacity:0}
+#screen .pxlfl.me{width:34px;height:34px}
+@keyframes pxlfl{0%{opacity:0;transform:translate(0,0) scale(.5)}12%{opacity:1;transform:translate(0,-20px) scale(1)}100%{opacity:0;transform:translate(var(--dx),-300px) scale(1.05)}}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -5985,7 +6009,7 @@ window.mediaHTML=function(t){let h0=_media(t);if(useYT(t)&&!/class="ytf fg/.test
 function orderTabs(){Object.values(T).forEach(t=>{if(!t.tabs)return;if(!t._tabs)t._tabs=t.tabs.slice();
  if(!AMB()){t.tabs=t._tabs.slice();return}
  if(t.c==="live"){t.tabs=S.sub==="jhm"?[...t._tabs.filter(x=>x!=="Discover"&&x!=="Highlights"),"Schedule","Discover"]:[...t._tabs.filter(x=>x!=="Discover"&&x!=="Highlights"),"Languages","Schedule","Discover"];return}
- const ep=t._tabs.includes("Episodes")?["Episodes"]:[];const rest=t._tabs.filter(x=>x!=="Reviews"&&x!=="Discover"&&x!=="Episodes");t.tabs=[...ep,...(ep.length?["Free"]:[]),"Reviews","Discover",...rest.filter(x=>x!=="Extras")]})}
+ const ep=t._tabs.includes("Episodes")?["Episodes"]:[];const rest=t._tabs.filter(x=>x!=="Reviews"&&x!=="Discover"&&x!=="Episodes");t.tabs=[...ep,...(ep.length?["Free"]:[]),"Discover","Reviews",...rest.filter(x=>x!=="Extras")]})}
 const _tabs=window.tabsHTML;
 window.tabsHTML=function(t){if(!AMB())return _tabs(t);
  return `<div class="tabs" role="tablist">${t.tabs.map((x,i)=>`<button role="tab" data-tab="${i}" aria-selected="${i===S.tab}" >${x==="Discover"?"More like this":x==="Highlights"?"Extras":esc(x)}</button>`).join("")}</div>`};
@@ -7424,6 +7448,36 @@ function apply(){const scr=document.querySelector("#screen");if(!scr)return;["re
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pxst]");if(!b)return;ST=b.dataset.pxst;document.querySelectorAll("[data-pxst]").forEach(x=>x.setAttribute("aria-pressed",x===b));
  if(![1,11].includes(S.o)){const o=document.querySelector('#opts [data-o="1"]');if(o){o.click();return}}render()},true);
+})();
+</script>
+<script>
+/* ===== Round 107: no star tag; Write a review card; reactions in live chat ===== */
+(()=>{
+const AMB=()=>[1,11].includes(S.o);
+/* 1. drop the star rating tag */
+function noStar(){document.querySelectorAll('#screen .pfr .pxt').forEach(t=>{const i=t.querySelector("img");if(i&&/\/star\.(png|svg)/.test(i.getAttribute("src")||"")&&!t.classList.contains("pxcpt"))t.remove()})}
+/* 4. write a review, at the top of the Reviews tab */
+function revCard(){const t=T[S.id];if(!AMB()||!t||t.c==="live")return;const body=document.querySelector("#screen #body");if(!body||body.querySelector(".pxwr"))return;
+ if(t.tabs[S.tab]!=="Reviews"||/^soon/.test(S.sub||""))return;
+ const v=(vote(S.id)||{}).v||0;
+ body.insertAdjacentHTML("afterbegin",`<div class="pxwr"><div class="hd"><b>Write a review</b><span>Tell other fans what you thought</span></div>
+  <div class="ops">${[[-1,"Didn't like it"],[1,"Liked it"],[2,"Loved it"]].map(([k,l])=>`<button type="button" data-pxwr="${k}" aria-pressed="${v===k}"><span class="ri">${rateIcon(k,v===k)}</span><small>${l}</small></button>`).join("")}</div>
+  <button type="button" class="tx" data-pxwr="${v||1}">Share your thoughts…</button></div>`)}
+document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxwr]");if(!b)return;e.stopPropagation();openRev(+b.dataset.pxwr)},true);
+/* 2. reactions in the live chat */
+const RX=["fire","heart","joy","wow","clap","100"];
+function liveRx(){const f=document.querySelector("#screen #ldf");if(!f||f.querySelector(".pxlrx"))return;
+ const send=f.querySelector(".ldsend");send.insertAdjacentHTML("beforebegin",`<button type="button" class="pxlrx" data-pxlrx aria-label="React" aria-expanded="false"><img src="assets/e_fire.png" alt=""></button>`);
+ f.insertAdjacentHTML("beforebegin",`<div class="pxlrt" id="pxlrt" aria-hidden="true">${RX.map(r=>`<button type="button" data-pxlre="${r}" aria-label="React ${r}"><img src="assets/e_${r}.png" alt=""></button>`).join("")}</div>`)}
+function floatUp(r,mine){const d=document.querySelector("#screen .ldock");if(!d)return;const im=document.createElement("img");im.src="assets/e_"+r+".png";im.alt="";im.className="pxlfl"+(mine?" me":"");
+ im.style.right=(mine?22+Math.random()*30:14+Math.random()*60)+"px";im.style.setProperty("--dx",(Math.random()*40-20)+"px");d.appendChild(im);setTimeout(()=>im.remove(),2600)}
+let amb=0;function ambient(){clearInterval(amb);amb=setInterval(()=>{const d=document.querySelector("#screen .ldock.open");if(!d||document.hidden)return;if(Math.random()<.7)floatUp(RX[Math.floor(Math.random()*RX.length)])},900)}
+document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxlrx]");if(b){e.preventDefault();e.stopPropagation();const t=document.querySelector("#screen #pxlrt");const on=!t.classList.contains("show");t.classList.toggle("show",on);b.setAttribute("aria-expanded",on);return}
+ const r=e.target.closest("#screen [data-pxlre]");if(r){e.preventDefault();e.stopPropagation();for(let i=0;i<3;i++)setTimeout(()=>floatUp(r.dataset.pxlre,true),i*120);const ic=document.querySelector("#screen [data-pxlrx] img");if(ic)ic.src="assets/e_"+r.dataset.pxlre+".png";return}
+ if(!e.target.closest("#screen #pxlrt"))document.querySelector("#screen #pxlrt")?.classList.remove("show")},true);
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);noStar();revCard();liveRx();return r};
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;noStar();revCard();liveRx()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
+setTimeout(()=>{noStar();revCard();liveRx()},0);ambient();
 })();
 </script>
 </body></html>
