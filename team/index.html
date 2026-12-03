@@ -7379,7 +7379,7 @@ setTimeout(arm,0);addEventListener("load",()=>setTimeout(arm,0));
 function fallback(){const t=T[S.id];if(!t||!t.video)return;const scr=document.querySelector("#screen");if(!scr)return;
  scr.querySelectorAll("iframe.ytf").forEach(fr=>{if(fr.classList.contains("ld"))return;const fg=fr.classList.contains("fg");
   const v=document.createElement("video");v.src=t.video;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");
-  if(fg){v.className="pxytfb";const img=fr.parentElement.querySelector(":scope>img");if(img){const op=img.getAttribute("style");if(op)v.setAttribute("style",op)}}else{v.className="pbv on"}
+  if(fg){v.className="pxytfb";const img=fr.parentElement.querySelector(":scope>img");if(img){const op=img.getAttribute("style");if(op)v.setAttribute("style",op)}}else{const cs=getComputedStyle(fr);v.className="pxytbg";Object.assign(v.style,{position:"absolute",left:cs.left,top:cs.top,width:cs.width,height:cs.height,transform:cs.transform,transformOrigin:cs.transformOrigin,filter:cs.filter,opacity:cs.opacity,objectFit:"cover",pointerEvents:"none",zIndex:cs.zIndex})}
   fr.replaceWith(v);v.play().catch(()=>{});if(fg)fr.parentElement&&fr.parentElement.classList.add("playing")})}
 function arm(){const my=++gen;clearTimeout(tm);tm=setTimeout(()=>{if(my===gen)fallback()},5000)}
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);arm();return r};
