@@ -5914,6 +5914,14 @@ details.xp[open]>summary{margin-bottom:12px}
 #screen .pxlfl{position:absolute;bottom:90px;width:28px;height:28px;z-index:6;pointer-events:none;animation:pxlfl 2.5s ease-out forwards;opacity:0}
 #screen .pxlfl.me{width:34px;height:34px}
 @keyframes pxlfl{0%{opacity:0;transform:translate(0,0) scale(.5)}12%{opacity:1;transform:translate(0,-20px) scale(1)}100%{opacity:0;transform:translate(var(--dx),-300px) scale(1.05)}}
+
+/* Discuss header: back, title, Watch */
+#screen .rx-top.pxrxh{grid-template-columns:44px 1fr auto!important;gap:10px}
+#screen .rx-top.pxrxh .rx-ttl{display:flex;justify-content:flex-start!important;min-width:0}
+#screen .rx-top.pxrxh .rx-ttl img{height:26px!important;width:auto!important;max-width:100%!important;object-fit:contain;object-position:left center}
+#screen .rx-top.pxrxh .rx-ttl b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#screen .rx-top .pxrxw{width:auto!important;height:34px!important;border-radius:17px!important;display:flex!important;align-items:center;gap:6px;padding:0 14px 0 11px;background:#fff!important;color:#111!important;font-size:14px;font-weight:600;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#screen .rx-top .pxrxw svg{width:14px;height:14px}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -7478,6 +7486,18 @@ document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-px
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);noStar();revCard();liveRx();return r};
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;noStar();revCard();liveRx()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
 setTimeout(()=>{noStar();revCard();liveRx()},0);ambient();
+})();
+</script>
+<script>
+/* ===== Round 108: Watch button in the Discuss header, like the scrolled title page ===== */
+(()=>{
+const PLAY='<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>';
+function add(){const h=document.querySelector("#screen .room.rx .rx-top");if(!h||h.querySelector(".pxrxw"))return;const t=T[S.id];if(!t||t.c==="live"||/^soon/.test(S.sub||""))return;
+ const ph=h.querySelector(":scope>span:last-child");const btn=`<button type="button" class="pxrxw" data-pxrxw aria-label="Watch ${esc(t.name)}">${PLAY}<span>Watch</span></button>`;
+ if(ph&&!ph.children.length)ph.outerHTML=btn;else h.insertAdjacentHTML("beforeend",btn);h.classList.add("pxrxh")}
+document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxrxw]");if(!b)return;e.stopPropagation();e.preventDefault();setView("watch");setTimeout(()=>{const p=document.querySelector('#screen #pg [data-act="play"]');if(p)p.click()},420)},true);
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);add();return r};
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;add()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
 })();
 </script>
 </body></html>
