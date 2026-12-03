@@ -5887,6 +5887,9 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen[class*="pxs-"] #pg .acts .rt2{width:22px!important;height:22px!important;display:grid!important;place-items:center}
 #scaler #screen[class*="pxs-"] #pg .acts .rt2 svg{width:22px!important;height:22px!important}
 #scaler #screen.pxs-editorial #pg>.pfr{margin-top:20px!important}
+
+/* glow layer: fade its own bottom/sides so browsers that crop a blur at the layer edge never show a line */
+#scaler #screen .pbg>.pbv,#scaler #screen .pbg>video,#scaler #screen .pbg>iframe.ytf,#scaler #screen .pbg>.pxytbg,#scaler #screen .pbg>.pxglowc{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 45%,rgba(0,0,0,.55) 70%,transparent 96%),linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%)!important;-webkit-mask-composite:source-in!important;mask-image:linear-gradient(180deg,#000 0%,#000 45%,rgba(0,0,0,.55) 70%,transparent 96%),linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%)!important;mask-composite:intersect!important}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
