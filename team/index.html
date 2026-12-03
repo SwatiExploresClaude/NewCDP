@@ -2167,6 +2167,7 @@ img{display:block;max-width:100%}
     </section>
     <section class="stp">
       <div class="sth"><span class="sn">4</span><div><b>Page settings</b><small>Switches for the whole page</small></div></div>
+      <div class="srow"><span>Icons<small>Line icons, or icons on glass tiles</small></span><div class="seg sm" role="group" aria-label="Icon style" id="pxIc"><button data-pxic="line" aria-pressed="true">Line</button><button data-pxic="glass" aria-pressed="false">Glass</button></div></div>
       <div class="srow"><span>Promotion banners</span><div class="seg sm" role="group" aria-label="Promotion banners" id="pxBn"><button data-pxbn="1" aria-pressed="false">On</button><button data-pxbn="0" aria-pressed="true">Off</button></div></div>
       <div class="srow"><span>Phone<small>Turn it sideways: the trailer goes full screen</small></span><div class="seg sm" role="group" aria-label="Phone orientation" id="pxOr"><button data-pxor="port" aria-pressed="true">Upright</button><button data-pxor="land" aria-pressed="false">Sideways</button></div></div>
       <div class="srow"><span>Next episode (TV)<small>Show-level tag, plus tags on the episode list</small></span><div class="seg sm" role="group" aria-label="Next episode tag" id="pxNx"><button data-pxnx="off" aria-pressed="true">Off</button><button data-pxnx="tag" aria-pressed="false">In tags</button><button data-pxnx="video" aria-pressed="false">On video</button><button data-pxnx="eps" aria-pressed="false">Episodes only</button></div></div>
@@ -5818,6 +5819,18 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen .ctanote.pxcpw{display:flex!important;align-items:center;justify-content:center;gap:7px}
 #scaler #screen .ctanote .pxcpn{width:18px;height:18px;border-radius:5px;object-fit:cover;flex:none}
 #scaler #screen .pfr .pxcpt img{width:17px!important;height:17px!important;border-radius:4px;object-fit:cover}
+
+/* ===== glass icons ===== */
+#scaler #screen.pxglass{--gl-bg:linear-gradient(150deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.08) 45%,rgba(255,255,255,.04) 100%);--gl-sh:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(255,255,255,.16),0 10px 24px rgba(0,0,0,.28)}
+#scaler #screen.pxglass #pg .acts>button,#scaler #screen.pxglass #pg .acts .rate2>button{gap:8px!important}
+#scaler #screen.pxglass #pg .acts .pxgi,#scaler #screen.pxglass #pg .acts .rt2,#scaler #screen.pxglass #pg .acts .pxreact .ic{width:52px!important;height:52px!important;border-radius:18px!important;display:grid!important;place-items:center;background:var(--gl-bg)!important;-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:var(--gl-sh)!important;position:relative;overflow:hidden}
+#scaler #screen.pxglass #pg .acts .pxgi::after,#scaler #screen.pxglass #pg .acts .rt2::after,#scaler #screen.pxglass #pg .acts .pxreact .ic::after{content:"";position:absolute;left:8%;right:8%;top:0;height:46%;border-radius:16px 16px 40% 40%;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0));pointer-events:none}
+#scaler #screen.pxglass #pg .acts .pxgi svg,#scaler #screen.pxglass #pg .acts .rt2 svg{width:24px!important;height:24px!important;color:#fff!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));position:relative;z-index:1}
+#scaler #screen.pxglass #pg .acts .pxreact .ic img{width:30px!important;height:30px!important;position:relative;z-index:1}
+#scaler #screen.pxglass #pg .acts button[aria-pressed="true"] .pxgi,#scaler #screen.pxglass #pg .acts button[data-act="rate2"][aria-pressed="true"] .rt2{background:linear-gradient(150deg,rgba(255,255,255,.5),rgba(255,255,255,.2))!important}
+#scaler #screen.pxglass #pg .acts button:active .pxgi,#scaler #screen.pxglass #pg .acts button:active .rt2{transform:scale(.94)}
+/* buttons on the trailer and header */
+#scaler #screen.pxglass #pg>.media .pxdn,#scaler #screen.pxglass #pg>.media .mute,#scaler #screen.pxglass #pg>.nav>button{background:var(--gl-bg)!important;-webkit-backdrop-filter:blur(16px) saturate(170%)!important;backdrop-filter:blur(16px) saturate(170%)!important;box-shadow:var(--gl-sh)!important;border:0!important}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -7327,6 +7340,17 @@ function apply(){const scr=document.querySelector("#screen");if(!scr)return;scr.
  if(CP==="tags"){const r=scr.querySelector("#pg .pfr");if(!r)return;r.insertAdjacentHTML("afterbegin",`<span class="pxt pxcpt"><img src="${src}" alt="">${name}</span>`);let g=0;while(r.scrollWidth>r.clientWidth+1&&g++<3){const ts=[...r.querySelectorAll(".pxt:not(.pxcpt)")];if(ts.length<2)break;ts[ts.length-1].remove()}}}
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pxcp]");if(!b)return;CP=b.dataset.pxcp;document.querySelectorAll("[data-pxcp]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ if(![1,11].includes(S.o)){const o=document.querySelector('#opts [data-o="1"]');if(o){o.click();return}}render()},true);
+})();
+</script>
+<script>
+/* ===== Round 105: glass icons option ===== */
+(()=>{let IC2="line";
+function wrap(){const scr=document.querySelector("#screen");if(!scr)return;const on=IC2==="glass"&&[1,11].includes(S.o);scr.classList.toggle("pxglass",on);if(!on)return;
+ scr.querySelectorAll("#pg .acts>button").forEach(b=>{const sv=b.querySelector(":scope>svg");if(sv&&!sv.parentElement.classList.contains("pxgi")){const w=document.createElement("span");w.className="pxgi";sv.replaceWith(w);w.appendChild(sv)}})}
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);wrap();return r};
+let q=0;new MutationObserver(()=>{if(q||IC2!=="glass")return;q=requestAnimationFrame(()=>{q=0;wrap()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pxic]");if(!b)return;IC2=b.dataset.pxic;document.querySelectorAll("[data-pxic]").forEach(x=>x.setAttribute("aria-pressed",x===b));
  if(![1,11].includes(S.o)){const o=document.querySelector('#opts [data-o="1"]');if(o){o.click();return}}render()},true);
 })();
 </script>
