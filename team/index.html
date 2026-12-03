@@ -2167,6 +2167,7 @@ img{display:block;max-width:100%}
     </section>
     <section class="stp">
       <div class="sth"><span class="sn">4</span><div><b>Page settings</b><small>Switches for the whole page</small></div></div>
+      <div class="srow"><span>Cast<small>Under the description, or a Cast tab of names</small></span><div class="seg sm" role="group" aria-label="Cast" id="pxCast"><button data-pxcast="desc" aria-pressed="true">Under description</button><button data-pxcast="names" aria-pressed="false">Cast tab</button></div></div>
       <div class="srow"><span>Style<small>Overall look of the page</small></span><div class="seg sm" role="group" aria-label="Page style" id="pxSt"><button data-pxst="" aria-pressed="true">Current</button><button data-pxst="refined" aria-pressed="false">Refined</button><button data-pxst="editorial" aria-pressed="false">Editorial</button><button data-pxst="panels" aria-pressed="false">Panels</button></div></div>
       <div class="srow"><span>Icons<small>Tags, Discuss and Reviews</small></span><div class="seg sm" role="group" aria-label="Icon style" id="pxIc"><button data-pxic="3d" aria-pressed="true">3D</button><button data-pxic="glass" aria-pressed="false">Frosted glass</button></div></div>
       <div class="srow"><span>Promotion banners</span><div class="seg sm" role="group" aria-label="Promotion banners" id="pxBn"><button data-pxbn="1" aria-pressed="false">On</button><button data-pxbn="0" aria-pressed="true">Off</button></div></div>
@@ -7288,7 +7289,7 @@ window.addEventListener("click",e=>{
 /* ===== Round 95: cast shows actors only, no character names ===== */
 (()=>{
 const CREW=/director|producer|writer|music|creator|showrunner/i;
-function trim(){document.querySelectorAll("#screen .castg>div>small, #screen .pxcnr small").forEach(s=>{if(!CREW.test(s.textContent))s.remove()})}
+function trim(){document.querySelectorAll("#screen .castg>div>small").forEach(s=>{if(!CREW.test(s.textContent))s.remove()});document.querySelectorAll("#screen .pxcnr small").forEach(s=>s.remove())}
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);trim();return r};
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;trim()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
 })();
