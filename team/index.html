@@ -5923,6 +5923,8 @@ details.xp[open]>summary{margin-bottom:12px}
 #screen .rx-top.pxrxh .rx-ttl b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #screen .rx-top .pxrxw{width:auto!important;height:34px!important;border-radius:17px!important;display:flex!important;align-items:center;gap:6px;padding:0 14px 0 11px;background:#fff!important;color:#111!important;font-size:14px;font-weight:600;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 #screen .rx-top .pxrxw svg{width:14px;height:14px}
+
+#screen .pxab .pxabp{display:inline;padding:0;font:inherit;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.3)}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -7309,7 +7311,7 @@ function apply(){const scr=document.querySelector("#screen");if(!scr)return;scr.
  const t=T[S.id];const ci=(t.tabs||[]).indexOf("Cast");
  if(ci>=0&&S.tab===ci&&!again){S.tab=0;again=true;try{render()}finally{again=false}return}
  if(ci>=0)scr.querySelectorAll(`.tabs [data-tab="${ci}"]`).forEach(b=>b.remove());
- const pg=scr.querySelector("#pg");const at=pg&&(pg.querySelector(":scope>#pxll")||pg.querySelector(":scope>#syn2"));if(at)at.insertAdjacentHTML("afterend",line(t))}
+ const pg=scr.querySelector("#pg");const at=pg&&(pg.querySelector(":scope>#pxll")||pg.querySelector(":scope>#syn2"));/* cast now lives only in the About sheet */}
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};
 window.addEventListener("click",e=>{const c=e.target.closest("[data-pxcast]");if(c)CD=c.dataset.pxcast==="desc"},true);
 setTimeout(()=>{if(typeof render==="function")render()},0);
@@ -7499,6 +7501,16 @@ function add(){const h=document.querySelector("#screen .room.rx .rx-top");if(!h|
 document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxrxw]");if(!b)return;e.stopPropagation();e.preventDefault();setView("watch");setTimeout(()=>{const p=document.querySelector('#screen #pg [data-act="play"]');if(p)p.click()},420)},true);
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);add();return r};
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;add()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
+})();
+</script>
+<script>
+/* ===== Round 109: cast names in the About sheet open the person page ===== */
+(()=>{
+function link(){const c=document.querySelector("#screen #pxls.pxab .card");if(!c||c.dataset.pxcl)return;c.dataset.pxcl="1";
+ c.querySelectorAll(".ab-r").forEach(r=>{const k=(r.querySelector("span")||{}).textContent||"";if(!/^(Starring|Director)$/.test(k.trim()))return;const v=r.querySelector("b");if(!v)return;
+  v.innerHTML=v.textContent.split(/,\s*/).map(n=>`<button type="button" class="pxabp" data-person="${esc(n)}">${esc(n)}</button>`).join(", ")})}
+new MutationObserver(()=>link()).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
+window.addEventListener("click",e=>{const b=e.target.closest("#screen #pxls [data-person]");if(!b)return;const sh=document.querySelector("#screen #pxls");if(sh){sh.classList.remove("show");setTimeout(()=>sh.remove(),300)}},true);
 })();
 </script>
 </body></html>
