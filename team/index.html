@@ -5954,6 +5954,13 @@ details.xp[open]>summary{margin-bottom:12px}
 /* "Free" tag on posters, top-left like the "With Ads" tag */
 #screen .pxrails .im{position:relative}
 #screen .pxrails .im .pxfreet{position:absolute;left:0;top:0;z-index:2;padding:3px 8px 4px;border-radius:0 0 8px 0;background:#13A89E;color:#fff;font-size:11px;font-weight:700;line-height:1.2;letter-spacing:.01em}
+
+/* More like this posters: no title or year under the image; a liked share on the image */
+#screen #body .pxrails .pxnot>b,#screen #body .pxrails .pxnot>small{display:none!important}
+#screen #body .pxrails .pxnot .im{overflow:hidden}
+#screen #body .pxrails .pxnot .im::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.78));pointer-events:none;z-index:1}
+#screen #body .pxrails .im .pxlk{position:absolute;left:9px;right:9px;bottom:8px;z-index:2;font-size:11.5px;line-height:1.25;color:rgba(255,255,255,.88);font-weight:500;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+#screen #body .pxrails .im .pxlk b{color:#fff;font-weight:800;font-size:13px}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -7584,7 +7591,10 @@ let allowT=0;
 window.addEventListener("click",e=>{if(e.target.closest("#screen [data-pxwr],#screen [data-pxnr]"))allowT=Date.now()},true);
 const _o=window.openRev;window.openRev=function(){if(Date.now()-allowT>2000)return;return _o.apply(this,arguments)};
 const FREE=new Set(["tmkoc","panchayat","twelfth","rrr","farzi","jawan"]);
-function tag(){document.querySelectorAll("#screen #body .pxrails [data-go]").forEach(b=>{if(!FREE.has(b.dataset.go))return;const im=b.querySelector(".im");if(im&&!im.querySelector(".pxfreet"))im.insertAdjacentHTML("afterbegin",'<span class="pxfreet">Free</span>')})}
+const pct=k=>{let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;return 78+h%19};
+function tag(){document.querySelectorAll("#screen #body .pxrails [data-go]").forEach(b=>{const im=b.querySelector(".im");if(!im)return;
+ if(FREE.has(b.dataset.go)&&!im.querySelector(".pxfreet"))im.insertAdjacentHTML("afterbegin",'<span class="pxfreet">Free</span>');
+ if(!im.querySelector(".pxlk"))im.insertAdjacentHTML("beforeend",`<span class="pxlk"><b>${pct(b.dataset.go)}%</b> liked this</span>`);b.classList.add("pxnot")})}
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tag()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});setTimeout(tag,0);
 })();
 </script>
