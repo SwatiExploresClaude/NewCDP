@@ -5977,6 +5977,30 @@ details.xp[open]>summary{margin-bottom:12px}
 #screen .pxmd-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 #screen .pxmd-b i{font-style:normal;height:24px;padding:0 8px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:600;color:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 #screen .pxmdn{display:inline;padding:0;font:inherit;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.3)}
+
+/* ===== Schedule tab, redesigned (score-card style) ===== */
+#screen .pxsc2{padding:14px 0 20px}
+#screen .pxsc2-f{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 14px;padding:0 18px}
+#screen .pxsc2-f::-webkit-scrollbar{display:none}
+#screen .pxsc2-f button{flex:none;height:34px;padding:0 16px;border-radius:17px;font-size:13px;font-weight:600;color:rgba(255,255,255,.75);background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+#screen .pxsc2-f button[aria-selected="true"]{background:linear-gradient(180deg,#5B6CFF,#3F4BE0);color:#fff;box-shadow:0 6px 16px rgba(63,75,224,.35)}
+#screen .pxsc2-c{position:relative;margin-top:12px;padding:14px 16px;border-radius:20px;background:linear-gradient(160deg,rgba(78,96,170,.28),rgba(30,34,60,.5) 60%,rgba(20,22,36,.6));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.07);overflow:hidden}
+#screen .pxsc2-c .sc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#screen .pxsc2-c .sc-cp{font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#screen .pxsc2-c .sc-st{flex:none;height:22px;padding:0 9px;border-radius:11px;display:grid;place-items:center;font-size:11px;font-weight:600;color:rgba(255,255,255,.8);background:rgba(255,255,255,.08)}
+#screen .pxsc2-c .sc-mid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:14px}
+#screen .pxsc2-c .sc-tm{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+#screen .pxsc2-c .sc-tm b{font-size:14.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#screen .pxsc2-c .sc-fl{width:46px;height:46px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.15),0 6px 14px rgba(0,0,0,.35)}
+#screen .pxsc2-c .sc-cr{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;box-shadow:0 0 0 2px rgba(255,255,255,.15),0 6px 14px rgba(0,0,0,.35)}
+#screen .pxsc2-c .sc-vs{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:rgba(255,255,255,.75);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+#screen .pxsc2-c .sc-bot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+#screen .pxsc2-c .sc-when{font-size:12.5px;color:rgba(255,255,255,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#screen .pxsc2-c .sc-when b{color:#fff;font-weight:600}
+#screen .pxsc2-c .sc-rm{flex:none;display:flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:16px;background:rgba(255,255,255,.1);color:#fff;font-size:12.5px;font-weight:600}
+#screen .pxsc2-c .sc-rm svg{width:15px;height:15px}
+#screen .pxsc2-c .sc-rm[aria-pressed="true"]{background:#fff;color:#111}
+#screen .pxsc2-c .sc-vn{margin-top:6px;font-size:11.5px;color:rgba(255,255,255,.42)}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -7424,12 +7448,21 @@ const REM={};
 const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 function day(n){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return d}
 const side=t=>t.img?`<img src="${t.img}" alt="">`:`<i style="background:${t.bg};color:${t.fg}">${esc(t.crest)}</i>`;
+let SF="All";
 function schedHTML(t){const s=SCH[S.id];if(!s)return `<p class="pxsch-none">No upcoming matches yet.</p>`;
- return `<div class="pxsch"><p class="pxsch-h">${esc(s.head)}</p>${s.groups.map(g=>`<div class="pxsch-g"><b class="pxs6">${esc(g[0])}</b>${g[1].map(m=>{const d=day(m[0]),k=S.id+":"+m[3]+":"+m[1].n;const on=!!REM[k];const when=WD[d.getDay()];
-  return `<div class="pxsch-r"><span class="pxs1"><small>${MO[d.getMonth()]}</small><b>${d.getDate()}</b><small>${when}</small></span><span class="pxs2"><span class="pxs3">${side(m[1])}<b>${esc(m[1].n)}</b><em>vs</em>${side(m[2])}<b>${esc(m[2].n)}</b></span><span class="pxs4">${esc(m[3])}</span><span class="pxs4">${esc(m[5])} · ${esc(m[4])}</span></span><button type="button" class="pxs7" data-pxschr="${esc(k)}" aria-pressed="${on}" aria-label="Remind me about ${esc(m[1].n)} vs ${esc(m[2].n)}">${on?CHK:BELL}</button></div>`}).join("")}</div>`).join("")}</div>`}
+ const comp=({final:"India vs Australia series",derby:"UEFA Champions League",ufc:"UFC"})[S.id]||s.head.split(",")[0];const filters=["All",...s.groups.map(g=>g[0])];if(!filters.includes(SF))SF="All";
+ const all=s.groups.flatMap(g=>g[1].map(m=>[g[0],m])).sort((a,b)=>a[1][0]-b[1][0]);
+ const big=x=>x.img?`<img class="sc-fl" src="${x.img}" alt="">`:`<i class="sc-cr" style="background:${x.bg};color:${x.fg}">${esc(x.crest)}</i>`;
+ return `<div class="pxsc2"><div class="pxsc2-f" role="tablist">${filters.map(f=>`<button type="button" data-pxsf="${esc(f)}" aria-selected="${f===SF}">${esc(f)}</button>`).join("")}</div>
+ ${all.filter(([g])=>SF==="All"||g===SF).map(([g,m])=>{const d=day(m[0]),k=S.id+":"+m[3]+":"+m[1].n;const on=!!REM[k];const when=m[0]===1?"Tomorrow":`${WD[d.getDay()]}, ${d.getDate()} ${MO[d.getMonth()]}`;
+  return `<div class="pxsc2-c"><div class="sc-top"><span class="sc-cp">${esc(comp)}</span><span class="sc-st">${esc(m[3])}</span></div>
+   <div class="sc-mid"><div class="sc-tm">${big(m[1])}<b>${esc(m[1].n)}</b></div><span class="sc-vs">VS</span><div class="sc-tm">${big(m[2])}<b>${esc(m[2].n)}</b></div></div>
+   <div class="sc-bot"><span class="sc-when"><b>${when}</b> · ${esc(m[5])}</span><button type="button" class="sc-rm" data-pxschr="${esc(k)}" aria-pressed="${on}" aria-label="Remind me about ${esc(m[1].n)} vs ${esc(m[2].n)}">${on?CHK:BELL}<span>${on?"Reminder set":"Remind me"}</span></button></div>
+   <p class="sc-vn">${esc(m[4])}</p></div>`}).join("")}</div>`}
+document.addEventListener("click",e=>{const f=e.target.closest("#screen [data-pxsf]");if(!f)return;e.stopPropagation();SF=f.dataset.pxsf;const b=document.querySelector("#screen #body");if(b)b.innerHTML=schedHTML(T[S.id])},true);
 const _body=window.bodyHTML;
 window.bodyHTML=function(id,t,one){if(AMB()&&t.c==="live"&&t.tabs[S.tab]==="Schedule")return schedHTML(t);return _body(id,t,one)};
-document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxschr]");if(!b)return;e.stopPropagation();const k=b.dataset.pxschr;REM[k]=!REM[k];b.setAttribute("aria-pressed",REM[k]);b.innerHTML=REM[k]?CHK:BELL;toast(REM[k]?"We'll remind you before it starts":"Reminder removed")},true);
+document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxschr]");if(!b)return;e.stopPropagation();const k=b.dataset.pxschr;REM[k]=!REM[k];b.setAttribute("aria-pressed",REM[k]);b.innerHTML=(REM[k]?CHK:BELL)+(b.classList.contains("sc-rm")?`<span>${REM[k]?"Reminder set":"Remind me"}</span>`:"");toast(REM[k]?"We'll remind you before it starts":"Reminder removed")},true);
 })();
 </script>
 <script>
