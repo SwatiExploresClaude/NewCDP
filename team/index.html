@@ -2168,6 +2168,7 @@ img{display:block;max-width:100%}
     <section class="stp">
       <div class="sth"><span class="sn">4</span><div><b>Page settings</b><small>Switches for the whole page</small></div></div>
       <div class="srow"><span>Cast<small>Under the description, or a Cast tab of names</small></span><div class="seg sm" role="group" aria-label="Cast" id="pxCast"><button data-pxcast="desc" aria-pressed="true">Under description</button><button data-pxcast="names" aria-pressed="false">Cast tab</button></div></div>
+      <div class="srow"><span>Polls in Discuss<small>Folded into a strip, or open by default</small></span><div class="seg sm" role="group" aria-label="Polls" id="pxPo"><button data-pxpo="shut" aria-pressed="true">Folded</button><button data-pxpo="open" aria-pressed="false">Open</button></div></div>
       <div class="srow"><span>Style<small>Overall look of the page</small></span><div class="seg sm" role="group" aria-label="Page style" id="pxSt"><button data-pxst="" aria-pressed="true">Current</button><button data-pxst="refined" aria-pressed="false">Refined</button><button data-pxst="editorial" aria-pressed="false">Editorial</button><button data-pxst="panels" aria-pressed="false">Panels</button></div></div>
       <div class="srow"><span>Icons<small>Tags, Discuss and Reviews</small></span><div class="seg sm" role="group" aria-label="Icon style" id="pxIc"><button data-pxic="3d" aria-pressed="true">3D</button><button data-pxic="glass" aria-pressed="false">Frosted glass</button></div></div>
       <div class="srow"><span>Promotion banners</span><div class="seg sm" role="group" aria-label="Promotion banners" id="pxBn"><button data-pxbn="1" aria-pressed="false">On</button><button data-pxbn="0" aria-pressed="true">Off</button></div></div>
@@ -6110,7 +6111,11 @@ function revealVote(box,btn,ev){const P=pollsOf(T[S.id]);const pi=+box.dataset.p
  if(PFX===2&&ev){const r=btn.getBoundingClientRect(),k=r.width/btn.offsetWidth||1;const rp=document.createElement("span");rp.className="rip";rp.style.left=((ev.clientX-r.left)/k)+"px";rp.style.top=((ev.clientY-r.top)/k)+"px";btn.appendChild(rp);setTimeout(()=>rp.remove(),700)}
  if(PFX===3){const sp=document.createElement("div");sp.className="spot";sp.innerHTML=`<b>${p.f[i]}%</b><span>${p.f[i]===Math.max(...p.f)?"Most viewers agree with you":"picked the same as you"}</span>`;box.appendChild(sp);setTimeout(()=>sp.classList.add("go"),1300);setTimeout(()=>sp.remove(),1700)}
  if(PFX===4){const names=["riya.k","arjun_k"];const c=document.createElement("span");c.className="crowd";c.innerHTML=names.map(n=>lav(n)).join("")+lav(myName()||"You","you");btn.insertBefore(c,btn.querySelector("em"))}}
-function pollsOf(t){if(t&&t.c==="live"&&typeof lpollData==="function"){const L=lpollData(t);return [{q:L[0],o:L[1].map(x=>x[0]),f:L[1].map(x=>x[1]),v:fmt((t.room||2000)*(LS==="up"?6:24))+" votes",st:"open",left:LS==="up"?"Closes at the start":"Closes in 4 min"}]}const own=(t.polls||[])[0];const P=[];const SEAL={q:"Biggest hit of the year?",o:["Yes, easily","Close, but no","Not this time"],f:[58,27,15],v:"12K votes",st:"sealed",left:"Results in 7 days",on:"25 Nov"};
+function pollsOf(t){if(t&&t.c!=="live"&&/^soon/.test(S.sub||"")&&[1,11].includes(S.o)){const r=fmt((t.room||1200)*6);
+ return [{q:"Which language will you watch it in?",o:["Hindi","Tamil","Telugu"],f:[52,26,22],v:r+" votes",st:"open",left:"Until release"},
+  {q:"First day, first show?",o:["Yes, on day one","This weekend","When reviews are in"],f:[48,33,19],v:fmt((t.room||1200)*3)+" votes",st:"open",left:"Until release"},
+  {q:"What are you most excited for?",o:["The cast","The visuals","The music"],f:[41,37,22],v:"9.8K votes",st:"open",left:"3 days left"}]}
+ if(t&&t.c==="live"&&typeof lpollData==="function"){const L=lpollData(t);return [{q:L[0],o:L[1].map(x=>x[0]),f:L[1].map(x=>x[1]),v:fmt((t.room||2000)*(LS==="up"?6:24))+" votes",st:"open",left:LS==="up"?"Closes at the start":"Closes in 4 min"}]}const own=(t.polls||[])[0];const P=[];const SEAL={q:"Biggest hit of the year?",o:["Yes, easily","Close, but no","Not this time"],f:[58,27,15],v:"12K votes",st:"sealed",left:"Results in 7 days",on:"25 Nov"};
  if(own){const ix=own[1].map((o,i)=>i).sort((a,b)=>own[2][b]-own[2][a]).slice(0,3).sort((a,b)=>a-b);const tot=ix.reduce((a,i)=>a+own[2][i],0)||1;const f=ix.map(i=>Math.round(own[2][i]*100/tot));f[0]+=100-f.reduce((a,b)=>a+b,0);
   P.push({q:own[0],o:ix.map(i=>own[1][i]),f,v:/vote/i.test(own[3]||"")?own[3]:fmt((t.room||2000)*24)+" votes",st:"open",left:"2h left"})}
  P.push({q:"How was the ending?",o:["Perfect","Good, not great","Rushed"],f:[61,27,12],v:"33K votes",st:"open",left:"1 day left"});if(t.c!=="live")P.push(SEAL);P.push(XP.closed);return P}
@@ -6906,7 +6911,7 @@ const PRE={
  generic:[["cinephile.in","Counting down the days."],["riya","The trailer was better than most full films this year."],["nikhil.r","Which language are you all watching it in?"]]};
 const _room=window.roomHTML;
 window.roomHTML=function(t,inSide){const h=_room(t,inSide);if(!SOON()||inSide||t.c==="live")return h;
- const d=document.createElement("div");d.innerHTML=h;q("#rxpw",d)?.remove();
+ const d=document.createElement("div");d.innerHTML=h;if(!window.__pxPollsOpen)q("#rxpw",d)?.remove();
  const L=PRE[S.id]||PRE.generic;let i=0;
  qa("#rxl .rx-c",d).forEach(c=>{if(c.classList.contains("me"))return;const l=L[i%L.length];i++;const p=q(":scope>div>p",c);if(p)p.textContent=l[1];const n=q(".nm b",c);if(n)n.textContent=l[0];const a=q(".av",c);if(a)a.textContent=l[0][0].toUpperCase();q("[data-pxreps]",c)?.remove()});
  const sec=q('section[data-rxp="d"]',d);if(sec)sec.insertAdjacentHTML("afterbegin",`<div class="pxpre"><b>Before release</b><span>Talk about the trailer, the cast and what you expect. Spoilers open on ${REL}.</span></div>`);
@@ -7514,6 +7519,14 @@ function link(){const c=document.querySelector("#screen #pxls.pxab .card");if(!c
   v.innerHTML=v.textContent.split(/,\s*/).map(n=>`<button type="button" class="pxabp" data-person="${esc(n)}">${esc(n)}</button>`).join(", ")})}
 new MutationObserver(()=>link()).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
 window.addEventListener("click",e=>{const b=e.target.closest("#screen #pxls [data-person]");if(!b)return;const sh=document.querySelector("#screen #pxls");if(sh){sh.classList.remove("show");setTimeout(()=>sh.remove(),300)}},true);
+})();
+</script>
+<script>
+/* ===== Round 110: polls open by default (also on upcoming titles) ===== */
+(()=>{
+const _room=window.roomHTML;window.roomHTML=function(t,inSide){let h=_room(t,inSide);if(window.__pxPollsOpen&&!inSide)h=h.replace(/class="rx-pw shut"/,'class="rx-pw"').replace(/(data-pxpt="?"?[^>]*aria-expanded=")false/,"$1true");return h};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pxpo]");if(!b)return;window.__pxPollsOpen=b.dataset.pxpo==="open";document.querySelectorAll("[data-pxpo]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ if(window.__pxPollsOpen&&typeof U==="object"){U.pxpc={};}if(![1,11].includes(S.o)){const o=document.querySelector('#opts [data-o="1"]');if(o){o.click();return}}render()},true);
 })();
 </script>
 </body></html>
