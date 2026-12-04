@@ -5961,6 +5961,11 @@ details.xp[open]>summary{margin-bottom:12px}
 #screen #body .pxrails .pxnot .im::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.78));pointer-events:none;z-index:1}
 #screen #body .pxrails .im .pxlk{position:absolute;left:9px;right:9px;bottom:8px;z-index:2;font-size:11.5px;line-height:1.25;color:rgba(255,255,255,.88);font-weight:500;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 #screen #body .pxrails .im .pxlk b{color:#fff;font-weight:800;font-size:13px}
+
+#screen #pxls .card{padding-bottom:28px!important}
+#screen #pxls .pxlsx{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff}
+#screen #pxls .pxlsx svg{width:16px;height:16px;fill:none}
+#screen #pxls .pxlist small{display:block;margin-top:2px;font-size:12.5px;color:rgba(255,255,255,.5);font-weight:400}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -6026,8 +6031,8 @@ window.bannersHTML=function(t){return AMB()&&!BANNER?"":_bn(t)};
 const SUBS=["Off","English","Hindi"];let curSub="English";
 function langSheet(){const L=langsOf(S.id),cur=curLang();
  return `<div class="pxls" id="pxls"><div class="scrim" data-pxlx></div><div class="card" role="dialog" aria-label="Languages"><div class="grab"></div><h3>Audio languages</h3><p class="sub">Available in ${L.length} languages</p>
-  <ul class="rows pxlist">${L.map((l,i)=>`<li class="row"><span><b>${esc(l)}</b></span></li>`).join("")}</ul>
-  <button class="done" data-pxlx>Done</button></div></div>`}
+  <ul class="rows pxlist">${L.map((l,i)=>`<li class="row"><span><b>${esc(l)}</b>${i===0?"<small>Original language</small>":""}</span></li>`).join("")}</ul>
+  <button type="button" class="pxlsx" data-pxlx aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div>`}
 function openLangs(){const scr=$("#screen");let el=$("#pxls");if(el)el.remove();scr.insertAdjacentHTML("beforeend",langSheet());el=$("#pxls");requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("show")))}
 function closeLangs(){const el=$("#pxls");if(!el)return;el.classList.remove("show");setTimeout(()=>el.remove(),350)}
 
@@ -7605,7 +7610,7 @@ let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;t
 </script>
 <script>
 /* ===== Round 114: tab labels ===== */
-(()=>{const L={"Free":"Free episodes","Schedule":"Tournament schedule"};
+(()=>{const L={"Free":"Free episodes"};
 function lab(){document.querySelectorAll("#screen .tabs [data-tab]").forEach(b=>{const t=b.textContent.trim();if(L[t])b.textContent=L[t]})}
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;lab()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true,characterData:true});setTimeout(lab,0)})();
 </script>
