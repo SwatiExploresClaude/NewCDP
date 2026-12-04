@@ -2167,7 +2167,7 @@ img{display:block;max-width:100%}
     </section>
     <section class="stp">
       <div class="sth"><span class="sn">4</span><div><b>Page settings</b><small>Switches for the whole page</small></div></div>
-      <div class="srow"><span>Cast<small>In the "more" sheet, a Cast tab, or a More details tab</small></span><div class="seg sm" role="group" aria-label="Cast" id="pxCast"><button data-pxcast="desc" aria-pressed="true">In "more" sheet</button><button data-pxcast="names" aria-pressed="false">Cast tab</button><button data-pxcast="more" aria-pressed="false">More details tab</button></div></div>
+      <div class="srow"><span>Cast<small>In the "more" sheet, a Cast tab, or a More details tab</small></span><div class="seg sm" role="group" aria-label="Cast" id="pxCast"><button data-pxcast="desc" aria-pressed="false">In "more" sheet</button><button data-pxcast="names" aria-pressed="false">Cast tab</button><button data-pxcast="more" aria-pressed="true">More details tab</button></div></div>
       <div class="srow"><span>Polls in Discuss<small>Folded into a strip, or open by default</small></span><div class="seg sm" role="group" aria-label="Polls" id="pxPo"><button data-pxpo="shut" aria-pressed="true">Folded</button><button data-pxpo="open" aria-pressed="false">Open</button></div></div>
       <div class="srow"><span>Style<small>Overall look of the page</small></span><div class="seg sm" role="group" aria-label="Page style" id="pxSt"><button data-pxst="" aria-pressed="true">Current</button><button data-pxst="refined" aria-pressed="false">Refined</button><button data-pxst="editorial" aria-pressed="false">Editorial</button><button data-pxst="panels" aria-pressed="false">Panels</button></div></div>
       <div class="srow"><span>Icons<small>Tags, Discuss and Reviews</small></span><div class="seg sm" role="group" aria-label="Icon style" id="pxIc"><button data-pxic="3d" aria-pressed="true">3D</button><button data-pxic="glass" aria-pressed="false">Frosted glass</button></div></div>
@@ -6128,7 +6128,7 @@ window.mediaHTML=function(t){let h0=_media(t);if(useYT(t)&&!/class="ytf fg/.test
 function orderTabs(){Object.values(T).forEach(t=>{if(!t.tabs)return;if(!t._tabs)t._tabs=t.tabs.slice();
  if(!AMB()){t.tabs=t._tabs.slice();return}
  if(t.c==="live"){t.tabs=S.sub==="jhm"?[...t._tabs.filter(x=>x!=="Discover"&&x!=="Highlights"),"Discover","Schedule"]:[...t._tabs.filter(x=>x!=="Discover"&&x!=="Highlights"),"Languages","Discover","Schedule"];return}
- const ep=t._tabs.includes("Episodes")?["Episodes"]:[];const rest=t._tabs.filter(x=>x!=="Reviews"&&x!=="Discover"&&x!=="Episodes");t.tabs=[...ep,...(ep.length?["Free"]:[]),"Discover","Reviews",...rest.filter(x=>x!=="Extras")]})}
+ const ep=t._tabs.includes("Episodes")?["Episodes"]:[];const rest=t._tabs.filter(x=>x!=="Reviews"&&x!=="Discover"&&x!=="Episodes");t.tabs=window.__pxDescX&&rest.includes("Cast")?[...ep,...(ep.length?["Free"]:[]),"Discover","Cast","Reviews",...rest.filter(x=>x!=="Extras"&&x!=="Cast")]:[...ep,...(ep.length?["Free"]:[]),"Discover","Reviews",...rest.filter(x=>x!=="Extras")]})}
 const _tabs=window.tabsHTML;
 window.tabsHTML=function(t){if(!AMB())return _tabs(t);
  return `<div class="tabs" role="tablist">${t.tabs.map((x,i)=>`<button role="tab" data-tab="${i}" aria-selected="${i===S.tab}" >${x==="Discover"?"More like this":x==="Highlights"?"Extras":esc(x)}</button>`).join("")}</div>`};
@@ -7632,7 +7632,7 @@ let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;a
 <script>
 /* ===== Round 109: cast names in the About sheet open the person page ===== */
 (()=>{
-function link(){const c=document.querySelector("#screen #pxls.pxab .card");if(!c||c.dataset.pxcl)return;c.dataset.pxcl="1";
+function link(){const c=document.querySelector("#screen #pxls.pxab .card");if(!c||c.dataset.pxlinked)return;c.dataset.pxlinked="1";
  c.querySelectorAll(".ab-r").forEach(r=>{const k=(r.querySelector("span")||{}).textContent||"";if(!/^(Starring|Director)$/.test(k.trim()))return;const v=r.querySelector("b");if(!v)return;
   v.innerHTML=v.textContent.split(/,\s*/).map(n=>`<button type="button" class="pxabp" data-person="${esc(n)}">${esc(n)}</button>`).join(", ")})}
 new MutationObserver(()=>link()).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
@@ -7714,6 +7714,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-pxdxm]");i
 </script>
 <script>
 /* Cast option "More details tab": the description opens in place, sheet details move to a tab */
+window.__pxDescX=true;setTimeout(()=>{if(typeof render==="function")render()},0);
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxcast]");if(!b)return;window.__pxDescX=b.dataset.pxcast==="more"},true);
 </script>
 <script>
