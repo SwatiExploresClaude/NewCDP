@@ -2175,7 +2175,6 @@ img{display:block;max-width:100%}
       <div class="srow"><span>Phone<small>Turn it sideways: the trailer goes full screen</small></span><div class="seg sm" role="group" aria-label="Phone orientation" id="pxOr"><button data-pxor="port" aria-pressed="true">Upright</button><button data-pxor="land" aria-pressed="false">Sideways</button></div></div>
       <div class="srow"><span>Next episode (TV)<small>Show-level tag, plus tags on the episode list</small></span><div class="seg sm" role="group" aria-label="Next episode tag" id="pxNx"><button data-pxnx="off" aria-pressed="true">Off</button><button data-pxnx="tag" aria-pressed="false">In tags</button><button data-pxnx="video" aria-pressed="false">On video</button><button data-pxnx="eps" aria-pressed="false">Episodes only</button></div></div>
       <div class="srow"><span>Partner logo<small>On the trailer, or in the tags</small></span><div class="seg sm" role="group" aria-label="Partner logo position" id="pxCp"><button data-pxcp="video" aria-pressed="true">On trailer</button><button data-pxcp="tags" aria-pressed="false">In tags</button></div></div>
-      <div class="srow"><span>Remind me<small>What happens on tap</small></span><div class="seg sm" role="group" aria-label="Remind me journey" id="pxRj"><button data-pxrj="quick" aria-pressed="true">Notification</button><button data-pxrj="sheet" aria-pressed="false">Full sheet</button></div></div>
       <div class="srow"><span>Upcoming release date<small>Where the date sits, and how big</small></span><div class="seg sm" role="group" aria-label="Upcoming release date" id="pxDv"><button data-pxdv="small" aria-pressed="true">Small</button><button data-pxdv="above" aria-pressed="false">Above tags</button><button data-pxdv="metac" aria-pressed="false">In details, coloured</button><button data-pxdv="badge" aria-pressed="false">Poster tile</button><button data-pxdv="cal" aria-pressed="false">Calendar</button></div></div>
       <div class="srow"><span>More like this<small>Rails only, or a grid on top</small></span><div class="seg sm" role="group" aria-label="More like this layout" id="pxMlt"><button data-pxmlt="rails" aria-pressed="true">Rails</button><button data-pxmlt="hybrid" aria-pressed="false">Grid + rails</button></div></div>
       <div class="srow"><span>Profile name<small id="profNote">Comments post straight away.</small></span><div class="seg sm" role="group" aria-label="Profile name" id="prof"><button data-p="1" aria-pressed="true">Created</button><button data-p="0" aria-pressed="false">Not yet</button></div></div>
@@ -7020,7 +7019,7 @@ const PRE={
  generic:[["cinephile.in","Counting down the days."],["riya","The trailer was better than most full films this year."],["nikhil.r","Which language are you all watching it in?"]]};
 const _room=window.roomHTML;
 window.roomHTML=function(t,inSide){const h=_room(t,inSide);if(!SOON()||inSide||t.c==="live")return h;
- const d=document.createElement("div");d.innerHTML=h;if(!window.__pxPollsOpen)q("#rxpw",d)?.remove();
+ const d=document.createElement("div");d.innerHTML=h;
  const L=PRE[S.id]||PRE.generic;let i=0;
  qa("#rxl .rx-c",d).forEach(c=>{if(c.classList.contains("me"))return;const l=L[i%L.length];i++;const p=q(":scope>div>p",c);if(p)p.textContent=l[1];const n=q(".nm b",c);if(n)n.textContent=l[0];const a=q(".av",c);if(a)a.textContent=l[0][0].toUpperCase();q("[data-pxreps]",c)?.remove()});
  const sec=q('section[data-rxp="d"]',d);if(sec)sec.insertAdjacentHTML("afterbegin",`<div class="pxpre"><b>Before release</b><span>Talk about the trailer, the cast and what you expect. Spoilers open on ${REL}.</span></div>`);
@@ -7085,7 +7084,7 @@ document.addEventListener("click",e=>{const o=e.target.closest("[data-pxout]");i
 
 const _cta=window.ctaHTML;
 window.ctaHTML=function(t){const h=_cta(t);if(!SOON()||!(U.rem||{})[S.id])return h;return h.replace(/(<p class="ctanote pxnote">)[\s\S]*?(<\/p>)/,`$1We'll remind you on ${REL}. <u data-rmedit>Change</u>$2`)};
-document.addEventListener("click",e=>{if(e.target.closest("#screen [data-rmedit]")&&SOON()){e.stopPropagation();openSheet(false)}},true);
+
 })();
 </script>
 <script>
@@ -7726,7 +7725,7 @@ const _orig=window.__pxRemind;
 function note(on){const scr=document.querySelector("#screen");scr.querySelector(".pxtn")?.remove();clearTimeout(nT);const t=T[S.id];
  scr.insertAdjacentHTML("beforeend",`<div class="pxtn${on?"":" off"}" role="status"><span class="ic">${on?CHK:BELL}</span><span class="tx"><b>${on?"Reminder set":"Reminder removed"}</b><small>${on?"We'll notify you on 12 Dec":"You won't be notified"}</small></span></div>`);
  const el=scr.querySelector(".pxtn");requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("show")));nT=setTimeout(()=>{el.classList.remove("show");setTimeout(()=>el.remove(),400)},2600)}
-window.__pxRemind=function(b,e){if(RJ!=="quick")return _orig(b,e);e.stopImmediatePropagation();e.preventDefault();
+window.__pxRemind=function(b,e){e.stopImmediatePropagation();e.preventDefault();
  U.rem=U.rem||{};const on=!U.rem[S.id];U.rem[S.id]=on;save();
  b.classList.toggle("remon",on);b.innerHTML=(on?CHK:BELL)+(on?"Reminder set":"Remind me");note(on)};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pxrj]");if(!b)return;RJ=b.dataset.pxrj;document.querySelectorAll("[data-pxrj]").forEach(x=>x.setAttribute("aria-pressed",x===b));if(!/^soon/.test(S.sub||"")){const s=document.querySelector('#subSeg [data-sub="soonr"]');if(s)s.click()}},true);
