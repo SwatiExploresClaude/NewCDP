@@ -5929,6 +5929,11 @@ details.xp[open]>summary{margin-bottom:12px}
 
 /* description centred */
 #scaler #screen #pg>.syn2,#scaler #screen #pg .pxpan>.syn2{text-align:center!important}
+
+#screen .rx-poll .pxlivep{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px 0 8px;margin-bottom:8px;border-radius:11px;background:rgba(255,59,92,.16);color:#FF6B84;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+#screen .rx-poll .pxlivep i{width:7px;height:7px;border-radius:50%;background:#FF3B5C;box-shadow:0 0 0 0 rgba(255,59,92,.6);animation:pxlp 1.6s ease-out infinite}
+@keyframes pxlp{0%{box-shadow:0 0 0 0 rgba(255,59,92,.55)}70%{box-shadow:0 0 0 6px rgba(255,59,92,0)}100%{box-shadow:0 0 0 0 rgba(255,59,92,0)}}
+@media (prefers-reduced-motion:reduce){#screen .rx-poll .pxlivep i{animation:none}}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -7528,5 +7533,10 @@ const _room=window.roomHTML;window.roomHTML=function(t,inSide){let h=_room(t,inS
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pxpo]");if(!b)return;window.__pxPollsOpen=b.dataset.pxpo==="open";document.querySelectorAll("[data-pxpo]").forEach(x=>x.setAttribute("aria-pressed",x===b));
  if(window.__pxPollsOpen&&typeof U==="object"){U.pxpc={};}if(![1,11].includes(S.o)){const o=document.querySelector('#opts [data-o="1"]');if(o){o.click();return}}render()},true);
 })();
+</script>
+<script>
+/* ===== Round 111: a Live badge on open polls ===== */
+(()=>{function mark(){document.querySelectorAll("#screen .rx-poll").forEach(c=>{if(c.querySelector(".pxlivep"))return;if(c.classList.contains("sealed")||c.classList.contains("closed"))return;const h=c.querySelector(".pxph h4");if(h)h.insertAdjacentHTML("beforebegin",'<span class="pxlivep"><i></i>Live poll</span>')})}
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;mark()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});})();
 </script>
 </body></html>
