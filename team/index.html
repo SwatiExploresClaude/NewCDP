@@ -6032,6 +6032,12 @@ details.xp[open]>summary{margin-bottom:12px}
 #screen .pxtn b{display:block;font-size:14px;font-weight:700}
 #screen .pxtn small{display:block;margin-top:1px;font-size:12.5px;color:rgba(255,255,255,.65);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (prefers-reduced-motion:reduce){#screen .pxtn{transition:opacity .2s}}
+
+/* header button copies the main button's wording */
+#screen .pxmir{max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:1;min-width:0}
+#screen .pxmir svg{flex:none;width:14px!important;height:14px!important}
+#screen .pxmir .pxse{margin-left:2px!important}
+#screen #pg>.nav .pxnw.pxmir{display:flex!important;align-items:center;gap:6px}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -7729,6 +7735,17 @@ window.__pxRemind=function(b,e){e.stopImmediatePropagation();e.preventDefault();
  U.rem=U.rem||{};const on=!U.rem[S.id];U.rem[S.id]=on;save();
  b.classList.toggle("remon",on);b.innerHTML=(on?CHK:BELL)+(on?"Reminder set":"Remind me");note(on)};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pxrj]");if(!b)return;RJ=b.dataset.pxrj;document.querySelectorAll("[data-pxrj]").forEach(x=>x.setAttribute("aria-pressed",x===b));if(!/^soon/.test(S.sub||"")){const s=document.querySelector('#subSeg [data-sub="soonr"]');if(s)s.click()}},true);
+})();
+</script>
+<script>
+/* ===== Round 117: the header button mirrors the main button ===== */
+(()=>{
+function sync(){const scr=document.querySelector("#screen");if(!scr)return;const main=scr.querySelector("#pg>.play, #pg .pxpan>.play, #pg>.pxcta .play");if(!main)return;
+ const label=main.innerHTML;const act=main.getAttribute("data-act")||"play";
+ scr.querySelectorAll("#pg>.nav .pxnw, .room.rx .rx-top .pxrxw").forEach(n=>{if(n.dataset.pxm===label)return;n.dataset.pxm=label;n.innerHTML=label;n.classList.add("pxmir");
+  n.classList.toggle("remon",main.classList.contains("remon"));if(n.classList.contains("pxnw"))n.setAttribute("data-act","pxhdr")})}
+window.addEventListener("click",e=>{const h=e.target.closest("#screen [data-act=pxhdr]");if(!h)return;e.stopImmediatePropagation();e.preventDefault();const m=document.querySelector("#screen #pg>.play, #screen #pg .pxpan>.play, #screen #pg>.pxcta .play");if(m)m.click()},true);
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;sync()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true,characterData:true});setTimeout(sync,0);
 })();
 </script>
 </body></html>
