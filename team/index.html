@@ -2175,7 +2175,7 @@ img{display:block;max-width:100%}
       <div class="srow"><span>Phone<small>Turn it sideways: the trailer goes full screen</small></span><div class="seg sm" role="group" aria-label="Phone orientation" id="pxOr"><button data-pxor="port" aria-pressed="true">Upright</button><button data-pxor="land" aria-pressed="false">Sideways</button></div></div>
       <div class="srow"><span>Next episode (TV)<small>Show-level tag, plus tags on the episode list</small></span><div class="seg sm" role="group" aria-label="Next episode tag" id="pxNx"><button data-pxnx="off" aria-pressed="true">Off</button><button data-pxnx="tag" aria-pressed="false">In tags</button><button data-pxnx="video" aria-pressed="false">On video</button><button data-pxnx="eps" aria-pressed="false">Episodes only</button></div></div>
       <div class="srow"><span>Partner logo<small>On the trailer, or in the tags</small></span><div class="seg sm" role="group" aria-label="Partner logo position" id="pxCp"><button data-pxcp="video" aria-pressed="true">On trailer</button><button data-pxcp="tags" aria-pressed="false">In tags</button></div></div>
-      <div class="srow"><span>Upcoming release date<small>Where the date sits, and how big</small></span><div class="seg sm" role="group" aria-label="Upcoming release date" id="pxDv"><button data-pxdv="small" aria-pressed="true">Small</button><button data-pxdv="big" aria-pressed="false">Card</button><button data-pxdv="badge" aria-pressed="false">Poster tile</button><button data-pxdv="cal" aria-pressed="false">Calendar</button></div></div>
+      <div class="srow"><span>Upcoming release date<small>Where the date sits, and how big</small></span><div class="seg sm" role="group" aria-label="Upcoming release date" id="pxDv"><button data-pxdv="small" aria-pressed="true">Small</button><button data-pxdv="above" aria-pressed="false">Above tags</button><button data-pxdv="metac" aria-pressed="false">In details, coloured</button><button data-pxdv="badge" aria-pressed="false">Poster tile</button><button data-pxdv="cal" aria-pressed="false">Calendar</button></div></div>
       <div class="srow"><span>More like this<small>Rails only, or a grid on top</small></span><div class="seg sm" role="group" aria-label="More like this layout" id="pxMlt"><button data-pxmlt="rails" aria-pressed="true">Rails</button><button data-pxmlt="hybrid" aria-pressed="false">Grid + rails</button></div></div>
       <div class="srow"><span>Profile name<small id="profNote">Comments post straight away.</small></span><div class="seg sm" role="group" aria-label="Profile name" id="prof"><button data-p="1" aria-pressed="true">Created</button><button data-p="0" aria-pressed="false">Not yet</button></div></div>
       <div hidden><div class="seg" id="bsSeg"><button data-bs="rails" aria-pressed="true">Rails</button></div></div>
@@ -5945,6 +5945,14 @@ details.xp[open]>summary{margin-bottom:12px}
 #screen.caphide .pxcap2{padding:0 18px 0 12px!important}
 #screen .pxcap2{padding-left:12px!important;gap:8px!important}
 #screen.caphide .pxcap2 .lb{max-width:none!important;opacity:1!important}
+
+/* release date above the tags */
+#scaler #screen #pg>.pxrdl{display:flex;justify-content:center;align-items:baseline;gap:8px;margin:16px 18px 0;font-size:15px;color:#fff}
+#scaler #screen #pg>.pxrdl b{font-weight:700;letter-spacing:.01em}
+#scaler #screen #pg>.pxrdl span{font-size:13px;color:rgba(255,255,255,.55)}
+#scaler #screen #pg>.pxrdl+.pfr{margin-top:10px!important}
+/* release date coloured inside the details line */
+#scaler #screen.pxdvc #pg .pxmeta>span:first-child{color:#FFC861!important;font-weight:600}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -7031,7 +7039,7 @@ document.addEventListener("click",e=>{
 const AMB=()=>[1,11].includes(S.o);
 const SOON=()=>AMB()&&/^soon/.test(S.sub||"")&&T[S.id]&&T[S.id].c!=="live";
 let DV="small";
-const BIG=()=>SOON()&&DV!=="small";
+const BIG=()=>SOON()&&DV!=="small"&&DV!=="metac";
 const D=new Date(2026,11,12);
 function days(){const n=new Date();n.setHours(0,0,0,0);return Math.round((D-n)/864e5)}
 function block(){const d=days();const pn=(()=>{try{return PARTNER[S.id]}catch(e){return ""}})();
@@ -7554,5 +7562,21 @@ let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;m
 (()=>{const I='<svg class="pxcapi" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>';
 function fix(){const f=document.querySelector("#screen .pxcap2");if(f&&!f.querySelector(".pxcapi"))f.insertAdjacentHTML("afterbegin",I)}
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fix()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});setTimeout(fix,0)})();
+</script>
+<script>
+/* ===== Round 112: upcoming release date above the tags, or coloured in the details line ===== */
+(()=>{
+const SOON=()=>[1,11].includes(S.o)&&/^soon/.test(S.sub||"")&&T[S.id]&&T[S.id].c!=="live";
+const mode=()=>{const b=document.querySelector('[data-pxdv][aria-pressed="true"]');return b?b.dataset.pxdv:"small"};
+const D=new Date(2026,11,12);
+function apply(){const scr=document.querySelector("#screen");if(!scr)return;scr.querySelectorAll(".pxrdl").forEach(x=>x.remove());const m=mode(),on=SOON();
+ scr.classList.toggle("pxdvc",on&&m==="metac");
+ if(on&&m==="above"){const pg=scr.querySelector("#pg");const at=pg&&(pg.querySelector(":scope>.pfr")||pg.querySelector(":scope>.pxmeta"));
+  const n=new Date();n.setHours(0,0,0,0);const d=Math.round((D-n)/864e5);const w=d>1?`in ${d} days`:d===1?"tomorrow":d===0?"today":"";
+  if(at)at.insertAdjacentHTML("beforebegin",`<p class="pxrdl"><b>Coming 12 December</b>${w?`<span>${w}</span>`:""}</p>`)}
+ if(on&&m==="metac"){const f=scr.querySelector("#pg .pxmeta>span:first-child");if(f&&!/^Coming/.test(f.textContent))f.textContent="Coming 12 Dec"}}
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};
+document.addEventListener("click",e=>{if(e.target.closest("[data-pxdv]"))setTimeout(apply,60)},true);
+})();
 </script>
 </body></html>
