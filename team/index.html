@@ -2167,8 +2167,7 @@ img{display:block;max-width:100%}
     </section>
     <section class="stp">
       <div class="sth"><span class="sn">4</span><div><b>Page settings</b><small>Switches for the whole page</small></div></div>
-      <div class="srow"><span>Description "more"<small>Bottom sheet, or expand in place with a More details tab</small></span><div class="seg sm" role="group" aria-label="Description more" id="pxDx"><button data-pxdxm="sheet" aria-pressed="true">Bottom sheet</button><button data-pxdxm="expand" aria-pressed="false">Expand</button></div></div>
-      <div class="srow"><span>Cast<small>Under the description, or a Cast tab of names</small></span><div class="seg sm" role="group" aria-label="Cast" id="pxCast"><button data-pxcast="desc" aria-pressed="true">Under description</button><button data-pxcast="names" aria-pressed="false">Cast tab</button></div></div>
+      <div class="srow"><span>Cast<small>In the "more" sheet, a Cast tab, or a More details tab</small></span><div class="seg sm" role="group" aria-label="Cast" id="pxCast"><button data-pxcast="desc" aria-pressed="true">In "more" sheet</button><button data-pxcast="names" aria-pressed="false">Cast tab</button><button data-pxcast="more" aria-pressed="false">More details tab</button></div></div>
       <div class="srow"><span>Polls in Discuss<small>Folded into a strip, or open by default</small></span><div class="seg sm" role="group" aria-label="Polls" id="pxPo"><button data-pxpo="shut" aria-pressed="true">Folded</button><button data-pxpo="open" aria-pressed="false">Open</button></div></div>
       <div class="srow"><span>Style<small>Overall look of the page</small></span><div class="seg sm" role="group" aria-label="Page style" id="pxSt"><button data-pxst="" aria-pressed="true">Current</button><button data-pxst="refined" aria-pressed="false">Refined</button><button data-pxst="editorial" aria-pressed="false">Editorial</button><button data-pxst="panels" aria-pressed="false">Panels</button></div></div>
       <div class="srow"><span>Icons<small>Tags, Discuss and Reviews</small></span><div class="seg sm" role="group" aria-label="Icon style" id="pxIc"><button data-pxic="3d" aria-pressed="true">3D</button><button data-pxic="glass" aria-pressed="false">Frosted glass</button></div></div>
@@ -7679,5 +7678,9 @@ let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;l
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pxdxm]");if(!b)return;window.__pxDescX=b.dataset.pxdxm==="expand";document.querySelectorAll("[data-pxdxm]").forEach(x=>x.setAttribute("aria-pressed",x===b));
  if(!AMB()){const o=document.querySelector('#opts [data-o="1"]');if(o){o.click();return}}render()},true);
 })();
+</script>
+<script>
+/* Cast option "More details tab": the description opens in place, sheet details move to a tab */
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxcast]");if(!b)return;window.__pxDescX=b.dataset.pxcast==="more"},true);
 </script>
 </body></html>
