@@ -6055,7 +6055,7 @@ window.mediaHTML=function(t){let h0=_media(t);if(useYT(t)&&!/class="ytf fg/.test
 /* ---------- tabs ---------- */
 function orderTabs(){Object.values(T).forEach(t=>{if(!t.tabs)return;if(!t._tabs)t._tabs=t.tabs.slice();
  if(!AMB()){t.tabs=t._tabs.slice();return}
- if(t.c==="live"){t.tabs=S.sub==="jhm"?[...t._tabs.filter(x=>x!=="Discover"&&x!=="Highlights"),"Schedule","Discover"]:[...t._tabs.filter(x=>x!=="Discover"&&x!=="Highlights"),"Languages","Schedule","Discover"];return}
+ if(t.c==="live"){t.tabs=S.sub==="jhm"?[...t._tabs.filter(x=>x!=="Discover"&&x!=="Highlights"),"Discover","Schedule"]:[...t._tabs.filter(x=>x!=="Discover"&&x!=="Highlights"),"Languages","Discover","Schedule"];return}
  const ep=t._tabs.includes("Episodes")?["Episodes"]:[];const rest=t._tabs.filter(x=>x!=="Reviews"&&x!=="Discover"&&x!=="Episodes");t.tabs=[...ep,...(ep.length?["Free"]:[]),"Discover","Reviews",...rest.filter(x=>x!=="Extras")]})}
 const _tabs=window.tabsHTML;
 window.tabsHTML=function(t){if(!AMB())return _tabs(t);
@@ -6739,7 +6739,12 @@ function fitSyn(){const p=$("#screen #syn2");if(!p||p.classList.contains("open")
  let lo=1,hi=words.length,best=0;const set=n=>{s.textContent=n<words.length?words.slice(0,n).join(" ").replace(/[.,;:!?]+$/,"")+"…":words.join(" ")};
  set(words.length);if(p.offsetHeight<=max){const m=$(".synm",p);if(m)m.style.display="none";return}
  while(lo<=hi){const mid=(lo+hi)>>1;set(mid);if(p.offsetHeight<=max){best=mid;lo=mid+1}else hi=mid-1}
- set(Math.max(1,best))}
+ set(Math.max(1,best));
+ /* then fill the rest of line two with part of the next word */
+ if(best>0&&best<words.length){const base=words.slice(0,best).join(" "),nx=words[best].replace(/[.,;:!?]+$/,"");let a=3,b=nx.length-1,k=0;
+  const tryk=n=>{s.textContent=base+" "+nx.slice(0,n)+"…";return p.offsetHeight<=max};
+  while(a<=b){const m=(a+b)>>1;if(tryk(m)){k=m;a=m+1}else b=m-1}
+  if(k>=3)tryk(k);else set(best)}}
 const _render=window.render;
 window.render=function(){const r=_render.apply(this,arguments);const scr=$("#screen");if(scr)scr.classList.toggle("pxsoonon",SOON());requestAnimationFrame(fitSyn);setTimeout(fitSyn,300);return r};
 render();
@@ -7597,5 +7602,11 @@ function tag(){document.querySelectorAll("#screen #body .pxrails [data-go]").for
  if(!im.querySelector(".pxlk"))im.insertAdjacentHTML("beforeend",`<span class="pxlk"><b>${pct(b.dataset.go)}%</b> liked this</span>`);b.classList.add("pxnot")})}
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tag()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});setTimeout(tag,0);
 })();
+</script>
+<script>
+/* ===== Round 114: tab labels ===== */
+(()=>{const L={"Free":"Free episodes","Schedule":"Tournament schedule"};
+function lab(){document.querySelectorAll("#screen .tabs [data-tab]").forEach(b=>{const t=b.textContent.trim();if(L[t])b.textContent=L[t]})}
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;lab()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true,characterData:true});setTimeout(lab,0)})();
 </script>
 </body></html>
