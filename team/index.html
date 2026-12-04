@@ -2167,6 +2167,7 @@ img{display:block;max-width:100%}
     </section>
     <section class="stp">
       <div class="sth"><span class="sn">4</span><div><b>Page settings</b><small>Switches for the whole page</small></div></div>
+      <div class="srow"><span>Description "more"<small>Bottom sheet, or expand in place with a More details tab</small></span><div class="seg sm" role="group" aria-label="Description more" id="pxDx"><button data-pxdxm="sheet" aria-pressed="true">Bottom sheet</button><button data-pxdxm="expand" aria-pressed="false">Expand</button></div></div>
       <div class="srow"><span>Cast<small>Under the description, or a Cast tab of names</small></span><div class="seg sm" role="group" aria-label="Cast" id="pxCast"><button data-pxcast="desc" aria-pressed="true">Under description</button><button data-pxcast="names" aria-pressed="false">Cast tab</button></div></div>
       <div class="srow"><span>Polls in Discuss<small>Folded into a strip, or open by default</small></span><div class="seg sm" role="group" aria-label="Polls" id="pxPo"><button data-pxpo="shut" aria-pressed="true">Folded</button><button data-pxpo="open" aria-pressed="false">Open</button></div></div>
       <div class="srow"><span>Style<small>Overall look of the page</small></span><div class="seg sm" role="group" aria-label="Page style" id="pxSt"><button data-pxst="" aria-pressed="true">Current</button><button data-pxst="refined" aria-pressed="false">Refined</button><button data-pxst="editorial" aria-pressed="false">Editorial</button><button data-pxst="panels" aria-pressed="false">Panels</button></div></div>
@@ -5966,6 +5967,16 @@ details.xp[open]>summary{margin-bottom:12px}
 #screen #pxls .pxlsx{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff}
 #screen #pxls .pxlsx svg{width:16px;height:16px;fill:none}
 #screen #pxls .pxlist small{display:block;margin-top:2px;font-size:12.5px;color:rgba(255,255,255,.5);font-weight:400}
+
+/* More details tab */
+#screen .pxmd{padding:6px 0 20px}
+#screen .pxmd h4{margin:22px 0 4px;font-size:16px;font-weight:700;color:#fff}
+#screen .pxmd-r{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+#screen .pxmd-r span{font-size:13px;color:rgba(255,255,255,.5)}
+#screen .pxmd-r b{font-size:14.5px;font-weight:500;color:rgba(255,255,255,.9);line-height:1.5}
+#screen .pxmd-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#screen .pxmd-b i{font-style:normal;height:24px;padding:0 8px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:600;color:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+#screen .pxmdn{display:inline;padding:0;font:inherit;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.3)}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -6432,7 +6443,7 @@ const _body3=window.bodyHTML;
 window.bodyHTML=function(id,t,one){if(AMB()){const n=t.tabs[S.tab];if(n==="Languages")return langTab2(t);
  if(t.c!=="live"&&n==="Reviews")return favBlock(t)+imdbStars(_body3(id,t,one))}return _body3(id,t,one)};
 window.addEventListener("click",e=>{if(!AMB())return;const scr=$("#screen");if(!scr||!scr.contains(e.target))return;
- if(e.target.closest("[data-synmore]")){e.stopImmediatePropagation();e.preventDefault();openAbout(false);return}
+ if(e.target.closest("[data-synmore]")&&!window.__pxDescX){e.stopImmediatePropagation();e.preventDefault();openAbout(false);return}
  if(e.target.closest("#pxll")){e.stopImmediatePropagation();e.preventDefault();openAbout(true)}},true);
 function dxShrink(scr){const pg=$("#pg",scr);if(!pg||DXV!==5)return;let ly=pg.scrollTop;pg.addEventListener("scroll",()=>{const y=pg.scrollTop;if(Math.abs(y-ly)<6)return;scr.classList.toggle("pxmin",y>ly&&y>120);ly=y},{passive:true})}
 function tabSentinel(scr){const tb=$("#pg .tabs",scr);if(tb&&!$(".pxsent",scr))tb.insertAdjacentHTML("beforebegin",'<i class="pxsent" aria-hidden="true"></i>')}
@@ -7352,7 +7363,7 @@ let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;t
 const AMB=()=>[1,11].includes(S.o);
 let CD=true,again=false;
 const CREW=/director|producer|writer|music|creator|showrunner/i;
-const ON=()=>CD&&AMB()&&T[S.id]&&T[S.id].c!=="live";
+const ON=()=>CD&&!window.__pxDescX&&AMB()&&T[S.id]&&T[S.id].c!=="live";
 function line(t){const c=(t.cast||[]).filter(x=>x&&x[1]);if(!c.length)return "";
  const star=c.filter(x=>!CREW.test(x[2]||"")).slice(0,5),dir=c.filter(x=>/director/i.test(x[2]||""));
  const nm=x=>`<button type="button" data-person="${esc(x[1])}">${esc(x[1])}</button>`;
@@ -7613,5 +7624,27 @@ let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;t
 (()=>{const L={"Free":"Free episodes"};
 function lab(){document.querySelectorAll("#screen .tabs [data-tab]").forEach(b=>{const t=b.textContent.trim();if(L[t])b.textContent=L[t]})}
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;lab()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true,characterData:true});setTimeout(lab,0)})();
+</script>
+<script>
+/* ===== Round 115: "more" expands the description in place; details live in a More details tab ===== */
+(()=>{
+const AMB=()=>[1,11].includes(S.o);
+const CREW=/director|producer|writer|creator|showrunner/i;
+function details(t){const L=langsOf(S.id);const c=(t.cast||[]).filter(x=>x&&x[1]);const star=c.filter(x=>!CREW.test(x[2]||"")),dir=c.filter(x=>/director/i.test(x[2]||""));
+ const g=String(t.meta[3]||"");const nm=x=>`<button type="button" class="pxmdn" data-person="${esc(x[1])}">${esc(x[1])}</button>`;
+ const row=(k,v)=>`<div class="pxmd-r"><span>${k}</span><b>${v}</b></div>`;
+ return `<div class="pxmd">
+  <h4>Languages</h4>${row("Audio",L.map(esc).join(", "))}${row("Subtitles","English, Hindi")}
+  <h4>Video and sound</h4><div class="pxmd-b">${["4K","Dolby Vision","Dolby Atmos","CC","AD"].map(x=>`<i>${x}</i>`).join("")}</div>
+  ${c.length?`<h4>Cast and crew</h4>${star.length?row("Starring",star.map(nm).join(", ")):""}${dir.length?row("Director",dir.map(nm).join(", ")):""}`:""}
+  <h4>Information</h4>${row(t.c==="tv"?"First aired":"Released",esc(t.meta[0]))}${row(t.c==="tv"?"Seasons":"Runtime",esc(t.meta[1]))}${row("Rated",esc(t.meta[2]))}${row("Genre",esc(g))}
+ </div>`}
+const _body=window.bodyHTML;
+window.bodyHTML=function(id,t,one){if(window.__pxDescX&&AMB()&&t.c!=="live"&&t.tabs[S.tab]==="Cast")return details(t);return _body(id,t,one)};
+function lab(){if(!window.__pxDescX)return;document.querySelectorAll("#screen .tabs [data-tab]").forEach(b=>{if(b.textContent.trim()==="Cast")b.textContent="More details"})}
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;lab()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true,characterData:true});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pxdxm]");if(!b)return;window.__pxDescX=b.dataset.pxdxm==="expand";document.querySelectorAll("[data-pxdxm]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ if(!AMB()){const o=document.querySelector('#opts [data-o="1"]');if(o){o.click();return}}render()},true);
+})();
 </script>
 </body></html>
