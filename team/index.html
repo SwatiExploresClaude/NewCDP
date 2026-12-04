@@ -5938,12 +5938,9 @@ details.xp[open]>summary{margin-bottom:12px}
 /* live poll: just a green dot before the question */
 #screen .rx-poll .pxlivep{display:inline-block!important;width:8px!important;height:8px!important;padding:0!important;margin:0 8px 2px 0!important;vertical-align:middle;border-radius:50%!important;background:#22C55E!important;box-shadow:0 0 0 3px rgba(34,197,94,.22)!important;animation:none!important}
 #screen .rx-poll .pxlivep i{display:none!important}
-/* Discuss button: plain icon, no motion */
-#screen .pxcap2 .ic{display:none!important}
-#screen .pxcap2 .pxcapi{flex:none;width:22px;height:22px;color:#fff}
+/* Discuss button: no motion (label stays, icon unchanged) */
 #screen .pxcap2,#screen .pxcap2 *{transition:none!important;animation:none!important}
-#screen.caphide .pxcap2{padding:0 18px 0 12px!important}
-#screen .pxcap2{padding-left:12px!important;gap:8px!important}
+#screen.caphide .pxcap2{padding:0 18px 0 9px!important}
 #screen.caphide .pxcap2 .lb{max-width:none!important;opacity:1!important}
 
 /* release date above the tags */
@@ -7559,10 +7556,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-pxpo]");if
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;mark()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});})();
 </script>
 <script>
-(()=>{const I='<svg class="pxcapi" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>';
-function fix(){const f=document.querySelector("#screen .pxcap2");if(f&&!f.querySelector(".pxcapi"))f.insertAdjacentHTML("afterbegin",I)}
-let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fix()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});setTimeout(fix,0)})();
-</script>
+/* (plain-icon swap removed) */</script>
 <script>
 /* ===== Round 112: upcoming release date above the tags, or coloured in the details line ===== */
 (()=>{
