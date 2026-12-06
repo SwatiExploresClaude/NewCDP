@@ -2168,10 +2168,10 @@ img{display:block;max-width:100%}
     <section class="stp">
       <div class="sth"><span class="sn">4</span><div><b>Page settings</b><small>Switches for the whole page</small></div></div>
       <div class="srow"><span>Cast<small>In the "more" sheet, a Cast tab, or a More details tab</small></span><div class="seg sm" role="group" aria-label="Cast" id="pxCast"><button data-pxcast="desc" aria-pressed="false">In "more" sheet</button><button data-pxcast="names" aria-pressed="false">Cast tab</button><button data-pxcast="more" aria-pressed="true">More details tab</button></div></div>
-      <div class="srow"><span>Polls in Discuss<small>Folded into a strip, or open by default</small></span><div class="seg sm" role="group" aria-label="Polls" id="pxPo"><button data-pxpo="shut" aria-pressed="true">Folded</button><button data-pxpo="open" aria-pressed="false">Open</button></div></div>
+      <div class="srow"><span>Polls in Discuss<small>Folded into a strip, or open by default</small></span><div class="seg sm" role="group" aria-label="Polls" id="pxPo"><button data-pxpo="shut" aria-pressed="false">Folded</button><button data-pxpo="open" aria-pressed="true">Open</button></div></div>
       <div class="srow"><span>More like this (TV)<small>Its own tab, or rails at the end of Episodes</small></span><div class="seg sm" role="group" aria-label="More like this for TV" id="pxTm"><button data-pxtm="tab" aria-pressed="false">Own tab</button><button data-pxtm="eps" aria-pressed="true">In Episodes</button></div></div>
       <div class="srow"><span>Tags<small>Several tags, or one liked share</small></span><div class="seg sm" role="group" aria-label="Tags" id="pxTg"><button data-pxtg="all" aria-pressed="false">All tags</button><button data-pxtg="liked" aria-pressed="true">Liked %</button></div></div>
-      <div class="srow"><span>Comment likes<small>Tap to like, or hold for reactions</small></span><div class="seg sm" role="group" aria-label="Comment likes" id="pxCl"><button data-pxcl2="tap" aria-pressed="true">Like</button><button data-pxcl2="hold" aria-pressed="false">Hold for reactions</button></div></div>
+      <div class="srow"><span>Comment likes<small>Tap to like, or hold for reactions</small></span><div class="seg sm" role="group" aria-label="Comment likes" id="pxCl"><button data-pxcl2="tap" aria-pressed="false">Like</button><button data-pxcl2="hold" aria-pressed="true">Hold for reactions</button></div></div>
       <div class="srow"><span>Style<small>Overall look of the page</small></span><div class="seg sm" role="group" aria-label="Page style" id="pxSt"><button data-pxst="" aria-pressed="true">Current</button><button data-pxst="refined" aria-pressed="false">Refined</button><button data-pxst="editorial" aria-pressed="false">Editorial</button><button data-pxst="panels" aria-pressed="false">Panels</button></div></div>
       <div class="srow"><span>Icons<small>Tags, Discuss and Reviews</small></span><div class="seg sm" role="group" aria-label="Icon style" id="pxIc"><button data-pxic="3d" aria-pressed="true">3D</button><button data-pxic="glass" aria-pressed="false">Frosted glass</button></div></div>
       <div class="srow"><span>Promotion banners</span><div class="seg sm" role="group" aria-label="Promotion banners" id="pxBn"><button data-pxbn="1" aria-pressed="false">On</button><button data-pxbn="0" aria-pressed="true">Off</button></div></div>
@@ -7698,7 +7698,7 @@ window.addEventListener("click",e=>{const b=e.target.closest("#screen #pxls [dat
 </script>
 <script>
 /* ===== Round 110: polls open by default (also on upcoming titles) ===== */
-(()=>{
+(()=>{window.__pxPollsOpen=true;try{U.pxpc={}}catch(e){}
 const _room=window.roomHTML;window.roomHTML=function(t,inSide){let h=_room(t,inSide);if(window.__pxPollsOpen&&!inSide)h=h.replace(/class="rx-pw shut"/,'class="rx-pw"').replace(/(data-pxpt="?"?[^>]*aria-expanded=")false/,"$1true");return h};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pxpo]");if(!b)return;window.__pxPollsOpen=b.dataset.pxpo==="open";document.querySelectorAll("[data-pxpo]").forEach(x=>x.setAttribute("aria-pressed",x===b));
  if(window.__pxPollsOpen&&typeof U==="object"){U.pxpc={};}if(![1,11].includes(S.o)){const o=document.querySelector('#opts [data-o="1"]');if(o){o.click();return}}render()},true);
@@ -7862,7 +7862,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-pxtm]"),b=
 <script>
 /* ===== Round 120: live chat title only; hold Like on a comment for reactions ===== */
 (()=>{
-let CL="tap",holdT=0,fired=false,tgt=null,openAt=0;
+let CL="hold",holdT=0,fired=false,tgt=null,openAt=0;
 const RX=[["happy","Happy"],["love","Love"],["excited","Excited"],["wow","Wow"],["sad","Sad"]];
 const HOLD=3000;
 function tip(lk){const scr=document.querySelector("#screen");scr.querySelector(".pxctip")?.remove();
