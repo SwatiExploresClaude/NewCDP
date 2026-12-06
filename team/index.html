@@ -6148,6 +6148,9 @@ details.xp[open]>summary{margin-bottom:12px}
 #screen #pxlvs .pxlsx svg{width:16px;height:16px;fill:none}
 #screen #pxlvs .pxlist small{display:block;margin-top:2px;font-size:12.5px;color:rgba(255,255,255,.5);font-weight:400}
 #scaler #screen #pxlvs .row svg{width:18px;height:18px;color:#fff;flex:none}
+
+/* description: second line also runs edge to edge while collapsed */
+#scaler #screen #pg>.syn2:not(.open):not(.pxfit),#scaler #screen #pg .pxpan>.syn2:not(.open):not(.pxfit){text-align-last:justify!important}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -6924,7 +6927,7 @@ window.metaHTML=function(t){const h=_meta(t);if(!SOON())return h;return h.replac
 function fitSyn(){const p=$("#screen #syn2");if(!p||p.classList.contains("open"))return;const s=$(".s",p),f=$(".f",p);if(!s||!f)return;
  const lh=parseFloat(getComputedStyle(p).lineHeight)||21;const max=lh*2+2;const words=f.textContent.trim().split(/\s+/);
  let lo=1,hi=words.length,best=0;const set=n=>{s.textContent=n<words.length?words.slice(0,n).join(" ").replace(/[.,;:!?]+$/,"")+"…":words.join(" ")};
- set(words.length);if(p.offsetHeight<=max){const m=$(".synm",p);if(m)m.style.display="none";return}
+ set(words.length);if(p.offsetHeight<=max){p.classList.add("pxfit");const m=$(".synm",p);if(m)m.style.display="none";return}p.classList.remove("pxfit");
  while(lo<=hi){const mid=(lo+hi)>>1;set(mid);if(p.offsetHeight<=max){best=mid;lo=mid+1}else hi=mid-1}
  set(Math.max(1,best));
  /* then fill the rest of line two with part of the next word */
