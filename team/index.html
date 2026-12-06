@@ -2171,6 +2171,7 @@ img{display:block;max-width:100%}
       <div class="srow"><span>Polls in Discuss<small>Folded into a strip, or open by default</small></span><div class="seg sm" role="group" aria-label="Polls" id="pxPo"><button data-pxpo="shut" aria-pressed="true">Folded</button><button data-pxpo="open" aria-pressed="false">Open</button></div></div>
       <div class="srow"><span>More like this (TV)<small>Its own tab, or rails at the end of Episodes</small></span><div class="seg sm" role="group" aria-label="More like this for TV" id="pxTm"><button data-pxtm="tab" aria-pressed="false">Own tab</button><button data-pxtm="eps" aria-pressed="true">In Episodes</button></div></div>
       <div class="srow"><span>Tags<small>Several tags, or one liked share</small></span><div class="seg sm" role="group" aria-label="Tags" id="pxTg"><button data-pxtg="all" aria-pressed="false">All tags</button><button data-pxtg="liked" aria-pressed="true">Liked %</button></div></div>
+      <div class="srow"><span>Comment likes<small>Tap to like, or hold for reactions</small></span><div class="seg sm" role="group" aria-label="Comment likes" id="pxCl"><button data-pxcl2="tap" aria-pressed="true">Like</button><button data-pxcl2="hold" aria-pressed="false">Hold for reactions</button></div></div>
       <div class="srow"><span>Style<small>Overall look of the page</small></span><div class="seg sm" role="group" aria-label="Page style" id="pxSt"><button data-pxst="" aria-pressed="true">Current</button><button data-pxst="refined" aria-pressed="false">Refined</button><button data-pxst="editorial" aria-pressed="false">Editorial</button><button data-pxst="panels" aria-pressed="false">Panels</button></div></div>
       <div class="srow"><span>Icons<small>Tags, Discuss and Reviews</small></span><div class="seg sm" role="group" aria-label="Icon style" id="pxIc"><button data-pxic="3d" aria-pressed="true">3D</button><button data-pxic="glass" aria-pressed="false">Frosted glass</button></div></div>
       <div class="srow"><span>Promotion banners</span><div class="seg sm" role="group" aria-label="Promotion banners" id="pxBn"><button data-pxbn="1" aria-pressed="false">On</button><button data-pxbn="0" aria-pressed="true">Off</button></div></div>
@@ -6076,6 +6077,19 @@ details.xp[open]>summary{margin-bottom:12px}
 #screen .pxtvr{margin-top:30px;padding-top:6px;border-top:1px solid rgba(255,255,255,.07)}
 #screen .pfr .pxlkt b{font-weight:800;color:#fff}
 #screen .pfr .pxlkt{font-size:14px!important}
+
+/* live chat header: title only */
+#screen .ldock .ldh2 .pxlive em,#screen .ldock .ldh2 .ldd{display:none!important}
+/* hold for reactions on comments */
+#screen.pxclhold .room.rx .rx-emo,#screen.pxclhold .room.rx .rx-tray{display:none!important}
+#screen .room.rx [data-pxlike]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#screen .room.rx [data-pxlike].pxhold svg{transform:scale(1.35);transition:transform 3s linear}
+#screen .room.rx [data-pxlike] .pxcri{width:22px;height:22px;object-fit:contain}
+#screen .pxctip{position:absolute;z-index:70;display:flex;gap:2px;padding:6px 8px;border-radius:30px;background:rgba(38,36,36,.96);box-shadow:0 12px 30px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.1);opacity:0;transform:translateY(6px) scale(.9);transform-origin:right bottom;transition:opacity .16s,transform .24s cubic-bezier(.3,1.5,.5,1)}
+#screen .pxctip.show{opacity:1;transform:none}
+#screen .pxctip button{width:42px;height:42px;border-radius:50%;display:grid;place-items:center}
+#screen .pxctip button:hover img{transform:scale(1.18) translateY(-2px)}
+#screen .pxctip img{width:32px;height:32px;transition:transform .15s}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -7843,6 +7857,34 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-pxtm]"),b=
  if(a){TM=a.dataset.pxtm;document.querySelectorAll("[data-pxtm]").forEach(x=>x.setAttribute("aria-pressed",x===a));if(TM==="eps"&&S.c!=="tv"){const c=document.querySelector('#cases [data-c="tv"]');if(c){c.click();return}}}
  if(b){TG=b.dataset.pxtg;document.querySelectorAll("[data-pxtg]").forEach(x=>x.setAttribute("aria-pressed",x===b))}
  if(!AMB()){const o=document.querySelector('#opts [data-o="1"]');if(o){o.click();return}}render()},true);
+})();
+</script>
+<script>
+/* ===== Round 120: live chat title only; hold Like on a comment for reactions ===== */
+(()=>{
+let CL="tap",holdT=0,fired=false,tgt=null,openAt=0;
+const RX=[["happy","Happy"],["love","Love"],["excited","Excited"],["wow","Wow"],["sad","Sad"]];
+const HOLD=3000;
+function tip(lk){const scr=document.querySelector("#screen");scr.querySelector(".pxctip")?.remove();
+ scr.insertAdjacentHTML("beforeend",`<div class="pxctip" role="menu" aria-label="React">${RX.map(r=>`<button type="button" data-pxcr="${r[0]}" aria-label="${r[1]}"><img src="assets/rx/${r[0]}.png" alt=""></button>`).join("")}</div>`);
+ const t=scr.querySelector(".pxctip"),sr=scr.getBoundingClientRect(),br=lk.getBoundingClientRect(),k=sr.width/scr.offsetWidth;
+ const w=t.offsetWidth,cx=(br.left+br.width/2-sr.left)/k;t.style.left=Math.max(10,Math.min(scr.offsetWidth-w-10,cx-w+30))+"px";t.style.top=((br.top-sr.top)/k-t.offsetHeight-8)+"px";
+ requestAnimationFrame(()=>t.classList.add("show"));tgt=lk;openAt=Date.now()}
+function close(){const t=document.querySelector("#screen .pxctip");if(t){t.classList.remove("show");setTimeout(()=>t.remove(),180)}}
+document.addEventListener("pointerdown",e=>{if(CL!=="hold")return;const lk=e.target.closest("#screen .room.rx [data-pxlike]");if(!lk)return;fired=false;lk.classList.add("pxhold");
+ holdT=setTimeout(()=>{fired=true;lk.classList.remove("pxhold");tip(lk)},HOLD)},true);
+const stop=()=>{clearTimeout(holdT);document.querySelectorAll("#screen .pxhold").forEach(x=>x.classList.remove("pxhold"))};
+addEventListener("pointerup",stop,true);addEventListener("pointercancel",stop,true);
+document.addEventListener("contextmenu",e=>{if(e.target.closest("#screen [data-pxlike]"))e.preventDefault()},true);
+window.addEventListener("click",e=>{
+ const r=e.target.closest("#screen [data-pxcr]");if(r&&tgt){e.stopImmediatePropagation();const k=r.dataset.pxcr;const sp=tgt.querySelector("span");if(sp&&!sp.dataset.o)sp.dataset.o=sp.textContent;
+  const sv=tgt.querySelector("svg,img.pxcri");if(sv)sv.outerHTML=`<img class="pxcri" src="assets/rx/${k}.png" alt="">`;tgt.setAttribute("aria-pressed","true");tgt.classList.add("pxreacted");
+  if(sp){const b=sp.dataset.o;sp.textContent=/K|L/.test(b)?b:String((+b||0)+1)}tgt.setAttribute("aria-label",RX.find(x=>x[0]===k)[1]);close();return}
+ if(fired&&Date.now()-openAt<600){e.stopImmediatePropagation();e.preventDefault();fired=false;return}fired=false;
+ if(!e.target.closest("#screen .pxctip"))close();
+ const b=e.target.closest("[data-pxcl2]");if(b){CL=b.dataset.pxcl2;document.querySelectorAll("[data-pxcl2]").forEach(x=>x.setAttribute("aria-pressed",x===b));const scr=document.querySelector("#screen");scr&&scr.classList.toggle("pxclhold",CL==="hold");
+  if(CL==="hold"&&typeof setView==="function"&&T[S.id].c!=="live")setTimeout(()=>setView("discuss"),100)}},true);
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);const scr=document.querySelector("#screen");scr&&scr.classList.toggle("pxclhold",CL==="hold");return r};
 })();
 </script>
 </body></html>
