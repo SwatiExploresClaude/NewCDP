@@ -7562,22 +7562,22 @@ const SET={
  cricket:{pre:[["assets/r/live_hero.jpg","Toss & team news from the Wankhede","3:12"],["assets/live_cricket.jpg","Fans gather outside the stadium","1:40"],["assets/r/live_gill.jpg","Gill in the nets","2:05"],["assets/live_cricket.jpg","Pitch report: dew to play a part","2:48"]],
   int:[["assets/r/live_kohli.jpg","Virat Kohli: “Wankhede always brings out my best”","4:20"],["assets/r/live_starc.jpg","Mitchell Starc on the new-ball plan","3:05"],["assets/r/live_head.jpg","Travis Head: “We play our way”","2:52"],["assets/r/live_gill.jpg","Shubman Gill on opening again","3:30"]],
   bon:[["assets/pt_final.jpg","Inside the dressing room","5:10"],["assets/r/live_hero.jpg","Fan cam: the Wankhede roar","1:22"],["assets/r/live_head.jpg","Commentary box, unfiltered","2:44"],["assets/r/live_starc.jpg","Mic’d up: the fielding drill","3:02"]],
-  tro:[["ICC Champions Trophy","India · 3 titles"],["ICC Cricket World Cup","Australia · 6 titles"],["Border–Gavaskar Trophy","India hold it"],["ICC T20 World Cup","India · 2024"]]},
+  tro:[["assets/r/yt_F_tgSwy-AeQ.jpg","Champions celebrate on the podium","4:10"],["assets/r/yt_hbbmYX2mp_I.jpg","Lap of honour with the trophy","3:25"],["assets/r/uefa_b0.jpg","Champions League: the trophy lift","5:02"],["assets/r/ufc_b2.jpg","UFC 300: the belt is wrapped","2:40"]]},
  football:{pre:[["assets/r/uefa_b0.jpg","Bernabéu build-up: the walk-in","2:30"],["assets/live_football.jpg","Ancelotti’s final words","1:55"],["assets/pt_derby.jpg","Line-ups explained","3:10"],["assets/live_football.jpg","Madridistas fill the Castellana","1:40"]],
   int:[["assets/r/uefa_b0.jpg","Vinícius Jr: “These are the nights”","3:45"],["assets/live_football.jpg","Guardiola on the press","4:02"],["assets/pt_derby.jpg","Bellingham on the big games","2:58"],["assets/pt_derby.jpg","Haaland: “We came to win”","2:20"]],
   bon:[["assets/pt_derby.jpg","Tunnel cam","1:50"],["assets/r/uefa_b0.jpg","Away end in full voice","1:15"],["assets/live_football.jpg","Tactics board: the half-spaces","4:30"],["assets/r/uefa_b0.jpg","Warm-up rondos","2:05"]],
-  tro:[["UEFA Champions League","Real Madrid · 15 titles"],["Premier League","Man City · 4 in a row"],["FIFA Club World Cup","Man City · 2023"],["La Liga","Real Madrid · 36 titles"]]},
+  tro:[["assets/r/uefa_b0.jpg","Champions League: the trophy lift","5:02"],["assets/r/yt_hbbmYX2mp_I.jpg","Lap of honour with the trophy","3:25"],["assets/r/yt_F_tgSwy-AeQ.jpg","Champions celebrate on the podium","4:10"],["assets/r/ufc_b2.jpg","UFC 300: the belt is wrapped","2:40"]]},
  ufc:{pre:[["assets/r/ufc_c0.jpg","Weigh-ins: both make 205","2:40"],["assets/r/ufc_c1.jpg","Face-off at the T-Mobile Arena","1:30"],["assets/pt_ufc.jpg","Embedded: fight week","6:12"],["assets/r/ufc_c2.jpg","Walkout prep","1:48"]],
   int:[["assets/r/ufc_b2.jpg","Alex Pereira: “Chama”","3:15"],["assets/r/ufc_c3.jpg","Jamahal Hill on the comeback","4:05"],["assets/r/ufc_c4.jpg","Dana White on UFC 300","2:50"],["assets/r/ufc_c5.jpg","Coach’s corner","3:20"]],
   bon:[["assets/r/ufc_c5.jpg","Octagon-side cam","1:40"],["assets/r/ufc_c4.jpg","Locker-room wraps","2:10"],["assets/r/ufc_c2.jpg","Fan Q&A","3:00"],["assets/r/ufc_c0.jpg","The making of UFC 300","5:45"]],
-  tro:[["UFC Light Heavyweight Title","Pereira · champion"],["Performance of the Night","$300K bonus"],["UFC Hall of Fame","Class of 2026"],["Fight of the Year","2025 winner"]]}};
+  tro:[["assets/r/ufc_b2.jpg","Pereira gets the belt wrapped","2:40"],["assets/r/uefa_b0.jpg","Champions League: the trophy lift","5:02"],["assets/r/yt_F_tgSwy-AeQ.jpg","Champions celebrate on the podium","4:10"],["assets/r/yt_hbbmYX2mp_I.jpg","Lap of honour with the trophy","3:25"]]}};
 const ACROSS=[["assets/r/live_kohli.jpg","Cricket World Cup 2023: Kohli’s 50th ton","6:40","ODI World Cup"],["assets/r/uefa_b0.jpg","Champions League final: all the goals","8:15","UCL"],["assets/r/ufc_b2.jpg","UFC 295: Pereira’s title KO","3:50","UFC"],["assets/r/live_starc.jpg","Border–Gavaskar: Starc’s spell","5:05","Test series"],["assets/live_football.jpg","El Clásico: best moments","7:20","La Liga"],["assets/r/live_gill.jpg","IPL final: last-over thriller","6:02","IPL"]];
 const sport=()=>({derby:"football",ufc:"ufc"}[S.id]||"cricket");
 const clip=(c,tag)=>`<button class="pxex" data-act="trailer"><span class="im" style="background-image:url(${c[0]})">${tag?`<s class="pxtg">${esc(tag)}</s>`:""}<i>${PLAY}</i><em>${esc(c[2])}</em></span><b>${esc(c[1])}</b></button>`;
 const trophy=(x,i)=>`<button class="pxtro" data-act="trailer" style="--h:${[38,200,270,12][i%4]}"><img src="assets/i3d_trophy.png" alt=""><b>${esc(x[0])}</b><small>${esc(x[1])}</small></button>`;
 window.bodyHTML=function(id,t,one){if(!LIVE()||t.tabs[S.tab]!=="Discover")return _body(id,t,one);
  const d=SET[sport()];
- return `<div class="pxrails">${rail("Pre-match clips","",d.pre.map(c=>clip(c)).join(""))}${rail("Highlights","Across tournaments",ACROSS.map(c=>clip(c,c[3])).join(""))}${rail("Player interviews","",d.int.map(c=>clip(c)).join(""))}${rail("Trophies","",d.tro.map(trophy).join(""))}${rail("Bonus clips","",d.bon.map(c=>clip(c)).join(""))}</div>`};
+ return `<div class="pxrails">${window.__pxWL?window.__pxWL():""}${rail("Pre-match clips","",d.pre.map(c=>clip(c)).join(""))}${rail("Highlights","Across tournaments",ACROSS.map(c=>clip(c,c[3])).join(""))}${rail("Player interviews","",d.int.map(c=>clip(c)).join(""))}${rail("Trophy ceremonies","",d.tro.map(c=>clip(c,"Ceremony")).join(""))}${rail("Bonus clips","",d.bon.map(c=>clip(c)).join(""))}</div>`};
 })();
 </script>
 <script>
@@ -7954,17 +7954,12 @@ new MutationObserver(()=>{if(openKey&&!document.querySelector("#screen .pxctip")
 })();
 </script>
 <script>
-/* ===== Round 176: live — "Watch in more languages" rail under the title ===== */
+/* ===== Round 176/179: live — "Watch in more languages" rail inside More like this ===== */
 (()=>{
-const AMB=()=>[1,11].includes(S.o);const {CLANG,NATIVE,LIVE_LANG}=window.__CL;
-function put(){const t=T[S.id];const pg=document.querySelector("#screen #pg");if(!pg)return;const ex=pg.querySelector(".pxwl");
- if(!(AMB()&&t&&t.c==="live")){ex&&ex.remove();return}
- const L=CLANG[S.id]||["English","Hindi"],cur=LIVE_LANG[S.id]||L[0],sig=L.join()+"|"+cur;if(ex&&ex.dataset.sig===sig)return;
- const h=`<section class="pxwl" data-sig="${sig}" aria-label="Watch in more languages"><b class="pxwlh">Watch in more languages</b><div class="pxwlr">${L.map((l,i)=>`<button class="pxwlc" data-pxwl="${l}" aria-pressed="${l===cur}"><b>${NATIVE[l]||l}</b><small>${l===cur?"Playing":(i===0?"Original":l)}</small></button>`).join("")}</div></section>`;
- if(ex){ex.outerHTML=h;return}const lv=pg.querySelector(".lvh");if(lv)lv.insertAdjacentHTML("afterend",h)}
-const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);put();return r};
-let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;put()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});setTimeout(put,0);
-document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxwl]");if(!b)return;e.stopPropagation();LIVE_LANG[S.id]=b.dataset.pxwl;put();toast("Commentary in "+b.dataset.pxwl)},true);
+const {CLANG,NATIVE,LIVE_LANG}=window.__CL;
+window.__pxWL=function(){const L=CLANG[S.id]||["English","Hindi"],cur=LIVE_LANG[S.id]||L[0];const o=L.filter(l=>l!==cur);if(!o.length)return "";
+ return `<section class="pxrl pxwl" aria-label="Watch in more languages"><div class="pxrh"><b>Watch in more languages</b></div><div class="pxrr pxwlr">${o.map(l=>`<button class="pxwlc" data-pxwl="${l}"><b>${NATIVE[l]||l}</b>${l===L[0]?"<small>Original</small>":(NATIVE[l]&&NATIVE[l]!==l?`<small>${l}</small>`:"")}</button>`).join("")}</div></section>`};
+document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxwl]");if(!b)return;e.stopPropagation();LIVE_LANG[S.id]=b.dataset.pxwl;const bd=document.querySelector("#screen #body");if(bd)bd.innerHTML=bodyHTML(S.id,T[S.id]);toast("Commentary in "+b.dataset.pxwl)},true);
 })();
 </script>
 <script>
