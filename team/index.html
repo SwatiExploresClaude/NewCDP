@@ -2169,6 +2169,8 @@ img{display:block;max-width:100%}
       <div class="sth"><span class="sn">4</span><div><b>Page settings</b><small>Switches for the whole page</small></div></div>
       <div class="srow"><span>Cast<small>In the "more" sheet, a Cast tab, or a More details tab</small></span><div class="seg sm" role="group" aria-label="Cast" id="pxCast"><button data-pxcast="desc" aria-pressed="false">In "more" sheet</button><button data-pxcast="names" aria-pressed="false">Cast tab</button><button data-pxcast="more" aria-pressed="true">More details tab</button></div></div>
       <div class="srow"><span>Polls in Discuss<small>Folded into a strip, or open by default</small></span><div class="seg sm" role="group" aria-label="Polls" id="pxPo"><button data-pxpo="shut" aria-pressed="true">Folded</button><button data-pxpo="open" aria-pressed="false">Open</button></div></div>
+      <div class="srow"><span>More like this (TV)<small>Its own tab, or rails at the end of Episodes</small></span><div class="seg sm" role="group" aria-label="More like this for TV" id="pxTm"><button data-pxtm="tab" aria-pressed="true">Own tab</button><button data-pxtm="eps" aria-pressed="false">In Episodes</button></div></div>
+      <div class="srow"><span>Tags<small>Several tags, or one liked share</small></span><div class="seg sm" role="group" aria-label="Tags" id="pxTg"><button data-pxtg="all" aria-pressed="true">All tags</button><button data-pxtg="liked" aria-pressed="false">Liked %</button></div></div>
       <div class="srow"><span>Style<small>Overall look of the page</small></span><div class="seg sm" role="group" aria-label="Page style" id="pxSt"><button data-pxst="" aria-pressed="true">Current</button><button data-pxst="refined" aria-pressed="false">Refined</button><button data-pxst="editorial" aria-pressed="false">Editorial</button><button data-pxst="panels" aria-pressed="false">Panels</button></div></div>
       <div class="srow"><span>Icons<small>Tags, Discuss and Reviews</small></span><div class="seg sm" role="group" aria-label="Icon style" id="pxIc"><button data-pxic="3d" aria-pressed="true">3D</button><button data-pxic="glass" aria-pressed="false">Frosted glass</button></div></div>
       <div class="srow"><span>Promotion banners</span><div class="seg sm" role="group" aria-label="Promotion banners" id="pxBn"><button data-pxbn="1" aria-pressed="false">On</button><button data-pxbn="0" aria-pressed="true">Off</button></div></div>
@@ -6070,6 +6072,10 @@ details.xp[open]>summary{margin-bottom:12px}
 
 /* scorecard: no LIVE tag on top */
 #screen .sc2 .sc2l{display:none!important}
+
+#screen .pxtvr{margin-top:30px;padding-top:6px;border-top:1px solid rgba(255,255,255,.07)}
+#screen .pfr .pxlkt b{font-weight:800;color:#fff}
+#screen .pfr .pxlkt{font-size:14px!important}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -7816,6 +7822,27 @@ window.addEventListener("click",e=>{const c=e.target.closest("#screen .pxlvc");i
  poke()},true);
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);add();upd();return r};
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;add()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
+})();
+</script>
+<script>
+/* ===== Round 119: TV "More like this" inside Episodes; a single liked-share tag ===== */
+(()=>{let TM="tab",TG="all",again=false;
+const AMB=()=>[1,11].includes(S.o);
+function tvRails(){if(TM!=="eps"||!AMB())return;const t=T[S.id];if(!t||t.c!=="tv")return;const di=t.tabs.indexOf("Discover");if(di<0)return;
+ if(S.tab===di&&!again){S.tab=0;again=true;try{render()}finally{again=false}return}
+ document.querySelectorAll(`#screen .tabs [data-tab="${di}"]`).forEach(b=>b.remove());
+ const body=document.querySelector("#screen #body");if(!body||t.tabs[S.tab]!=="Episodes"||body.querySelector(".pxtvr"))return;
+ const sv=S.tab;S.tab=di;let h="";try{h=bodyHTML(S.id,t)}finally{S.tab=sv}
+ body.querySelectorAll(".pxepm").forEach(x=>x.remove());body.insertAdjacentHTML("beforeend",`<div class="pxtvr">${h}</div>`)}
+function liked(){if(TG!=="liked"||!AMB())return;const t=T[S.id];if(!t||t.c==="live")return;const r=document.querySelector("#screen #pg .pfr");if(!r||r.dataset.pxlk)return;
+ const pct=t.likes?Math.round(t.likes*100/(t.likes+(t.dislikes||0))):(()=>{let h=0;for(const c of S.id)h=(h*31+c.charCodeAt(0))>>>0;return 80+h%17})();
+ r.dataset.pxlk="1";r.innerHTML=`<span class="pxt pxlkt"><img src="assets/x3d/thumbsup.png" alt=""><b>${pct}%</b>&nbsp;liked watching this</span>`}
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);tvRails();liked();return r};
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tvRails();liked()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-pxtm]"),b=e.target.closest("[data-pxtg]");if(!a&&!b)return;
+ if(a){TM=a.dataset.pxtm;document.querySelectorAll("[data-pxtm]").forEach(x=>x.setAttribute("aria-pressed",x===a));if(TM==="eps"&&S.c!=="tv"){const c=document.querySelector('#cases [data-c="tv"]');if(c){c.click();return}}}
+ if(b){TG=b.dataset.pxtg;document.querySelectorAll("[data-pxtg]").forEach(x=>x.setAttribute("aria-pressed",x===b))}
+ if(!AMB()){const o=document.querySelector('#opts [data-o="1"]');if(o){o.click();return}}render()},true);
 })();
 </script>
 </body></html>
