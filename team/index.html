@@ -2179,7 +2179,7 @@ img{display:block;max-width:100%}
       <div class="srow"><span>Next episode (TV)<small>Show-level tag, plus tags on the episode list</small></span><div class="seg sm" role="group" aria-label="Next episode tag" id="pxNx"><button data-pxnx="off" aria-pressed="true">Off</button><button data-pxnx="tag" aria-pressed="false">In tags</button><button data-pxnx="video" aria-pressed="false">On video</button><button data-pxnx="eps" aria-pressed="false">Episodes only</button></div></div>
       <div class="srow"><span>Partner logo<small>On the trailer, or in the tags</small></span><div class="seg sm" role="group" aria-label="Partner logo position" id="pxCp"><button data-pxcp="video" aria-pressed="true">On trailer</button><button data-pxcp="tags" aria-pressed="false">In tags</button></div></div>
       <div class="srow"><span>Upcoming release date<small>Where the date sits, and how big</small></span><div class="seg sm" role="group" aria-label="Upcoming release date" id="pxDv"><button data-pxdv="small" aria-pressed="true">Small</button><button data-pxdv="above" aria-pressed="false">Above tags</button><button data-pxdv="metac" aria-pressed="false">In details, coloured</button><button data-pxdv="badge" aria-pressed="false">Poster tile</button><button data-pxdv="cal" aria-pressed="false">Calendar</button></div></div>
-      <div class="srow"><span>More like this<small>Rails only, or a grid on top</small></span><div class="seg sm" role="group" aria-label="More like this layout" id="pxMlt"><button data-pxmlt="rails" aria-pressed="true">Rails</button><button data-pxmlt="hybrid" aria-pressed="false">Grid + rails</button></div></div>
+      <div class="srow"><span>More like this<small>Rails only, or a grid on top</small></span><div class="seg sm" role="group" aria-label="More like this layout" id="pxMlt"><button data-pxmlt="rails" aria-pressed="false">Rails</button><button data-pxmlt="hybrid" aria-pressed="true">Grid + rails</button></div></div>
       <div class="srow"><span>Profile name<small id="profNote">Comments post straight away.</small></span><div class="seg sm" role="group" aria-label="Profile name" id="prof"><button data-p="1" aria-pressed="true">Created</button><button data-p="0" aria-pressed="false">Not yet</button></div></div>
       <div hidden><div class="seg" id="bsSeg"><button data-bs="rails" aria-pressed="true">Rails</button></div></div>
     </section>
@@ -7143,7 +7143,7 @@ window.roomHTML=function(t,inSide){const h=_room(t,inSide);if(!SOON()||inSide||t
  return d.innerHTML};
 
 /* ---------- More like this: grid + rail hybrid ---------- */
-let MLT="rails";
+let MLT="hybrid";
 const _body=window.bodyHTML;
 window.bodyHTML=function(id,t,one){const h=_body(id,t,one);if(MLT!=="hybrid"||!AMB()||t.c==="live"||t.tabs[S.tab]!=="Discover")return h;
  const d=document.createElement("div");d.innerHTML=h;const s=q(".pxrails>.pxrl",d);if(s){s.classList.add("pxhg");const sm=q(".pxrh span",s);if(sm)sm.remove()}
