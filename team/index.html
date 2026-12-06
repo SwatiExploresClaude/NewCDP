@@ -6151,6 +6151,11 @@ details.xp[open]>summary{margin-bottom:12px}
 
 /* description: natural word spacing (no justify); line two is filled letter by letter instead */
 #scaler #screen #pg>.syn2,#scaler #screen #pg .pxpan>.syn2{text-align:center!important;text-align-last:center!important;word-spacing:normal!important;letter-spacing:normal!important}
+
+/* collapsed description: lines break at the letter so both reach the edges; word spacing untouched */
+#scaler #screen #pg>.syn2:not(.open):not(.pxfit),#scaler #screen #pg .pxpan>.syn2:not(.open):not(.pxfit){text-align:left!important;text-align-last:left!important;word-break:break-all!important;overflow-wrap:anywhere!important;hyphens:none!important}
+/* person page: works as a 3-column grid */
+#scaler #screen .pxperson .pxppg .pxrr>*:nth-child(n+7){display:block!important}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -6925,6 +6930,10 @@ const _meta=window.metaHTML;
 window.metaHTML=function(t){const h=_meta(t);if(!SOON())return h;return h.replace(/(<div class="pxmeta"><span>)[^<]*(<\/span>)/,`$1Coming ${REL}$2`)};
 /* description: as many words as fit on two lines, then "more" */
 function fitSyn(){const p=$("#screen #syn2");if(!p||p.classList.contains("open"))return;const s=$(".s",p),f=$(".f",p);if(!s||!f)return;
+ {const lh=parseFloat(getComputedStyle(p).lineHeight)||21,max=lh*2+2,full=f.textContent.trim();s.textContent=full;const m=$(".synm",p);
+  if(p.offsetHeight<=max){p.classList.add("pxfit");if(m)m.style.display="none";return}p.classList.remove("pxfit");if(m)m.style.display="";
+  let lo=1,hi=full.length,best=1;const put=n=>{s.textContent=full.slice(0,n).replace(/\s+$/,"")+"…"};
+  while(lo<=hi){const mid=(lo+hi)>>1;put(mid);if(p.offsetHeight<=max){best=mid;lo=mid+1}else hi=mid-1}put(best);return}
  const lh=parseFloat(getComputedStyle(p).lineHeight)||21;const max=lh*2+2;const words=f.textContent.trim().split(/\s+/);
  let lo=1,hi=words.length,best=0;const set=n=>{s.textContent=n<words.length?words.slice(0,n).join(" ").replace(/[.,;:!?]+$/,"")+"…":words.join(" ")};
  set(words.length);if(p.offsetHeight<=max){p.classList.add("pxfit");const m=$(".synm",p);if(m)m.style.display="none";return}p.classList.remove("pxfit");
@@ -7029,7 +7038,7 @@ function personHTML(name){const t=T[S.id];const me=(t.cast||[]).find(x=>x&&x[1]=
  return `<div class="pxperson" role="dialog" aria-label="${esc(name)}"><header class="pph"><button data-pxpx aria-label="Back">${IX.back}</button><b>${esc(name)}</b><span></span></header>
   <div class="ppb"><h2>${esc(name)}</h2><p class="ppbio">${esc(bio)}</p>
   ${aw.length?`<div class="ppaw"><div class="pxrh"><b>Awards</b></div>${aw.map(a=>`<div class="ppa">${TROPHY}<span>${esc(a)}</span></div>`).join("")}</div>`:""}
-  <div class="pxrails"><section class="pxrl"><div class="pxrh"><b>Movies and shows</b></div><div class="pxrr">${work}</div></section>
+  <div class="pxrails"><section class="pxrl pxhg pxppg"><div class="pxrh"><b>Movies and shows</b></div><div class="pxrr">${work}</div></section>
   <section class="pxrl"><div class="pxrh"><b>Fans of ${esc(name.split(" ")[0])} also watch</b></div><div class="pxrr">${sim.map(poster).join("")}</div></section></div></div></div>`}
 function openPerson(name){const scr=$("#screen");$$(".pxperson",scr).forEach(x=>x.remove());scr.insertAdjacentHTML("beforeend",personHTML(name));const el=$(".pxperson",scr);requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("show")))}
 function closePerson(){const el=$("#screen .pxperson");if(!el)return;el.classList.remove("show");setTimeout(()=>el.remove(),320)}
@@ -7149,7 +7158,7 @@ window.roomHTML=function(t,inSide){const h=_room(t,inSide);if(!SOON()||inSide||t
 let MLT="hybrid";
 const _body=window.bodyHTML;
 window.bodyHTML=function(id,t,one){const h=_body(id,t,one);if(MLT!=="hybrid"||!AMB()||t.c==="live"||t.tabs[S.tab]!=="Discover")return h;
- const d=document.createElement("div");d.innerHTML=h;const s=q(".pxrails>.pxrl",d);if(s){s.classList.add("pxhg");const sm=q(".pxrh span",s);if(sm)sm.remove()}
+ const d=document.createElement("div");d.innerHTML=h;const s=q(".pxrails>.pxrl",d);if(s){s.classList.add("pxhg");const hd=q(".pxrh",s);if(hd)hd.remove()}
  return d.innerHTML};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pxmlt]");if(!b)return;MLT=b.dataset.pxmlt;qa("[data-pxmlt]").forEach(x=>x.setAttribute("aria-pressed",x===b));
  if(!AMB()){const o=document.querySelector('#opts [data-o="1"]');if(o)o.click()}
