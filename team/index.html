@@ -6090,6 +6090,13 @@ details.xp[open]>summary{margin-bottom:12px}
 #screen .pxctip button{width:42px;height:42px;border-radius:50%;display:grid;place-items:center}
 #screen .pxctip button:hover img{transform:scale(1.18) translateY(-2px)}
 #screen .pxctip img{width:32px;height:32px;transition:transform .15s}
+
+/* hold-to-react: show progress while holding */
+#screen .room.rx [data-pxlike]{position:relative;touch-action:none}
+#screen .room.rx [data-pxlike]::before{content:"";position:absolute;left:50%;top:13px;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:conic-gradient(#fff var(--hp,0%),rgba(255,255,255,.12) 0);-webkit-mask:radial-gradient(circle,transparent 15px,#000 16px);mask:radial-gradient(circle,transparent 15px,#000 16px);opacity:0;pointer-events:none}
+#screen .room.rx [data-pxlike].pxhold::before{opacity:1;animation:pxhp 3s linear forwards}
+@property --hp{syntax:"<percentage>";inherits:false;initial-value:0%}
+@keyframes pxhp{to{--hp:100%}}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -7862,17 +7869,21 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-pxtm]"),b=
 <script>
 /* ===== Round 120: live chat title only; hold Like on a comment for reactions ===== */
 (()=>{
-let CL="hold",holdT=0,fired=false,tgt=null,openAt=0;
+let CL="hold",holdT=0,fired=false,tgt=null,openAt=0,openKey="",lx=0,ly=0;
+const keyOf=el=>((el&&el.closest(".rx-c")||{}).querySelector?.(":scope>div>p")||{}).textContent||"";
+const byKey=k=>{const c=[...document.querySelectorAll("#screen .room.rx .rx-c")].find(c=>keyOf(c.querySelector("[data-pxlike]"))===k);return c&&c.querySelector("[data-pxlike]")};
 const RX=[["happy","Happy"],["love","Love"],["excited","Excited"],["wow","Wow"],["sad","Sad"]];
 const HOLD=3000;
 function tip(lk){const scr=document.querySelector("#screen");scr.querySelector(".pxctip")?.remove();
  scr.insertAdjacentHTML("beforeend",`<div class="pxctip" role="menu" aria-label="React">${RX.map(r=>`<button type="button" data-pxcr="${r[0]}" aria-label="${r[1]}"><img src="assets/rx/${r[0]}.png" alt=""></button>`).join("")}</div>`);
  const t=scr.querySelector(".pxctip"),sr=scr.getBoundingClientRect(),br=lk.getBoundingClientRect(),k=sr.width/scr.offsetWidth;
- const w=t.offsetWidth,cx=(br.left+br.width/2-sr.left)/k;t.style.left=Math.max(10,Math.min(scr.offsetWidth-w-10,cx-w+30))+"px";t.style.top=((br.top-sr.top)/k-t.offsetHeight-8)+"px";
- requestAnimationFrame(()=>t.classList.add("show"));tgt=lk;openAt=Date.now()}
-function close(){const t=document.querySelector("#screen .pxctip");if(t){t.classList.remove("show");setTimeout(()=>t.remove(),180)}}
-document.addEventListener("pointerdown",e=>{if(CL!=="hold")return;const lk=e.target.closest("#screen .room.rx [data-pxlike]");if(!lk)return;fired=false;lk.classList.add("pxhold");
- holdT=setTimeout(()=>{fired=true;lk.classList.remove("pxhold");tip(lk)},HOLD)},true);
+ const w=t.offsetWidth,cx=(br.left+br.width/2-sr.left)/k;t.style.left=Math.max(10,Math.min(scr.offsetWidth-w-10,cx-w+30))+"px";let top=(br.top-sr.top)/k-t.offsetHeight-8;if(top<60)top=(br.bottom-sr.top)/k+8;t.style.top=Math.min(scr.offsetHeight-t.offsetHeight-90,top)+"px";
+ requestAnimationFrame(()=>t.classList.add("show"));tgt=lk;openAt=Date.now();openKey=keyOf(lk)}
+function close(){openKey="";const t=document.querySelector("#screen .pxctip");if(t){t.classList.remove("show");setTimeout(()=>t.remove(),180)}}
+document.addEventListener("pointerdown",e=>{if(CL!=="hold")return;const lk=e.target.closest("#screen .room.rx [data-pxlike]");if(!lk)return;fired=false;lk.classList.add("pxhold");lx=e.clientX;ly=e.clientY;
+ const key=((lk.closest(".rx-c")||{}).querySelector?.(":scope>div>p")||{}).textContent||"";
+ holdT=setTimeout(()=>{fired=true;let el=lk;if(!el.isConnected)el=byKey(key);if(!el){const u=document.elementFromPoint(lx,ly);el=u&&u.closest("[data-pxlike]")}
+  document.querySelectorAll("#screen .pxhold").forEach(x=>x.classList.remove("pxhold"));if(el)tip(el)},HOLD)},true);
 const stop=()=>{clearTimeout(holdT);document.querySelectorAll("#screen .pxhold").forEach(x=>x.classList.remove("pxhold"))};
 addEventListener("pointerup",stop,true);addEventListener("pointercancel",stop,true);
 document.addEventListener("contextmenu",e=>{if(e.target.closest("#screen [data-pxlike]"))e.preventDefault()},true);
@@ -7884,7 +7895,8 @@ window.addEventListener("click",e=>{
  if(!e.target.closest("#screen .pxctip"))close();
  const b=e.target.closest("[data-pxcl2]");if(b){CL=b.dataset.pxcl2;document.querySelectorAll("[data-pxcl2]").forEach(x=>x.setAttribute("aria-pressed",x===b));const scr=document.querySelector("#screen");scr&&scr.classList.toggle("pxclhold",CL==="hold");
   if(CL==="hold"&&typeof setView==="function"&&T[S.id].c!=="live")setTimeout(()=>setView("discuss"),100)}},true);
-const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);const scr=document.querySelector("#screen");scr&&scr.classList.toggle("pxclhold",CL==="hold");return r};
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);const scr=document.querySelector("#screen");scr&&scr.classList.toggle("pxclhold",CL==="hold");if(openKey&&!document.querySelector("#screen .pxctip")){const k=openKey,el=byKey(k);if(el)setTimeout(()=>tip(el),30)}return r};
+new MutationObserver(()=>{if(openKey&&!document.querySelector("#screen .pxctip")){const el=byKey(openKey);if(el)tip(el)}}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
 })();
 </script>
 </body></html>
