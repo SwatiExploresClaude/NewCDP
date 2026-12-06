@@ -6115,16 +6115,19 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen .pxtro small{display:block;margin-top:3px;font-size:11px;color:rgba(255,255,255,.6)}
 
 /* Round 177 */
-#scaler #screen .rx-c.pxmix>[data-pxlike]>span{display:none}
-#scaler #screen .rx-c .ac{align-items:center}
-#scaler #screen .pxrsum{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px 0 4px;border-radius:12px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:rgba(255,255,255,.85);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
-#scaler #screen .pxrst{display:inline-flex}
-#scaler #screen .pxrst i,#scaler #screen .pxrbd i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#1c1c20;box-shadow:0 0 0 2px #1c1c20;flex:none}
-#scaler #screen .pxrst i+i{margin-left:-5px}
-#scaler #screen .pxrst i:nth-child(1){z-index:3;position:relative}#scaler #screen .pxrst i:nth-child(2){z-index:2;position:relative}
-#scaler #screen .pxrsum i img,#scaler #screen .pxrbd i img{width:18px;height:18px;object-fit:contain}
+#scaler #screen .rx-c.pxmix>[data-pxlike]>svg,#scaler #screen .rx-c.pxmix>[data-pxlike]>img.pxcri,#scaler #screen .rx-c.pxmix>[data-pxlike]>span:not(.pxrsum){display:none!important}
+#scaler #screen .pxrsum{display:flex;flex-direction:column;align-items:center;gap:4px}
+#scaler #screen .pxrsum b{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums}
+#scaler #screen .rx-c.pxmix>[data-pxlike][aria-pressed="true"] .pxrsum b{color:#ff4d6a}
+#scaler #screen .pxrst{display:flex;height:18px;line-height:0;padding-top:1px}
+#scaler #screen .rx-c.pxmix>[data-pxlike]{padding-top:4px}
+#scaler #screen .pxrst i,#scaler #screen .pxrbd i{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:#131316;box-shadow:0 0 0 1.5px #131316;flex:none;position:relative}
+#scaler #screen .pxrst i+i{margin-left:-6px}
+#scaler #screen .pxrst i:nth-child(1){z-index:3}#scaler #screen .pxrst i:nth-child(2){z-index:2}#scaler #screen .pxrst i:nth-child(3){z-index:1}
+#scaler #screen .pxrst i img,#scaler #screen .pxrbd i img{width:17px;height:17px;object-fit:contain}
 #scaler #screen i.pxrh{background:linear-gradient(180deg,#ff6b81,#e8364f)!important}
-#scaler #screen i.pxrh svg{width:10px;height:10px}
+#scaler #screen i.pxrh svg{width:9px;height:9px}
+#scaler #screen .pxrbd i{width:20px;height:20px}#scaler #screen .pxrbd i img{width:20px;height:20px}#scaler #screen .pxrbd i.pxrh svg{width:11px;height:11px}
 #scaler #screen .pxrbd{position:absolute;z-index:60;min-width:168px;padding:8px;border-radius:14px;background:rgba(36,36,40,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 12px 32px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.1);opacity:0;transform:translateY(-4px) scale(.97);transition:opacity .18s,transform .18s}
 #scaler #screen .pxrbd.show{opacity:1;transform:none}
 #scaler #screen .pxrbdt,#scaler #screen .pxrbdr{display:flex;align-items:center;gap:8px;padding:6px 6px;font-size:13px;color:#fff}
@@ -7979,17 +7982,18 @@ function deco(){const cs=[...document.querySelectorAll("#screen .room.rx .rx-c")
  cs.forEach(c=>{const k=keyOf(c),lk=c.querySelector(":scope>[data-pxlike]");if(!lk)return;const sp=lk.querySelector("span");
   const on=lk.getAttribute("aria-pressed")==="true",im=lk.querySelector("img.pxcri"),mine=on?(im?(im.getAttribute("src").match(/rx\/(\w+)\.png/)||[])[1]:"like"):null;
   let b=BASE[k];if(!b&&mine&&mine!=="like")b={like:num(sp&&(sp.dataset.o!=null?sp.dataset.o:sp.textContent))};
-  const old=c.querySelector(".pxrsum");if(!b){if(old){old.remove();c.classList.remove("pxmix")}return}
+  const old=lk.querySelector(".pxrsum");if(!b){if(old){old.remove();c.classList.remove("pxmix")}return}
   const m={...b};if(mine)m[mine]=(m[mine]||0)+1;
   const ord=Object.entries(m).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),tot=ord.reduce((a,x)=>a+x[1],0),sig=JSON.stringify(ord);
   c.classList.add("pxmix");if(old&&old.dataset.sig===sig)return;
-  const h=`<button type="button" class="pxrsum" data-sig='${sig}' data-pxrsum aria-label="${ord.map(x=>x[1]+" "+NM[x[0]]).join(", ")}"><span class="pxrst">${ord.slice(0,3).map(x=>ico(x[0])).join("")}</span><b>${f(tot)}</b></button>`;
-  if(old)old.outerHTML=h;else{const ac=c.querySelector(":scope>div>.ac");ac&&ac.insertAdjacentHTML("beforeend",h)}})}
+  const h=`<span class="pxrsum" data-sig='${sig}' data-pxrsum><span class="pxrst">${ord.slice(0,3).map(x=>ico(x[0])).join("")}</span><b>${f(tot)}</b></span>`;
+  lk.setAttribute("aria-label",ord.map(x=>x[1]+" "+NM[x[0]]).join(", ")+". Tap to see reactions, hold to react");
+  if(old)old.outerHTML=h;else lk.insertAdjacentHTML("beforeend",h)})}
 function bd(btn){document.querySelectorAll("#screen .pxrbd").forEach(x=>x.remove());const ord=JSON.parse(btn.dataset.sig),tot=ord.reduce((a,x)=>a+x[1],0);
  const scr=document.querySelector("#screen"),sr=scr.getBoundingClientRect(),br=btn.getBoundingClientRect(),k=sr.width/scr.offsetWidth;
  scr.insertAdjacentHTML("beforeend",`<div class="pxrbd" role="dialog" aria-label="Reactions"><div class="pxrbdt"><b>All</b><span>${f(tot)}</span></div>${ord.map(x=>`<div class="pxrbdr">${ico(x[0])}<b>${NM[x[0]]}</b><span>${f(x[1])}</span></div>`).join("")}</div>`);
  const t=scr.querySelector(".pxrbd");t.style.left=Math.max(10,Math.min(scr.offsetWidth-t.offsetWidth-10,(br.right-sr.left)/k-t.offsetWidth))+"px";let top=(br.bottom-sr.top)/k+6;if(top+t.offsetHeight>scr.offsetHeight-90)top=(br.top-sr.top)/k-t.offsetHeight-6;t.style.top=top+"px";requestAnimationFrame(()=>t.classList.add("show"))}
-window.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxrsum]");if(b){e.stopImmediatePropagation();bd(b);return}if(!e.target.closest("#screen .pxrbd"))document.querySelectorAll("#screen .pxrbd").forEach(x=>x.remove())},true);
+window.addEventListener("click",e=>{const l=e.target.closest("#screen .rx-c.pxmix>[data-pxlike]"),b=l&&l.querySelector("[data-pxrsum]");if(b){e.stopImmediatePropagation();e.preventDefault();const o=document.querySelector("#screen .pxrbd");if(o&&o.dataset.k===b.dataset.sig){o.remove();return}bd(b);document.querySelector("#screen .pxrbd").dataset.k=b.dataset.sig;return}if(!e.target.closest("#screen .pxrbd"))document.querySelectorAll("#screen .pxrbd").forEach(x=>x.remove())},true);
 addEventListener("scroll",()=>document.querySelectorAll("#screen .pxrbd").forEach(x=>x.remove()),true);
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;deco()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["aria-pressed","src"]});
 })();
