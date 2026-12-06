@@ -6083,7 +6083,7 @@ details.xp[open]>summary{margin-bottom:12px}
 /* hold for reactions on comments */
 #screen.pxclhold .room.rx .rx-emo,#screen.pxclhold .room.rx .rx-tray{display:none!important}
 #screen .room.rx [data-pxlike]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#screen .room.rx [data-pxlike].pxhold svg{transform:scale(1.35);transition:transform 3s linear}
+#screen .room.rx [data-pxlike].pxhold svg{transform:scale(1.3);transition:transform 2s linear}
 #screen .room.rx [data-pxlike] .pxcri{width:22px;height:22px;object-fit:contain}
 #screen .pxctip{position:absolute;z-index:70;display:flex;gap:2px;padding:6px 8px;border-radius:30px;background:rgba(38,36,36,.96);box-shadow:0 12px 30px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.1);opacity:0;transform:translateY(6px) scale(.9);transform-origin:right bottom;transition:opacity .16s,transform .24s cubic-bezier(.3,1.5,.5,1)}
 #screen .pxctip.show{opacity:1;transform:none}
@@ -6094,7 +6094,7 @@ details.xp[open]>summary{margin-bottom:12px}
 /* hold-to-react: show progress while holding */
 #screen .room.rx [data-pxlike]{position:relative;touch-action:none}
 #screen .room.rx [data-pxlike]::before{content:"";position:absolute;left:50%;top:13px;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:conic-gradient(#fff var(--hp,0%),rgba(255,255,255,.12) 0);-webkit-mask:radial-gradient(circle,transparent 15px,#000 16px);mask:radial-gradient(circle,transparent 15px,#000 16px);opacity:0;pointer-events:none}
-#screen .room.rx [data-pxlike].pxhold::before{opacity:1;animation:pxhp 3s linear forwards}
+#screen .room.rx [data-pxlike]::before{display:none!important}
 @property --hp{syntax:"<percentage>";inherits:false;initial-value:0%}
 @keyframes pxhp{to{--hp:100%}}
 </style>
@@ -7873,7 +7873,7 @@ let CL="hold",holdT=0,fired=false,tgt=null,openAt=0,openKey="",lx=0,ly=0;
 const keyOf=el=>((el&&el.closest(".rx-c")||{}).querySelector?.(":scope>div>p")||{}).textContent||"";
 const byKey=k=>{const c=[...document.querySelectorAll("#screen .room.rx .rx-c")].find(c=>keyOf(c.querySelector("[data-pxlike]"))===k);return c&&c.querySelector("[data-pxlike]")};
 const RX=[["happy","Happy"],["love","Love"],["excited","Excited"],["wow","Wow"],["sad","Sad"]];
-const HOLD=3000;
+const HOLD=2000;
 function tip(lk){const scr=document.querySelector("#screen");scr.querySelector(".pxctip")?.remove();
  scr.insertAdjacentHTML("beforeend",`<div class="pxctip" role="menu" aria-label="React">${RX.map(r=>`<button type="button" data-pxcr="${r[0]}" aria-label="${r[1]}"><img src="assets/rx/${r[0]}.png" alt=""></button>`).join("")}</div>`);
  const t=scr.querySelector(".pxctip"),sr=scr.getBoundingClientRect(),br=lk.getBoundingClientRect(),k=sr.width/scr.offsetWidth;
