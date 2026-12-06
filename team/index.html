@@ -7764,9 +7764,9 @@ function noStar(){document.querySelectorAll('#screen .pfr .pxt').forEach(t=>{con
 function revCard(){const t=T[S.id];if(!AMB()||!t||t.c==="live")return;const body=document.querySelector("#screen #body");if(!body||body.querySelector(".pxwr"))return;
  if(t.tabs[S.tab]!=="Reviews"||/^soon/.test(S.sub||""))return;
  const v=(vote(S.id)||{}).v||0;
- body.insertAdjacentHTML("afterbegin",`<div class="pxwr"><div class="hd"><b>Write a review</b><span>Tell other fans what you thought</span></div>
+ body.insertAdjacentHTML("beforeend",`<div class="pxwr"><div class="hd"><b>Write a review</b><span>Tell other fans what you thought</span></div>
   <div class="ops">${[[-1,"Didn't like it"],[1,"Liked it"],[2,"Loved it"]].map(([k,l])=>`<button type="button" data-pxwr="${k}" aria-pressed="${v===k}"><span class="ri">${rateIcon(k,v===k)}</span><small>${l}</small></button>`).join("")}</div>
-  <button type="button" class="tx" data-pxwr="${v||1}">Share your thoughts…</button></div>`)}
+  <button type="button" class="tx" data-pxwr="${v||1}">Share your thoughts…</button></div>`);const w=body.querySelector(":scope>.pxwr"),after=body.querySelector(":scope>.pxallrev")||body.querySelector(":scope>.pxrvs");if(w&&after)after.after(w)}
 document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxwr]");if(!b)return;e.stopPropagation();openRev(+b.dataset.pxwr)},true);
 /* 2. reactions in the live chat */
 const RX=["fire","heart","joy","wow","clap","100"];
