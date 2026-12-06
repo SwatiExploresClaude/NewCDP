@@ -6156,6 +6156,9 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen #pg>.syn2:not(.open):not(.pxfit),#scaler #screen #pg .pxpan>.syn2:not(.open):not(.pxfit){text-align:left!important;text-align-last:left!important;word-break:break-all!important;overflow-wrap:anywhere!important;hyphens:none!important}
 /* person page: works as a 3-column grid */
 #scaler #screen .pxperson .pxppg .pxrr>*:nth-child(n+7){display:block!important}
+
+/* cast page grid: posters only, no title or subtitle */
+#scaler #screen .pxperson .pxppg .pxrp>b,#scaler #screen .pxperson .pxppg .pxrp>small{display:none!important}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -7034,7 +7037,8 @@ function workCard(f){const g=TPG[hsh(f[1])%TPG.length].split(",");return `<div c
 function personHTML(name){const t=T[S.id];const me=(t.cast||[]).find(x=>x&&x[1]===name)||[null,name,""];const b=BIO[name];const aw=AWARDS[name]||[];
  const feat=featured(name);const sim=(ORDER[t.c]||[]).filter(k=>T[k]&&!feat.includes(k)).slice(0,8);
  const bio=b?b[1]:`${name} ${me[2]&&!/director/i.test(me[2])?`plays ${me[2]} in`:"works on"} ${t.name}.`;
- const work=feat.map(poster).join("")+(b&&b[2]?b[2].map(workCard).join(""):"");
+ const WP={"Game of Thrones":"assets/r/poster_got.jpg"};/* only titles we have real posters for */
+ const work=feat.map(poster).join("")+(b&&b[2]?b[2].filter(f=>WP[f[1]]).map(f=>`<div class="pxp pxrp" aria-label="${esc(f[1])}, ${f[0]}"><span class="im" style="background-image:url(${WP[f[1]]})"></span></div>`).join(""):"");
  return `<div class="pxperson" role="dialog" aria-label="${esc(name)}"><header class="pph"><button data-pxpx aria-label="Back">${IX.back}</button><b>${esc(name)}</b><span></span></header>
   <div class="ppb"><h2>${esc(name)}</h2><p class="ppbio">${esc(bio)}</p>
   ${aw.length?`<div class="ppaw"><div class="pxrh"><b>Awards</b></div>${aw.map(a=>`<div class="ppa">${TROPHY}<span>${esc(a)}</span></div>`).join("")}</div>`:""}
