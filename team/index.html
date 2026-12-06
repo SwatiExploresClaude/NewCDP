@@ -6135,6 +6135,19 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen .pxrbdt span,#scaler #screen .pxrbdr span{margin-left:auto;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums}
 #scaler #screen .pxrbdr b,#scaler #screen .pxrbdt b{font-weight:600}
 #scaler #screen .pxrbdr i{box-shadow:none;background:none}
+
+/* Round 181 */
+#scaler #screen .lvh .lvv .pxlvl{cursor:pointer;white-space:nowrap}
+#scaler #screen .lvh .lvv .pxlvl .dot{margin:0 6px;font-style:normal;opacity:.6}
+#scaler #screen .lvh .lvv .pxlvl u{margin-left:4px;font-weight:600;color:#fff;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.45)}
+#scaler #screen #pxlvs .pxlist li{list-style:none}
+#scaler #screen #pxlvs .pxlist li+li .row{border-top:1px solid rgba(255,255,255,.06)}
+#scaler #screen #pxlvs .row{color:#fff}
+#screen #pxlvs .card{padding-bottom:28px!important}
+#screen #pxlvs .pxlsx{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff}
+#screen #pxlvs .pxlsx svg{width:16px;height:16px;fill:none}
+#screen #pxlvs .pxlist small{display:block;margin-top:2px;font-size:12.5px;color:rgba(255,255,255,.5);font-weight:400}
+#scaler #screen #pxlvs .row svg{width:18px;height:18px;color:#fff;flex:none}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -7370,7 +7383,7 @@ function frame(k0,k1,d,f,sc,land){const a=f.getBoundingClientRect();f.style.widt
 async function enter(instant){if(instant&&busy)abort();if(LAND||busy)return;const my=++gen;if(!AMB()){const o=document.querySelector('#opts [data-o="1"]');if(o)o.click()}
  const scr=document.querySelector("#screen"),dev=scr&&scr.closest(".device"),f=document.querySelector("#fit"),sc=document.querySelector("#scaler");if(!scr||!dev||!f||!sc)return;
  if(window.setView&&scr.classList.contains("discuss"))setView("watch");
- document.querySelectorAll("#screen .pxamenu,#screen #pxls,#screen #pxrm").forEach(x=>x.remove());
+ document.querySelectorAll("#screen .pxamenu,#screen #pxls,#screen #pxlvs,#screen #pxrm").forEach(x=>x.remove());
  LAND=true;sync();const k0=scaleK(DW,DH),k1=scaleK(DH,DW);
  dev.classList.add("pxland");
  const mkPlayer=()=>{const from=boxOf(scr);scr.insertAdjacentHTML("beforeend",`<i class="pxfsbg"></i>`+playerHTML(false));const el=scr.querySelector(".pxfull:not(.fixed)");el.classList.remove("ui");setBox(el,from);wire(el);scr.classList.add("pxfson");return [el,scr.querySelector(".pxfsbg"),from]};
@@ -7484,7 +7497,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-pxnx]");if
 const SOON=()=>[1,11].includes(S.o)&&/^soon/.test(S.sub||"")&&T[S.id]&&T[S.id].c!=="live";
 const RX=[["happy","Happy"],["love","Love"],["excited","Excited"],["wow","Wow"],["sad","Sad"]];
 const ICON='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11v1a10 10 0 1 1-9-10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/><path d="M16 5h6"/><path d="M19 2v6"/></svg>';
-const mine=()=>((U.rx||{})[S.id])||"";
+let RXM={},RXID=null;document.addEventListener("click",e=>{if(e.target.closest('#cases [data-c],[data-sub],#screen [data-act="back"],#screen [data-go],#screen [data-pxopen]'))RXM={}},true);try{if(U.rx){delete U.rx;save()}}catch(_){}
+const mine=()=>RXM[S.id]||"";
 const btn=()=>{const m=mine(),r=RX.find(x=>x[0]===m);return `<button type="button" class="pxreact${m?" on":""}" data-pxreact aria-haspopup="true" aria-expanded="false" aria-label="${r?"Your reaction: "+r[1]+". Change it":"React"}"><span class="ic">${r?`<img src="assets/rx/${r[0]}.png" alt="">`:ICON}</span><span>${r?r[1]:"React"}</span></button>`};
 function swap(){if(!SOON())return;const a=document.querySelector("#screen #pg .acts");if(!a)return;const r=a.querySelector(":scope>.rate2");if(r)r.outerHTML=btn();else{const b=a.querySelector("[data-pxreact]");if(b)b.outerHTML=btn()}}
 function close(){const p=document.querySelector("#screen .pxrxp");if(!p)return;p.classList.remove("show");document.querySelector("#screen [data-pxreact]")?.setAttribute("aria-expanded","false");setTimeout(()=>p.remove(),180)}
@@ -7497,10 +7511,10 @@ function open(b){const scr=document.querySelector("#screen");close();const m=min
  const pg=scr.querySelector("#pg");pg&&pg.addEventListener("scroll",close,{once:true})}
 function burst(src,from){const scr=document.querySelector("#screen");if(!scr||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const sr=scr.getBoundingClientRect(),r=from.getBoundingClientRect(),k=sr.width/scr.offsetWidth;
  for(let i=0;i<6;i++){const im=document.createElement("img");im.src=src;im.alt="";im.className="pxrxf";im.style.left=((r.left+r.width/2-sr.left)/k-16+(Math.random()*40-20))+"px";im.style.top=((r.top-sr.top)/k)+"px";im.style.setProperty("--dx",(Math.random()*80-40)+"px");im.style.animationDelay=(i*70)+"ms";scr.appendChild(im);setTimeout(()=>im.remove(),1600+i*70)}}
-const _render=window.render;window.render=function(){close();const r=_render.apply(this,arguments);swap();return r};
+const _render=window.render;window.render=function(){close();const pre=document.querySelector("#screen #pg")?S.id:null;if(RXID!==null&&S.id!==RXID)RXM={};const r=_render.apply(this,arguments);RXID=document.querySelector("#screen #pg")?S.id:null;if(RXID===null)RXM={};swap();return r};
 window.addEventListener("click",e=>{
  const b=e.target.closest("#screen [data-pxreact]");if(b){e.stopImmediatePropagation();e.preventDefault();document.querySelector("#screen .pxrxp")?close():open(b);return}
- const v=e.target.closest("#screen [data-pxrxv]");if(v){e.stopImmediatePropagation();const k=v.dataset.pxrxv;U.rx=U.rx||{};const same=U.rx[S.id]===k;U.rx[S.id]=same?"":k;save();
+ const v=e.target.closest("#screen [data-pxrxv]");if(v){e.stopImmediatePropagation();const k=v.dataset.pxrxv;const same=RXM[S.id]===k;RXM[S.id]=same?"":k;
   document.querySelectorAll("#screen [data-pxrxv]").forEach(x=>x.setAttribute("aria-checked",!same&&x===v));
   const name=RX.find(x=>x[0]===k)[1];setTimeout(()=>{close();swap();const nb=document.querySelector("#screen [data-pxreact]");if(!same&&nb)burst(`assets/rx/${k}.png`,nb);toast(same?"Reaction removed":`You reacted ${name}`)},160);return}
  if(!e.target.closest("#screen .pxrxp"))close()},true);
@@ -7975,7 +7989,7 @@ new MutationObserver(()=>{if(openKey&&!document.querySelector("#screen .pxctip")
 /* ===== Round 176/179: live — "Watch in more languages" rail inside More like this ===== */
 (()=>{
 const {CLANG,NATIVE,LIVE_LANG}=window.__CL;
-window.__pxWL=function(){const L=CLANG[S.id]||["English","Hindi"],cur=LIVE_LANG[S.id]||L[0];const o=L.filter(l=>l!==cur);if(!o.length)return "";
+window.__pxWL=function(){if(window.__pxLVL==="meta")return "";const L=CLANG[S.id]||["English","Hindi"],cur=LIVE_LANG[S.id]||L[0];const o=L.filter(l=>l!==cur);if(!o.length)return "";
  return `<section class="pxrl pxwl" aria-label="Watch in more languages"><div class="pxrh"><b>Watch in more languages</b></div><div class="pxrr pxwlr">${o.map(l=>`<button class="pxwlc" data-pxwl="${l}"><b>${NATIVE[l]||l}</b>${l===L[0]?"<small>Original</small>":(NATIVE[l]&&NATIVE[l]!==l?`<small>${l}</small>`:"")}</button>`).join("")}</div></section>`};
 document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxwl]");if(!b)return;e.stopPropagation();LIVE_LANG[S.id]=b.dataset.pxwl;const bd=document.querySelector("#screen #body");if(bd)bd.innerHTML=bodyHTML(S.id,T[S.id]);toast("Commentary in "+b.dataset.pxwl)},true);
 })();
@@ -8009,6 +8023,37 @@ function bd(btn){document.querySelectorAll("#screen .pxrbd").forEach(x=>x.remove
 window.addEventListener("click",e=>{const l=e.target.closest("#screen .rx-c.pxmix>[data-pxlike]"),b=l&&l.querySelector("[data-pxrsum]");if(b){e.stopImmediatePropagation();e.preventDefault();const o=document.querySelector("#screen .pxrbd");if(o&&o.dataset.k===b.dataset.sig){o.remove();return}bd(b);document.querySelector("#screen .pxrbd").dataset.k=b.dataset.sig;return}if(!e.target.closest("#screen .pxrbd"))document.querySelectorAll("#screen .pxrbd").forEach(x=>x.remove())},true);
 addEventListener("scroll",()=>document.querySelectorAll("#screen .pxrbd").forEach(x=>x.remove()),true);
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;deco()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["aria-pressed","src"]});
+})();
+</script>
+<script>
+/* ===== Round 181: live — language in the details line (option), opens a picker sheet ===== */
+(()=>{
+const AMB=()=>[1,11].includes(S.o);const {CLANG,NATIVE,LIVE_LANG}=window.__CL;
+window.__pxLVL="rail";
+const CK='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const L=()=>CLANG[S.id]||["English","Hindi"],cur=()=>LIVE_LANG[S.id]||L()[0];
+const ON=()=>AMB()&&window.__pxLVL==="meta"&&T[S.id]&&T[S.id].c==="live"&&LS!=="end";
+function chip(){const v=document.querySelector("#screen .lvh .lvv");if(!v)return;const ex=v.querySelector(".pxlvl");if(!ON()){ex&&ex.remove();return}
+ const n=L().length-1,h=`<span class="pxlvl" role="button" tabindex="0" data-pxlvl aria-label="Commentary in ${esc(cur())}, ${n} more languages"><i class="dot">·</i>${esc(cur())}${n>0?`<u>+${n} more</u>`:""}</span>`;
+ if(ex){if(ex.outerHTML!==h)ex.outerHTML=h}else v.insertAdjacentHTML("beforeend",h)}
+function sheet(){const scr=document.querySelector("#screen");document.querySelector("#pxlvs")?.remove();const c=cur(),A=L();
+ scr.insertAdjacentHTML("beforeend",`<div class="pxls" id="pxlvs"><div class="scrim" data-pxlvx></div><div class="card" role="dialog" aria-label="Commentary language"><div class="grab"></div><h3>Commentary language</h3><p class="sub">Available in ${A.length} languages</p>
+ <ul class="rows pxlist">${A.map((l,i)=>`<li><button type="button" class="row pxlvr" data-pxlvs="${l}" aria-pressed="${l===c}"><span><b>${esc(NATIVE[l]&&NATIVE[l]!==l?NATIVE[l]+" · "+l:l)}</b>${i===0?"<small>Original language</small>":""}</span>${l===c?CK:""}</button></li>`).join("")}</ul>
+ <button type="button" class="pxlsx" data-pxlvx aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div>`);
+ const el=document.querySelector("#pxlvs");requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("show")))}
+function shut(){const el=document.querySelector("#pxlvs");if(!el)return;el.classList.remove("show");setTimeout(()=>el.remove(),350)}
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);chip();return r};
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;chip()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});setTimeout(chip,0);
+const row=document.querySelector('#pxTg')?.closest(".srow");
+if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Live languages<small>A rail in More like this, or in the details line</small></span><div class="seg sm" role="group" aria-label="Live languages" id="pxLvl"><button data-pxlvo="rail" aria-pressed="true">Rail</button><button data-pxlvo="meta" aria-pressed="false">Details line</button></div></div>`);
+window.addEventListener("click",e=>{
+ const o=e.target.closest("[data-pxlvo]");if(o){window.__pxLVL=o.dataset.pxlvo;document.querySelectorAll("[data-pxlvo]").forEach(x=>x.setAttribute("aria-pressed",x===o));
+  if(!AMB()){const b=document.querySelector('#opts [data-o="1"]');b&&b.click()}if(!(T[S.id]&&T[S.id].c==="live")){const c=document.querySelector('#cases [data-c="live"]');if(c){c.click();return}}render();return}
+ if(e.target.closest("#screen [data-pxlvl]")){e.stopImmediatePropagation();sheet();return}
+ if(e.target.closest("#screen [data-pxlvx]")){e.stopImmediatePropagation();shut();return}
+ const r=e.target.closest("#screen [data-pxlvs]");if(r){e.stopImmediatePropagation();const l=r.dataset.pxlvs;LIVE_LANG[S.id]=l;
+  document.querySelectorAll("#pxlvs [data-pxlvs]").forEach(x=>{const on=x===r;x.setAttribute("aria-pressed",on);x.querySelector("svg")?.remove();if(on)x.insertAdjacentHTML("beforeend",CK)});
+  chip();const bd=document.querySelector("#screen #body");if(bd)bd.innerHTML=bodyHTML(S.id,T[S.id]);setTimeout(()=>{shut();toast("Commentary in "+l)},220)}},true);
 })();
 </script>
 </body></html>
