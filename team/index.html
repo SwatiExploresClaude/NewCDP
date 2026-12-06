@@ -7558,26 +7558,44 @@ function highlights(t){const d=document.createElement("div");d.innerHTML=typeof 
  return [...d.querySelectorAll(".hlc")].map(b=>{const im=b.querySelector(".im"),dur=(b.querySelector(".d")||{}).textContent||"";return `<button class="pxex" data-act="trailer"><span class="im" style="${im?im.getAttribute("style"):""}"><i>${PLAY}</i><em>${esc(dur.trim())}</em></span><b>${esc((b.querySelector("b")||{}).textContent||"")}</b></button>`}).join("")}
 const rail=(title,sub,inner)=>inner?`<section class="pxrl"><div class="pxrh"><b>${title}</b>${sub?`<span>${sub}</span>`:""}</div><div class="pxrr">${inner}</div></section>`:"";
 const _body=window.bodyHTML;
+/* Rails depend on match state (LS): up = before start, live = in progress, end = finished */
 const SET={
- cricket:{pre:[["assets/r/live_hero.jpg","Toss & team news from the Wankhede","3:12"],["assets/live_cricket.jpg","Fans gather outside the stadium","1:40"],["assets/r/live_gill.jpg","Gill in the nets","2:05"],["assets/live_cricket.jpg","Pitch report: dew to play a part","2:48"]],
-  int:[["assets/r/live_kohli.jpg","Virat Kohli: “Wankhede always brings out my best”","4:20"],["assets/r/live_starc.jpg","Mitchell Starc on the new-ball plan","3:05"],["assets/r/live_head.jpg","Travis Head: “We play our way”","2:52"],["assets/r/live_gill.jpg","Shubman Gill on opening again","3:30"]],
-  bon:[["assets/pt_final.jpg","Inside the dressing room","5:10"],["assets/r/live_hero.jpg","Fan cam: the Wankhede roar","1:22"],["assets/r/live_head.jpg","Commentary box, unfiltered","2:44"],["assets/r/live_starc.jpg","Mic’d up: the fielding drill","3:02"]],
-  tro:[["assets/r/yt_F_tgSwy-AeQ.jpg","Champions celebrate on the podium","4:10"],["assets/r/yt_hbbmYX2mp_I.jpg","Lap of honour with the trophy","3:25"],["assets/r/uefa_b0.jpg","Champions League: the trophy lift","5:02"],["assets/r/ufc_b2.jpg","UFC 300: the belt is wrapped","2:40"]]},
- football:{pre:[["assets/r/uefa_b0.jpg","Bernabéu build-up: the walk-in","2:30"],["assets/live_football.jpg","Ancelotti’s final words","1:55"],["assets/pt_derby.jpg","Line-ups explained","3:10"],["assets/live_football.jpg","Madridistas fill the Castellana","1:40"]],
-  int:[["assets/r/uefa_b0.jpg","Vinícius Jr: “These are the nights”","3:45"],["assets/live_football.jpg","Guardiola on the press","4:02"],["assets/pt_derby.jpg","Bellingham on the big games","2:58"],["assets/pt_derby.jpg","Haaland: “We came to win”","2:20"]],
-  bon:[["assets/pt_derby.jpg","Tunnel cam","1:50"],["assets/r/uefa_b0.jpg","Away end in full voice","1:15"],["assets/live_football.jpg","Tactics board: the half-spaces","4:30"],["assets/r/uefa_b0.jpg","Warm-up rondos","2:05"]],
-  tro:[["assets/r/uefa_b0.jpg","Champions League: the trophy lift","5:02"],["assets/r/yt_hbbmYX2mp_I.jpg","Lap of honour with the trophy","3:25"],["assets/r/yt_F_tgSwy-AeQ.jpg","Champions celebrate on the podium","4:10"],["assets/r/ufc_b2.jpg","UFC 300: the belt is wrapped","2:40"]]},
- ufc:{pre:[["assets/r/ufc_c0.jpg","Weigh-ins: both make 205","2:40"],["assets/r/ufc_c1.jpg","Face-off at the T-Mobile Arena","1:30"],["assets/pt_ufc.jpg","Embedded: fight week","6:12"],["assets/r/ufc_c2.jpg","Walkout prep","1:48"]],
-  int:[["assets/r/ufc_b2.jpg","Alex Pereira: “Chama”","3:15"],["assets/r/ufc_c3.jpg","Jamahal Hill on the comeback","4:05"],["assets/r/ufc_c4.jpg","Dana White on UFC 300","2:50"],["assets/r/ufc_c5.jpg","Coach’s corner","3:20"]],
-  bon:[["assets/r/ufc_c5.jpg","Octagon-side cam","1:40"],["assets/r/ufc_c4.jpg","Locker-room wraps","2:10"],["assets/r/ufc_c2.jpg","Fan Q&A","3:00"],["assets/r/ufc_c0.jpg","The making of UFC 300","5:45"]],
-  tro:[["assets/r/ufc_b2.jpg","Pereira gets the belt wrapped","2:40"],["assets/r/uefa_b0.jpg","Champions League: the trophy lift","5:02"],["assets/r/yt_F_tgSwy-AeQ.jpg","Champions celebrate on the podium","4:10"],["assets/r/yt_hbbmYX2mp_I.jpg","Lap of honour with the trophy","3:25"]]}};
-const ACROSS=[["assets/r/live_kohli.jpg","Cricket World Cup 2023: Kohli’s 50th ton","6:40","ODI World Cup"],["assets/r/uefa_b0.jpg","Champions League final: all the goals","8:15","UCL"],["assets/r/ufc_b2.jpg","UFC 295: Pereira’s title KO","3:50","UFC"],["assets/r/live_starc.jpg","Border–Gavaskar: Starc’s spell","5:05","Test series"],["assets/live_football.jpg","El Clásico: best moments","7:20","La Liga"],["assets/r/live_gill.jpg","IPL final: last-over thriller","6:02","IPL"]];
+ cricket:{
+  pre:[["assets/r/live_hero.jpg","Toss & team news from the Wankhede","3:12"],["assets/r/live_gill.jpg","Gill in the nets","2:05"],["assets/live_cricket.jpg","Pitch report: dew to play a part","2:48"],["assets/pt_final.jpg","Captains’ preview","4:05"]],
+  h2h:[["assets/r/yt_PImGfI5yaVY.jpg","1st ODI, Chennai: Australia win by 4 wickets","8:20","1st ODI"],["assets/r/live_starc.jpg","2023 World Cup final: Australia’s sixth title","9:45","World Cup"],["assets/r/live_kohli.jpg","Kohli’s 89 in the 2024 Sydney ODI","6:10","2024 series"],["assets/r/live_head.jpg","Head’s 137 in Ahmedabad","7:30","World Cup"]],
+  sofar:null,
+  full:[["assets/r/live_kohli.jpg","Full highlights: India vs Australia, 2nd ODI","12:40"],["assets/r/live_head.jpg","Australia innings in 8 minutes","8:05"],["assets/r/live_gill.jpg","India’s chase: every boundary","6:50"],["assets/r/live_starc.jpg","All the wickets","5:15"]],
+  int:[["assets/r/live_kohli.jpg","Virat Kohli: “I wanted to finish it myself”","4:20"],["assets/r/live_gill.jpg","Shubman Gill on the run chase","3:30"],["assets/r/live_starc.jpg","Mitchell Starc: “Dew made it tough”","3:05"],["assets/r/live_head.jpg","Travis Head on the decider","2:52"]],
+  cer:{title:"Presentation ceremony",tag:"Ceremony",items:[["assets/r/live_hero.jpg","Post-match presentation at the Wankhede","6:15"],["assets/r/live_kohli.jpg","Player of the match: Virat Kohli","2:40"],["assets/r/yt_hbbmYX2mp_I.jpg","Lap of honour with the fans","3:25"],["assets/r/live_gill.jpg","Captain’s speech","2:10"]]},
+  across:[["assets/r/live_kohli.jpg","World Cup 2023: Kohli’s 50th ODI ton","6:40","ODI World Cup"],["assets/r/live_gill.jpg","IPL 2023: Gill’s 129 in Qualifier 2","6:02","IPL"],["assets/r/live_starc.jpg","Border–Gavaskar: Starc’s spell in Adelaide","5:05","Test series"],["assets/r/yt_F_tgSwy-AeQ.jpg","T20 World Cup: the final over","4:50","T20 World Cup"],["assets/r/live_head.jpg","WTC final: Head’s 163","7:20","WTC"]],
+  bon:[["assets/pt_final.jpg","Inside the dressing room","5:10"],["assets/r/yt_hbbmYX2mp_I.jpg","Fan cam: the Wankhede roar","1:22"],["assets/live_cricket.jpg","Commentary box, unfiltered","2:44"],["assets/r/live_hero.jpg","Mic’d up: the fielding drill","3:02"]]},
+ football:{
+  pre:[["assets/r/uefa_b0.jpg","Bernabéu build-up: the walk-in","2:30"],["assets/live_football.jpg","Ancelotti’s final words","1:55"],["assets/pt_derby.jpg","Line-ups explained","3:10"]],
+  h2h:[["assets/live_football.jpg","Last season’s quarter-final: all the goals","8:15","UCL 2025"],["assets/pt_derby.jpg","City 4–0 Madrid, Etihad","7:05","UCL 2023"],["assets/r/uefa_b0.jpg","Benzema’s night at the Bernabéu","6:30","UCL 2022"]],
+  full:[["assets/live_football.jpg","Full highlights: Real Madrid 3–2 Man City","11:20"],["assets/r/uefa_b0.jpg","All five goals","4:45"],["assets/pt_derby.jpg","Vinícius Jr’s double","3:10"]],
+  int:[["assets/r/uefa_b0.jpg","Vinícius Jr: “These are the nights”","3:45"],["assets/live_football.jpg","Guardiola: “We go again at home”","4:02"],["assets/pt_derby.jpg","Ancelotti on the first leg","2:58"]],
+  cer:{title:"Post-match reactions",tag:"Reaction",items:[["assets/pt_derby.jpg","Player of the match: Vinícius Jr","2:10"],["assets/live_football.jpg","The Bernabéu celebrates","1:50"]]},
+  across:[["assets/r/uefa_b0.jpg","Champions League final: all the goals","8:15","UCL"],["assets/live_football.jpg","El Clásico: best moments","7:20","La Liga"],["assets/pt_derby.jpg","Premier League title run-in","6:40","Premier League"]],
+  bon:[["assets/pt_derby.jpg","Tunnel cam","1:50"],["assets/r/uefa_b0.jpg","Away end in full voice","1:15"],["assets/live_football.jpg","Tactics board: the half-spaces","4:30"]]},
+ ufc:{
+  pre:[["assets/r/ufc_c0.jpg","Weigh-ins: both make 205","2:40"],["assets/r/ufc_c1.jpg","Face-off at the T-Mobile Arena","1:30"],["assets/pt_ufc.jpg","Embedded: fight week","6:12"]],
+  h2h:[["assets/r/ufc_b2.jpg","UFC 295: Pereira wins the title","3:50","UFC 295"],["assets/r/ufc_c1.jpg","UFC 283: Hill wins the belt","4:10","UFC 283"]],
+  full:[["assets/r/ufc_b2.jpg","Main event: Pereira vs Hill","6:30"],["assets/pt_ufc.jpg","Full main card highlights","10:15"]],
+  int:[["assets/r/ufc_b2.jpg","Alex Pereira: “Chama”","3:15"],["assets/r/ufc_c1.jpg","Jamahal Hill after the fight","4:05"],["assets/r/ufc_c4.jpg","Dana White’s post-fight presser","8:50"]],
+  cer:{title:"Belt ceremony",tag:"Ceremony",items:[["assets/r/ufc_b2.jpg","Pereira gets the belt wrapped","2:40"],["assets/pt_ufc.jpg","Octagon interview","3:20"]]},
+  across:[["assets/r/ufc_b2.jpg","UFC 295: Pereira’s title KO","3:50","UFC"],["assets/pt_ufc.jpg","UFC 299: best finishes","5:30","UFC"]],
+  bon:[["assets/r/ufc_c5.jpg","Octagon-side cam","1:40"],["assets/r/ufc_c4.jpg","Locker-room wraps","2:10"],["assets/pt_ufc.jpg","The making of UFC 300","5:45"]]}};
 const sport=()=>({derby:"football",ufc:"ufc"}[S.id]||"cricket");
 const clip=(c,tag)=>`<button class="pxex" data-act="trailer"><span class="im" style="background-image:url(${c[0]})">${tag?`<s class="pxtg">${esc(tag)}</s>`:""}<i>${PLAY}</i><em>${esc(c[2])}</em></span><b>${esc(c[1])}</b></button>`;
-const trophy=(x,i)=>`<button class="pxtro" data-act="trailer" style="--h:${[38,200,270,12][i%4]}"><img src="assets/i3d_trophy.png" alt=""><b>${esc(x[0])}</b><small>${esc(x[1])}</small></button>`;
+const clips=(a,tag)=>(a||[]).map(c=>clip(c,tag===1?c[3]:tag)).join("");
 window.bodyHTML=function(id,t,one){if(!LIVE()||t.tabs[S.tab]!=="Discover")return _body(id,t,one);
- const d=SET[sport()];
- return `<div class="pxrails">${window.__pxWL?window.__pxWL():""}${rail("Pre-match clips","",d.pre.map(c=>clip(c)).join(""))}${rail("Highlights","Across tournaments",ACROSS.map(c=>clip(c,c[3])).join(""))}${rail("Player interviews","",d.int.map(c=>clip(c)).join(""))}${rail("Trophy ceremonies","",d.tro.map(c=>clip(c,"Ceremony")).join(""))}${rail("Bonus clips","",d.bon.map(c=>clip(c)).join(""))}</div>`};
+ const d=SET[sport()],st=typeof LS==="string"?LS:"live",WL=window.__pxWL?window.__pxWL():"";
+ const live=(ORDER.live||[]).filter(k=>T[k]&&k!==S.id).map(wide).join("");
+ let r;
+ if(st==="up")r=[WL,rail("Pre-match clips","",clips(d.pre)),rail("Head to head","Past meetings",clips(d.h2h,1)),rail("Live now","Other matches",live),rail("Highlights","Across tournaments",clips(d.across,1)),rail("Bonus clips","",clips(d.bon))];
+ else if(st==="end")r=[rail("Match highlights","",clips(d.full)),rail("Player interviews","After the match",clips(d.int)),rail(d.cer.title,"",clips(d.cer.items,d.cer.tag)),rail("Highlights","Across tournaments",clips(d.across,1)),rail("Bonus clips","",clips(d.bon))];
+ else r=[WL,rail("Key moments","So far",highlights(t)),rail("Live now","Other matches",live),rail("Pre-match clips","",clips(d.pre)),rail("Highlights","Across tournaments",clips(d.across,1)),rail("Bonus clips","",clips(d.bon))];
+ return `<div class="pxrails">${r.join("")}</div>`};
 })();
 </script>
 <script>
