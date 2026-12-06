@@ -6149,8 +6149,8 @@ details.xp[open]>summary{margin-bottom:12px}
 #screen #pxlvs .pxlist small{display:block;margin-top:2px;font-size:12.5px;color:rgba(255,255,255,.5);font-weight:400}
 #scaler #screen #pxlvs .row svg{width:18px;height:18px;color:#fff;flex:none}
 
-/* description: second line also runs edge to edge while collapsed */
-#scaler #screen #pg>.syn2:not(.open):not(.pxfit),#scaler #screen #pg .pxpan>.syn2:not(.open):not(.pxfit){text-align-last:justify!important}
+/* description: natural word spacing (no justify); line two is filled letter by letter instead */
+#scaler #screen #pg>.syn2,#scaler #screen #pg .pxpan>.syn2{text-align:center!important;text-align-last:center!important;word-spacing:normal!important;letter-spacing:normal!important}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -6931,10 +6931,10 @@ function fitSyn(){const p=$("#screen #syn2");if(!p||p.classList.contains("open")
  while(lo<=hi){const mid=(lo+hi)>>1;set(mid);if(p.offsetHeight<=max){best=mid;lo=mid+1}else hi=mid-1}
  set(Math.max(1,best));
  /* then fill the rest of line two with part of the next word */
- if(best>0&&best<words.length){const base=words.slice(0,best).join(" "),nx=words[best].replace(/[.,;:!?]+$/,"");let a=3,b=nx.length-1,k=0;
+ if(best>0&&best<words.length){const base=words.slice(0,best).join(" "),nx=words[best].replace(/[.,;:!?]+$/,"");let a=1,b=nx.length-1,k=0;
   const tryk=n=>{s.textContent=base+" "+nx.slice(0,n)+"…";return p.offsetHeight<=max};
   while(a<=b){const m=(a+b)>>1;if(tryk(m)){k=m;a=m+1}else b=m-1}
-  if(k>=3)tryk(k);else set(best)}}
+  if(k>=1)tryk(k);else set(best)}}
 const _render=window.render;
 window.render=function(){const r=_render.apply(this,arguments);const scr=$("#screen");if(scr)scr.classList.toggle("pxsoonon",SOON());requestAnimationFrame(fitSyn);setTimeout(fitSyn,300);return r};
 render();
