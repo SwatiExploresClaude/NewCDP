@@ -6181,6 +6181,24 @@ details.xp[open]>summary{margin-bottom:12px}
 
 /* live match on JioHotstar: still artwork only, no player controls (it plays in the JioHotstar app) */
 #scaler #screen .media.pxjhm .pxlvc,#scaler #screen .media.pxjhm .fsb,#scaler #screen .media.pxjhm .mute{display:none!important}
+
+/* Round 192: polls with artwork */
+#scaler #screen.pxpart .rx-poll{position:relative;overflow:hidden}
+#scaler #screen.pxpart .rx-poll .pxpab{position:relative;height:96px;margin:-14px -14px 12px;background-size:cover;background-position:center 35%}
+#scaler #screen.pxpart .rx-poll .pxpab{-webkit-mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.55) 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 30%,rgba(0,0,0,.55) 62%,transparent 100%)}
+#scaler #screen.pxpart .rx-poll .pxph{position:relative;z-index:1;margin-top:-44px}
+#scaler #screen.pxpart .rx-poll .pxph h4{text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#scaler #screen.pxpart .rx-poll .pxph .pxtog{background:rgba(0,0,0,.45)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#scaler #screen.pxpart .rx-opt{height:52px!important;padding-left:6px!important;gap:10px}
+#scaler #screen.pxpart .rx-opt .pxpat{position:relative;z-index:1;flex:none;width:40px;height:40px;border-radius:9px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+#scaler #screen.pxpart .rx-opt>span:not(.pxpat),#scaler #screen.pxpart .rx-opt>em{position:relative;z-index:1}
+#scaler #screen.pxpart .rx-poll.many .rx-opt{height:44px!important}
+#scaler #screen.pxpart .rx-poll.many .rx-opt .pxpat{width:32px;height:32px;border-radius:8px}
+#scaler #screen.pxpart .rx-poll.two .rx-opt{height:120px!important;padding:0!important;justify-content:flex-end;padding-bottom:10px!important}
+#scaler #screen.pxpart .rx-poll.two .rx-opt .pxpat{position:absolute;inset:0;width:auto;height:auto;border-radius:0;z-index:0}
+#scaler #screen.pxpart .rx-poll.two .rx-opt .pxpat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.75))}
+#scaler #screen.pxpart .pxpollc .ic.pxpaic{width:44px!important;height:44px!important;border-radius:10px!important;background-size:cover!important;background-position:center!important}
+#scaler #screen.pxpart .pxpollc .ic.pxpaic svg{display:none}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -8129,6 +8147,33 @@ window.addEventListener("click",e=>{
   const i=T[S.id].tabs.indexOf("Discover");if(i>=0)S.tab=i;render();if(GP==="on")setTimeout(()=>document.querySelector("#screen .pxgp")?.scrollIntoView({block:"start",behavior:"smooth"}),150);return}
  const g=e.target.closest("#screen [data-pxgp]");if(g){e.stopImmediatePropagation();SEL[S.id]=g.dataset.pxgp;const sec=g.closest(".pxgp"),sl=sec.querySelector(".pxgpp").scrollLeft;sec.innerHTML=inner(T[S.id]);const pp=sec.querySelector(".pxgpp");pp.scrollLeft=sl;const on=pp.querySelector("[aria-selected=true]");if(on){const a=on.offsetLeft-pp.offsetLeft,w=on.offsetWidth;if(a<pp.scrollLeft||a+w>pp.scrollLeft+pp.clientWidth-24)pp.scrollTo({left:Math.max(0,a-40),behavior:"smooth"})}return}
  const x=e.target.closest("#screen [data-pxgpx]");if(x){e.stopImmediatePropagation();toast("Showing all "+x.dataset.pxgpx+" titles")}},true);
+})();
+</script>
+<script>
+/* ===== Round 192: polls with artwork (banner + option stills), option ===== */
+(()=>{
+let PS="art";
+const EX={ramayana:["assets/clip_palace.jpg","assets/clip_pray.jpg","assets/clip_brothers.jpg","assets/rs2_1.jpg","assets/rs2_2.jpg","assets/rs2_4.jpg","assets/rep_3.jpg","assets/rep_7.jpg","assets/rs2_5.jpg"],
+ ramtv:["assets/clip_pray.jpg","assets/rs2_3.jpg","assets/clip_brothers.jpg","assets/rs2_1.jpg","assets/rs2_2.jpg","assets/clip_palace.jpg"],
+ tlou:["assets/r/tlou_hero.jpg","assets/r/tlou_e2_1.jpg","assets/r/tlou_e2_2.jpg","assets/r/tlou_e2_3.jpg","assets/r/tlou_e2_4.jpg","assets/r/tlou_e2_5.jpg","assets/r/tlou_e2_6.jpg","assets/r/tlou_e2_7.jpg"],
+ dune:["assets/r/dune_hero.jpg","assets/r/yt_Way9Dexny3w.jpg","assets/r/yt_U2Qp5pL3ovA.jpg","assets/m_dune.jpg"],
+ final:["assets/r/live_hero.jpg","assets/r/live_kohli.jpg","assets/r/live_starc.jpg","assets/r/live_gill.jpg","assets/r/live_head.jpg"],
+ derby:["assets/r/uefa_b0.jpg","assets/live_football.jpg","assets/pt_derby.jpg"],
+ ufc:["assets/r/ufc_b2.jpg","assets/pt_ufc.jpg","assets/r/ufc_c0.jpg","assets/r/ufc_c1.jpg"]};
+const pool=()=>{const t=T[S.id]||{};const a=[...(EX[S.id]||[]),t.art,...(t.stl||[]),...((t.clips||[]).map(c=>c[1]))].filter(Boolean);return [...new Set(a)]};
+function deco(){const scr=document.querySelector("#screen");if(!scr)return;scr.classList.toggle("pxpart",PS==="art");if(PS!=="art")return;const P=pool();if(!P.length)return;
+ scr.querySelectorAll(".rx-poll").forEach(pl=>{if(pl.dataset.pxart)return;pl.dataset.pxart="1";const i=+(pl.dataset.pi||0);
+  pl.insertAdjacentHTML("afterbegin",`<div class="pxpab" aria-hidden="true" style="background-image:url(${P[i%P.length]})"></div>`);
+  pl.querySelectorAll(".rx-opt").forEach((o,j)=>{if(o.querySelector(".pxpat"))return;o.insertAdjacentHTML("afterbegin",`<span class="pxpat" aria-hidden="true" style="background-image:url(${P[(i*3+j+1)%P.length]})"></span>`)})});
+ scr.querySelectorAll(".pxpollc .ic").forEach(ic=>{if(ic.dataset.pxart)return;ic.dataset.pxart="1";ic.style.backgroundImage=`url(${P[0]})`;ic.classList.add("pxpaic")})}
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);deco();return r};
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;deco()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});setTimeout(deco,0);
+const row=document.querySelector('#pxPo')?.closest(".srow");
+if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Poll style<small>With artwork, or plain cards</small></span><div class="seg sm" role="group" aria-label="Poll style" id="pxPs"><button data-pxps="art" aria-pressed="true">Artwork</button><button data-pxps="plain" aria-pressed="false">Plain</button></div></div>`);
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxps]");if(!b)return;PS=b.dataset.pxps;document.querySelectorAll("[data-pxps]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ if(![1,11].includes(S.o)){const o=document.querySelector('#opts [data-o="1"]');o&&o.click()}
+ document.querySelectorAll("#screen .pxpab,#screen .pxpat").forEach(x=>x.remove());document.querySelectorAll("#screen [data-pxart]").forEach(x=>{delete x.dataset.pxart;x.style&&x.classList.contains("pxpaic")&&(x.style.backgroundImage="",x.classList.remove("pxpaic"))});
+ if(typeof setView==="function"&&S.view!=="discuss"&&T[S.id].c!=="live")setView("discuss");deco()},true);
 })();
 </script>
 </body></html>
