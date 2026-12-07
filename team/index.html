@@ -8357,7 +8357,7 @@ const AMB=()=>[1,11].includes(S.o);
 const JHM=()=>AMB()&&S.sub==="jhm"&&T[S.id]&&T[S.id].c==="live";
 const EXP='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg>';
 const COL='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/></svg>';
-let BIG=false;
+let BIG=false,INT=false;
 function chat(){const d=document.querySelector("#screen #ldock");if(!d)return;const on=JHM();if(!on)BIG=false;let b=d.querySelector("[data-pxcx]");
  if(!on){b&&b.remove();d.classList.remove("pxbig");return}
  if(!b){const tg=d.querySelector("[data-ldtg]");(tg||d).insertAdjacentHTML(tg?"beforebegin":"afterbegin",`<button type="button" class="pxcx" data-pxcx aria-label="Expand chat">${EXP}</button>`);b=d.querySelector("[data-pxcx]")}
@@ -8368,8 +8368,8 @@ const CHEV='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" s
 function tour(){const lvh=document.querySelector("#screen #pg .lvh");if(!lvh||!AMB())return;const t=TOUR[S.id];if(!t||lvh.querySelector(".pxtour"))return;
  const tg=lvh.querySelector(".lvteams");if(tg)tg.insertAdjacentHTML("beforebegin",`<button type="button" class="pxtour" data-pxtour="${S.id}"><img src="${t[1]}" alt=""><span>${esc(t[0])}</span>${CHEV}</button>`)}
 window.addEventListener("click",e=>{
- const c=e.target.closest("#screen [data-pxcx]");if(c){e.stopImmediatePropagation();const d=document.querySelector("#screen #ldock");BIG=!BIG;if(BIG&&d&&!d.classList.contains("open")){d.querySelector("[data-ldtg]")?.click()}chat();return}
- if(e.target.closest("#screen [data-ldtg]")){BIG=false;setTimeout(chat,0)}
+ const c=e.target.closest("#screen [data-pxcx]");if(c){e.stopImmediatePropagation();e.preventDefault();const d=document.querySelector("#screen #ldock");const want=!BIG;if(want&&d&&!d.classList.contains("open")){INT=true;d.querySelector("[data-ldtg]")?.click();INT=false}BIG=want;chat();setTimeout(chat,60);setTimeout(chat,400);return}
+ if(e.target.closest("#screen [data-ldtg]")&&!INT){BIG=false;setTimeout(chat,0)}
  const tr=e.target.closest("#screen [data-pxtour]");if(tr){e.stopImmediatePropagation();toast("Opening "+TOUR[tr.dataset.pxtour][0].split(" · ")[0])}
  if(e.target.closest('#cases [data-c],[data-sub]'))BIG=false},true);
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);chat();tour();return r};
