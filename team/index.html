@@ -6342,6 +6342,37 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen .pqrow em{font-style:normal;font-weight:600}
 #scaler #screen .pqpc .pqv{margin-top:8px;font-size:12px;color:rgba(255,255,255,.5)}
 #scaler #screen .pqpage>.ft{padding:12px 16px 30px;background:linear-gradient(180deg,rgba(17,17,20,0),#111114 30%)}
+
+/* Round 212: chat closed */
+#scaler #screen .ldock.pxchc #ldf,#scaler #screen .ldock.pxchc .pxlrt,#scaler #screen .ldock.pxchc .pxlfl,#scaler #screen .ldock.pxchc .pxlrx{display:none!important}
+#scaler #screen .ldock.pxchc .ldd{background:rgba(255,255,255,.35)!important;animation:none!important}
+#scaler #screen .ldock.pxchc .ldd i{display:none}
+#scaler #screen .ldock.pxchc #ldm p:not(.pxchs){opacity:.55}
+#scaler #screen .pxchs{justify-content:center;padding:10px 0 4px!important}
+#scaler #screen .pxchs span{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:14px;background:rgba(255,255,255,.08);font-size:12.5px;color:rgba(255,255,255,.7)}
+#scaler #screen .pxchs svg{width:13px;height:13px}
+#scaler #screen .pxchb{flex:none;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.08)}
+#scaler #screen .pxchb .tx{display:flex;align-items:center;gap:10px}
+#scaler #screen .pxchb .tx>svg{flex:none;width:34px;height:34px;padding:8px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff}
+#scaler #screen .pxchb .tx b{display:block;font-size:14.5px;color:#fff}
+#scaler #screen .pxchb .tx small{font-size:12.5px;color:rgba(255,255,255,.55)}
+#scaler #screen .pxchb .b{display:flex;gap:8px;margin-top:12px}
+#scaler #screen .pxchb .pqb{flex:1;justify-content:center;height:42px;border-radius:21px;font-size:14px}
+#scaler #screen .pqb svg.lu{width:14px;height:14px}
+/* Polls ingress */
+#scaler #screen .pxpsa{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+#scaler #screen .pxpsa b{font-size:17px;font-weight:600;color:#fff}
+#scaler #screen .pxpsa button{display:inline-flex;align-items:center;gap:2px;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.75)}
+#scaler #screen .pxpsa svg{width:15px;height:15px}
+#scaler #screen .ldock .pxpsa{display:none}
+#scaler #screen .rx-poll.pxpmore{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px;text-align:center;background:linear-gradient(160deg,rgba(124,92,255,.25),rgba(255,255,255,.04))!important;color:#fff}
+#scaler #screen .rx-poll.pxpmore img{width:64px;height:64px;object-fit:contain}
+#scaler #screen .rx-poll.pxpmore b{font-size:17px}
+#scaler #screen .rx-poll.pxpmore span{max-width:220px;font-size:13px;line-height:1.4;color:rgba(255,255,255,.7)}
+#scaler #screen .rx-poll.pxpmore em{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:8px 14px;border-radius:18px;background:#fff;color:#111;font-style:normal;font-size:13.5px;font-weight:600}
+#scaler #screen .rx-poll.pxpmore em svg{width:14px;height:14px}
+#scaler #screen .pqpage>.ft{display:flex;flex-direction:column;gap:8px}
+#scaler #screen .pxphl{background:rgba(255,255,255,.1)!important;color:#fff!important}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -8559,6 +8590,37 @@ window.addEventListener("click",e=>{
  if(e.target.closest('#cases [data-c],[data-sub]'))closePage()},true);
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);sync();return r};
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;sync()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});setTimeout(()=>{try{render()}catch(_){}},0);
+})();
+</script>
+<script>
+/* ===== Round 212: live chat closed after the match; ingresses to the Polls home ===== */
+(()=>{
+const AMB=()=>[1,11].includes(S.o);
+const LOCK='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+const CHEV='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+const PLAY='<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>';
+const CLOSED=()=>AMB()&&T[S.id]&&T[S.id].c==="live"&&LS==="end";
+const STAT={final:["1.1L","8.4L"],derby:["62K","4.1L"],ufc:["48K","2.9L"]};
+/* 1. chat closed */
+const _add=window.ldAdd;if(typeof _add==="function")window.ldAdd=function(){if(CLOSED())return;return _add.apply(this,arguments)};
+function closeChat(){const d=document.querySelector("#screen #ldock");if(!d)return;const on=CLOSED();d.classList.toggle("pxchc",on);const ex=d.querySelector(".pxchb");
+ const h=d.querySelector(".ldh2 b"),sub=d.querySelector(".ldh2 span:not(.ldd)");
+ if(!on){ex&&ex.remove();d.querySelector(".pxchs")?.remove();return}
+ const st=STAT[S.id]||["40K","2L"];
+ if(h&&h.textContent!=="Chat closed")h.textContent="Chat closed";if(sub)sub.textContent=`${st[1]} messages`;
+ if(!ex){const f=d.querySelector("#ldf");(f||d).insertAdjacentHTML(f?"afterend":"beforeend",`<div class="pxchb"><div class="tx">${LOCK}<span><b>This chat is closed</b><small>${st[0]} fans chatted during the match</small></span></div><div class="b"><button type="button" class="pqb pri" data-act="hlplay">${PLAY}Watch highlights</button><button type="button" class="pqb" data-pxph>Play more polls${CHEV}</button></div></div>`)}}
+/* 2. ingresses to the Polls home */
+const N=48;
+function ingress(){
+ /* a) "See all" above the poll carousel in Discuss */
+ document.querySelectorAll("#screen .room.rx .rx-pw").forEach(w=>{if(w.querySelector(":scope>.pxpsa"))return;w.insertAdjacentHTML("afterbegin",`<div class="pxpsa"><b>Polls</b><button type="button" data-pxph>See all polls${CHEV}</button></div>`)});
+ /* b) a last tile in the carousel */
+ document.querySelectorAll("#screen #rxpolls").forEach(c=>{if(c.querySelector(".pxpmore"))return;c.insertAdjacentHTML("beforeend",`<button type="button" class="rx-poll pxpmore" data-pxph><img src="assets/x3d/medal.png" alt=""><b>Play more polls</b><span>${N} live polls, quizzes and predictions across shows and matches</span><em>Go to Polls${CHEV}</em></button>`)});
+ /* c) the results page */
+ const pp=document.querySelector("#screen .pqpage>.ft");if(pp&&!pp.querySelector("[data-pxph]"))pp.insertAdjacentHTML("beforeend",`<button type="button" class="pqb big pxphl" data-pxph>Play more polls${CHEV}</button>`)}
+window.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxph]");if(!b)return;e.stopImmediatePropagation();e.preventDefault();document.querySelector("#screen .pqpage")?.remove();toast("Opening Polls")},true);
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);closeChat();ingress();return r};
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;closeChat();ingress()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});setTimeout(()=>{closeChat();ingress()},0);
 })();
 </script>
 </body></html>
