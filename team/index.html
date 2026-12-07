@@ -6169,6 +6169,15 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen .pxgpp button[aria-selected="true"]{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85)}
 #scaler #screen .pxgpx{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:48px;margin:16px 0 0;border-radius:14px;font-size:15px;font-weight:500;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 #scaler #screen .pxgpx svg{width:16px;height:16px}
+
+/* Round 190: language cards are match thumbnails with the title in that language */
+#scaler #screen .pxwlt{flex:none;width:208px;text-align:left;scroll-snap-align:start;color:#fff}
+#scaler #screen .pxwlt .im{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background-size:cover;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+#scaler #screen .pxwlt .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.85))}
+#scaler #screen .pxwlt .im b{position:absolute;left:10px;right:10px;bottom:9px;z-index:1;font-size:15px;font-weight:700;line-height:1.3;overflow-wrap:anywhere;text-shadow:0 1px 6px rgba(0,0,0,.5);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#scaler #screen .pxwlt .lv{position:absolute;left:8px;top:8px;z-index:1;display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:4px;background:#e5252a;font-size:10px;font-weight:700;letter-spacing:.04em}
+#scaler #screen .pxwlt .lv i{width:5px;height:5px;border-radius:50%;background:#fff}
+#scaler #screen .pxwlt .nm{display:block;margin-top:8px;font-size:13px;font-weight:500;color:rgba(255,255,255,.75)}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -8018,7 +8027,11 @@ new MutationObserver(()=>{if(openKey&&!document.querySelector("#screen .pxctip")
 (()=>{
 const {CLANG,NATIVE,LIVE_LANG}=window.__CL;
 window.__pxWL=function(){if(window.__pxLVL==="meta")return "";const L=CLANG[S.id]||["English","Hindi"],cur=LIVE_LANG[S.id]||L[0];const o=L.filter(l=>l!==cur);if(!o.length)return "";
- return `<section class="pxrl pxwl" aria-label="Watch in more languages"><div class="pxrh"><b>Watch in more languages</b></div><div class="pxrr pxwlr">${o.map(l=>`<button class="pxwlc" data-pxwl="${l}"><b>${NATIVE[l]||l}</b>${l===L[0]?"<small>Original</small>":(NATIVE[l]&&NATIVE[l]!==l?`<small>${l}</small>`:"")}</button>`).join("")}</div></section>`};
+ const TT={final:{Hindi:"भारत बनाम ऑस्ट्रेलिया",English:"India vs Australia",Tamil:"இந்தியா vs ஆஸ்திரேலியா",Telugu:"భారత్ vs ఆస్ట్రేలియా",Kannada:"ಭಾರತ vs ಆಸ್ಟ್ರೇಲಿಯಾ",Bengali:"ভারত বনাম অস্ট্রেলিয়া",Marathi:"भारत विरुद्ध ऑस्ट्रेलिया"},
+  derby:{English:"Real Madrid vs Man City",Hindi:"रियल मैड्रिड बनाम मैन सिटी",Bengali:"রিয়াল মাদ্রিদ বনাম ম্যান সিটি",Malayalam:"റയൽ മാഡ്രിഡ് vs മാൻ സിറ്റി"},
+  ufc:{English:"Pereira vs Hill",Hindi:"परेरा बनाम हिल"}}[S.id]||{};
+ const t=T[S.id],art=t.art;
+ return `<section class="pxrl pxwl" aria-label="Watch in more languages"><div class="pxrh"><b>Watch in more languages</b></div><div class="pxrr pxwlr">${o.map(l=>`<button class="pxwlt" data-pxwl="${l}" aria-label="Watch in ${l}"><span class="im" style="background-image:url(${art});background-position:${t.focus||"center"}">${LS==="live"?'<span class="lv"><i></i>LIVE</span>':""}<b>${esc(TT[l]||t.name)}</b></span><span class="nm">${NATIVE[l]&&NATIVE[l]!==l?`${NATIVE[l]} · ${l}`:l}${l===L[0]?" · Original":""}</span></button>`).join("")}</div></section>`};
 document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxwl]");if(!b)return;e.stopPropagation();LIVE_LANG[S.id]=b.dataset.pxwl;const bd=document.querySelector("#screen #body");if(bd)bd.innerHTML=bodyHTML(S.id,T[S.id]);toast("Commentary in "+b.dataset.pxwl)},true);
 })();
 </script>
