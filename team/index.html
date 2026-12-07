@@ -6270,6 +6270,78 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen #pg>.pxwltop{margin-top:34px!important}
 #scaler #screen #pg>.pxwltop .pxrh{margin-bottom:12px!important}
 #scaler #screen #pg>.pxwltop+.tabs,#scaler #screen #pg>.pxwltop~.tabs{margin-top:8px!important}
+
+/* Round 211: poll types */
+#scaler #screen .pqt{display:inline-block;margin:0 6px 0 0;padding:2px 7px;border-radius:6px;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:2px;background:rgba(255,255,255,.14);color:#fff;text-shadow:none}
+#scaler #screen .pqt-quiz,#scaler #screen .pqt-lock{background:#7c5cff}
+#scaler #screen .pqt-poll{background:#2f7df6}
+#scaler #screen .pqt-pred{background:#e5862a}
+#scaler #screen .rx-poll .ft{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:12.5px;color:rgba(255,255,255,.7)}
+#scaler #screen .rx-poll .ft b{color:#fff;font-weight:700}
+#scaler #screen .pqok-t{color:#3ddc84;font-weight:700}
+#scaler #screen .pqno-t{color:#ffb547;font-weight:600}
+#scaler #screen .pqb{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:17px;font-size:13px;font-weight:600;color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+#scaler #screen .pqb svg{width:12px;height:12px}
+#scaler #screen .pqb.pri{background:#fff;color:#111;box-shadow:none}
+#scaler #screen .pqb.sm{height:28px;padding:0 11px;font-size:12px}
+#scaler #screen .pqb.big{width:100%;height:50px;justify-content:center;border-radius:14px;font-size:16px}
+#scaler #screen .rx-opt.pqok{box-shadow:inset 0 0 0 1.5px #3ddc84!important}
+#scaler #screen .rx-opt.pqno{box-shadow:inset 0 0 0 1.5px #ff8a3d!important}
+#scaler #screen .rx-opt .pqm{position:relative;z-index:2;margin-left:auto;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;flex:none}
+#scaler #screen .rx-opt.pqok .pqm{background:#3ddc84;color:#062}
+#scaler #screen .rx-opt.pqno .pqm{background:#ff8a3d;color:#3a1400}
+#scaler #screen .rx-opt .pqm svg{width:12px;height:12px}
+#scaler #screen .rx-opt.pqok>em,#scaler #screen .rx-opt.pqno>em{margin-left:8px}
+#scaler #screen .rx-opt .pqm+em,#scaler #screen .rx-opt em+.pqm{margin-left:8px}
+#scaler #screen .rx-poll.pqfrozen .rx-opt{cursor:default}
+#scaler #screen .rx-poll[data-pqk="quiz"]:not(.voted) .rx-opt em,#scaler #screen .rx-poll[data-pqk="lock"]:not(.voted) .rx-opt em{display:none}
+#scaler #screen .rx-poll .ops{position:relative}
+#scaler #screen .rx-poll.pqhide .ops>.rx-opt{filter:blur(7px);opacity:.5;pointer-events:none}
+#scaler #screen .pqlk{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px;text-align:center;border-radius:12px;background:rgba(20,20,24,.35)}
+#scaler #screen .pqlk b{font-size:15px;font-weight:700;color:#fff}
+#scaler #screen .pqlk span{font-size:12.5px;color:rgba(255,255,255,.75)}
+#scaler #screen .pqlk .b{display:flex;gap:8px;margin-top:10px}
+#scaler #screen .pqend{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t go" "b go" "s go";align-items:center;gap:3px 10px;width:100%;margin:10px 0 2px;padding:12px 14px;border-radius:14px;text-align:left;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:#fff}
+#scaler #screen .pqend .pqt{grid-area:t;justify-self:start}#scaler #screen .pqend b{grid-area:b;font-size:15px}
+#scaler #screen .pqend .s{grid-area:s;font-size:12.5px;color:rgba(255,255,255,.6)}
+#scaler #screen .pqend .go{grid-area:go;padding:6px 12px;border-radius:15px;background:#fff;color:#111;font-size:12.5px;font-weight:600}
+#scaler #screen .pqnote{text-align:left;cursor:pointer}
+#scaler #screen .pqnote .ic img{width:26px;height:26px}
+#scaler #screen .pqpage{position:absolute;inset:0;z-index:95;display:flex;flex-direction:column;background:#111114;color:#fff;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#scaler #screen .pqpage.show{transform:none}
+#scaler #screen .pqpage header{display:flex;align-items:center;justify-content:space-between;padding:54px 14px 10px}
+#scaler #screen .pqpage header button{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1)}
+#scaler #screen .pqpage header svg{width:20px;height:20px}
+#scaler #screen .pqpage header b{font-size:16px}
+#scaler #screen .pqpage header span{width:38px}
+#scaler #screen .pqpage .sc{flex:1;overflow-y:auto;padding:0 16px 20px;scrollbar-width:none}
+#scaler #screen .pqpage .hero{position:relative;height:150px;border-radius:16px;background-size:cover;background-position:center;overflow:hidden}
+#scaler #screen .pqpage .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.8))}
+#scaler #screen .pqpage .hero>div{position:absolute;left:14px;right:14px;bottom:12px;z-index:1}
+#scaler #screen .pqpage .hero small{display:block;font-size:12px;color:rgba(255,255,255,.75)}
+#scaler #screen .pqpage .hero b{font-size:18px}
+#scaler #screen .pqpage .sum{margin:14px 0 6px;padding:14px;border-radius:14px;background:rgba(255,255,255,.06)}
+#scaler #screen .pqpage .sum.win{background:linear-gradient(135deg,rgba(61,220,132,.22),rgba(61,220,132,.06))}
+#scaler #screen .pqpage .sum.lose{background:linear-gradient(135deg,rgba(255,138,61,.2),rgba(255,138,61,.05))}
+#scaler #screen .pqpage .sum b{display:block;font-size:18px}
+#scaler #screen .pqpage .sum span{font-size:13px;color:rgba(255,255,255,.7)}
+#scaler #screen .pqpc{margin-top:12px;padding:14px;border-radius:14px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+#scaler #screen .pqpc .hd{display:flex;justify-content:space-between;align-items:center}
+#scaler #screen .pqr{font-size:12px;font-weight:700;padding:3px 9px;border-radius:10px;background:rgba(255,255,255,.12)}
+#scaler #screen .pqr.win{background:#3ddc84;color:#062}
+#scaler #screen .pqr.lose{background:#ff8a3d;color:#3a1400}
+#scaler #screen .pqpc h3{margin:10px 0 8px;font-size:16px}
+#scaler #screen .pqrow{position:relative;display:flex;align-items:center;justify-content:space-between;height:42px;margin-top:6px;padding:0 12px;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.06);font-size:14px}
+#scaler #screen .pqrow::before{content:"";position:absolute;inset:0;width:calc(var(--f)*100%);background:rgba(255,255,255,.1)}
+#scaler #screen .pqrow.ok::before{background:rgba(61,220,132,.25)}
+#scaler #screen .pqrow.me{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+#scaler #screen .pqrow>*{position:relative}
+#scaler #screen .pqrow i{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#3ddc84;color:#062;vertical-align:-3px}
+#scaler #screen .pqrow i svg{width:10px;height:10px}
+#scaler #screen .pqrow small{margin-left:6px;font-size:11px;color:rgba(255,255,255,.6)}
+#scaler #screen .pqrow em{font-style:normal;font-weight:600}
+#scaler #screen .pqpc .pqv{margin-top:8px;font-size:12px;color:rgba(255,255,255,.5)}
+#scaler #screen .pqpage>.ft{padding:12px 16px 30px;background:linear-gradient(180deg,rgba(17,17,20,0),#111114 30%)}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -8374,6 +8446,119 @@ window.addEventListener("click",e=>{
  if(e.target.closest('#cases [data-c],[data-sub]'))BIG=false},true);
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);chat();tour();return r};
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;chat();tour()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
+})();
+</script>
+<script>
+/* ===== Round 211: four poll types — Quiz, Poll (opinion), Prediction (live), Locked quiz (spoiler-free) ===== */
+(()=>{
+const AMB=()=>[1,11].includes(S.o);
+const Q=(q,o,a,f,v)=>({k:"quiz",q,o,a,f,v}),P=(q,o,f,v)=>({k:"poll",q,o,f,v}),L=(q,o,a,f,v)=>({k:"lock",q,o,a,f,v}),PR=(q,o,a,f,v)=>({k:"pred",q,o,a,f,v});
+const DATA={
+ tmkoc:[Q("What's the name of Mr. Iyer's wife?",["Madhavi","Babita","Daya","Anjali"],1,[12,61,18,9],"62K votes"),
+  P("Who do you think is the funniest character in TMKOC?",["Jethalal","Daya","Champaklal","Tapu"],[46,24,18,12],"1.1L votes"),
+  L("Who wins the Gokuldham cricket final in the latest episode?",["Gokuldham Gladiators","Powder Gali Panthers","It ends in a tie","Rain stops play"],0,[52,21,17,10],"18K votes")],
+ ramayana:[Q("How long is Ram's exile?",["7 years","12 years","14 years","16 years"],2,[8,14,71,7],"1.4L votes"),
+  P("Best part so far?",["The visuals","The music","The performances","The battle scenes"],[44,29,19,8],"1.9L votes"),
+  L("Who is the first to try and stop Ravana's chariot?",["Jatayu","Hanuman","Lakshman","Sugriva"],0,[58,22,13,7],"41K votes")],
+ tlou:[Q("What's the name of Joel's daughter?",["Sarah","Ellie","Tess","Riley"],0,[64,22,9,5],"88K votes"),
+  P("Best episode so far?",["Long, Long Time","Endure and Survive","Left Behind","When You're Lost in the Darkness"],[48,21,17,14],"1.2L votes"),
+  L("Who doesn't make it out of the museum in episode 2?",["Tess","Bill","Frank","Henry"],0,[61,15,13,11],"54K votes")],
+ panchayat:[Q("Which village does Abhishek work in?",["Phulera","Gopalpur","Rampur","Bhusheri"],0,[69,12,11,8],"47K votes"),
+  P("Who's your favourite in Phulera?",["Abhishek","Pradhan-ji","Vikas","Prahlad"],[31,27,24,18],"72K votes"),
+  L("Who wins the Phulera election in season 4?",["Manju Devi","Kranti Devi","It's a tie","The vote is cancelled"],0,[49,31,12,8],"29K votes")],
+ dune:[Q("What's the name of the planet Paul ends up on?",["Arrakis","Caladan","Giedi Prime","Kaitain"],0,[73,13,9,5],"51K votes"),
+  P("Who stole the show?",["Paul","Chani","Feyd-Rautha","Stilgar"],[34,22,29,15],"64K votes"),
+  L("How does Paul's duel with Feyd-Rautha end?",["Paul wins","Feyd-Rautha wins","Chani steps in","It's called off"],0,[66,14,12,8],"22K votes")],
+ jawan:[Q("What's the name of Vikram's son?",["Azad","Kabir","Vijay","Arjun"],0,[62,17,13,8],"58K votes"),
+  P("Best Shah Rukh look in the film?",["Bald look","Vikram Rathore","The jail warden","All of them"],[29,24,19,28],"93K votes"),
+  L("Who is the real mastermind?",["Azad","Kalee","Narmada","Vikram"],1,[22,48,16,14],"26K votes")],
+ stranger:[Q("What's the name of the parallel dimension?",["The Upside Down","The Void","The Gate","The Mind Flayer"],0,[74,11,9,6],"1.6L votes"),
+  P("Who's your favourite character?",["Eleven","Steve","Dustin","Hopper"],[33,26,24,17],"2.2L votes"),
+  L("Who is Vecna, really?",["Henry Creel","Dr. Brenner","Billy","Eddie"],0,[57,19,14,10],"74K votes")],
+ final:[PR("Who wins tonight?",["India","Australia","Tie","No result"],0,[64,31,3,2],"4.4L votes"),
+  PR("Player of the match?",["Virat Kohli","Shubman Gill","Mitchell Starc","Travis Head"],0,[48,22,17,13],"2.1L votes")],
+ derby:[PR("Who wins tonight?",["Real Madrid","Man City","Draw","Extra time"],0,[41,33,21,5],"1.8L votes"),
+  PR("Who scores first?",["Vinícius Jr","Haaland","Bellingham","Foden"],0,[36,34,18,12],"96K votes")],
+ ufc:[PR("Who wins?",["Pereira","Hill","Draw","No contest"],0,[63,33,2,2],"1.2L votes"),
+  PR("How does it end?",["KO / TKO","Decision","Submission","Doctor stoppage"],0,[61,25,9,5],"58K votes")]};
+const RES={final:"India won by 5 wickets",derby:"Real Madrid 3–2 Man City",ufc:"Pereira wins by KO in round 1"};
+const TAG={quiz:"Quiz",poll:"Poll",pred:"Prediction",lock:"Quiz · spoiler-free"};
+const typed=()=>{if(!AMB()||/^soon/.test(S.sub||""))return null;return DATA[S.id]||null};
+const prevHook=window.__pxPQ;
+window.__pxPQ=P0=>{const D=typed();if(!D)return typeof prevHook==="function"?prevHook(P0):P0;
+ return D.map(d=>({q:d.q,o:d.o,f:d.f,v:d.v,st:"open",left:d.k==="pred"?(LS==="up"?"Closes 1h after the start":LS==="live"?"Poll closed":"Result out"):d.k==="poll"?"2h left":"Quiz",_k:d.k}))};
+const ST={};const key=pi=>S.id+":"+pi;const st=pi=>ST[key(pi)]||(ST[key(pi)]={pick:null,unlocked:false,shown:false});
+const phase=()=>LS==="up"?"open":LS==="live"?"closed":"done";
+const ICK='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const IX='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+const PLAY='<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>';
+function sync(){const D=typed();const scr=document.querySelector("#screen");if(!scr)return;
+ scr.querySelectorAll(".rx-poll[data-pi]").forEach(card=>{const pi=+card.dataset.pi;const d=D&&D[pi];
+  if(!d){if(card.dataset.pqk){delete card.dataset.pqk}return}
+  card.dataset.pqk=d.k;const s=st(pi);
+  const h=card.querySelector("h4");if(h&&!h.querySelector(".pqt"))h.insertAdjacentHTML("afterbegin",`<span class="pqt pqt-${d.k}">${TAG[d.k]}</span>`);
+  const ops=card.querySelector(".ops");if(!ops)return;const opts=[...ops.querySelectorAll(":scope>.rx-opt")];
+  opts.forEach((o,i)=>{o.removeAttribute("data-pxpoll");o.removeAttribute("disabled");o.dataset.pq=pi+":"+i;o.classList.remove("me","win","lead","pqok","pqno");o.querySelector(".pqm")?.remove();
+   const em=o.querySelector("em");if(em){em.textContent=d.f[i]+"%";em.dataset.to=d.f[i]}o.style.setProperty("--f",d.f[i]/100)});
+  card.classList.remove("voted","closed","sealed","locked","pqfrozen","pqhide");
+  const mark=(i,ok)=>{const o=opts[i];if(!o)return;o.classList.add(ok?"pqok":"pqno");o.insertAdjacentHTML("beforeend",`<span class="pqm">${ok?ICK:IX}</span>`)};
+  let ft="",meta=null;
+  if(d.k==="quiz"||d.k==="lock"){
+   if(d.k==="lock"&&!s.shown){card.classList.add("pqhide");ft="Answer hidden so the options don't spoil it";
+    if(!ops.querySelector(".pqlk"))ops.insertAdjacentHTML("beforeend",`<div class="pqlk"><b>Options may have spoilers</b><span>Seen it already? Reveal the options and answer.</span><div class="b"><button type="button" class="pqb pri" data-pqaw="${pi}">Already watched</button><button type="button" class="pqb" data-pqw="${pi}">${PLAY}Watch now</button></div></div>`)}
+   else{ops.querySelector(".pqlk")?.remove();
+    if(s.pick==null)ft="Pick an answer";
+    else if(s.pick===d.a){opts[s.pick].classList.add("me");mark(s.pick,true);card.classList.add("pqfrozen");ft=`<span class="pqok-t">Spot on! You know this ${T[S.id].c==="tv"?"show":"film"} 🎉</span>`}
+    else{opts[s.pick].classList.add("me");mark(s.pick,false);if(!s.unlocked){card.classList.add("pqfrozen");ft=`<span class="pqno-t">Watch now to find the correct answer</span><button type="button" class="pqb sm" data-pqw="${pi}">${PLAY}Watch now</button>`}else ft="Watched it? Try again"}}}
+  else if(d.k==="poll"){if(s.pick==null)ft="Tap an option to vote";else{card.classList.add("voted","pqfrozen");opts[s.pick].classList.add("me");ft=`<b>${d.f[s.pick]}%</b> users feel the same`}}
+  else if(d.k==="pred"){const ph=phase();
+   if(ph==="open"){if(s.pick!=null){card.classList.add("voted");opts[s.pick].classList.add("me");ft=`Your pick: <b>${esc(d.o[s.pick])}</b> · you can switch till the poll closes`}else ft="Make your prediction · share of votes shows after you pick";meta="Closes 1 hour after the match starts"}
+   else if(ph==="closed"){card.classList.add("voted","pqfrozen");if(s.pick!=null){opts[s.pick].classList.add("me");ft=`Your pick: <b>${esc(d.o[s.pick])}</b> · result after the match`}else ft="Poll closed · you didn't predict";meta="Poll closed · result after the match"}
+   else{card.classList.add("voted","pqfrozen");mark(d.a,true);if(s.pick!=null&&s.pick!==d.a){opts[s.pick].classList.add("me");mark(s.pick,false)}else if(s.pick===d.a)opts[s.pick].classList.add("me");
+    ft=(s.pick==null?"Result is out":s.pick===d.a?`<span class="pqok-t">You won! 🎉</span>`:`<span class="pqno-t">Not this time</span>`)+`<button type="button" class="pqb sm" data-pqpage="${pi}">See result</button>`;meta="Result is out"}
+   if(meta){const pm=card.querySelector(".pmeta span:last-child");if(pm)pm.textContent=meta}}
+  let f=card.querySelector(":scope>.ft");if(!f){card.insertAdjacentHTML("beforeend",'<p class="ft"></p>');f=card.querySelector(":scope>.ft")}
+  if(f.dataset.pqft!==ft){f.innerHTML=ft;f.dataset.pqft=ft}});
+ endCard()}
+/* match over: the dock has no poll, so show the predictions' result there */
+function endCard(){const D=typed();const dock=document.querySelector("#screen #ldock");if(!dock)return;const ex=dock.querySelector(".pqend");
+ if(!D||!D[0]||D[0].k!=="pred"||LS!=="end"){ex&&ex.remove();return}
+ const picks=D.map((d,pi)=>st(pi).pick),won=D.filter((d,pi)=>picks[pi]===d.a).length,made=picks.filter(x=>x!=null).length;
+ const h=`<button type="button" class="pqend" data-pqpage="0"><span class="pqt pqt-pred">Predictions</span><b>${made?`You got ${won} of ${made} right`:"See how everyone predicted"}</b><span class="s">${esc(RES[S.id]||"")}</span><span class="go">See results</span></button>`;
+ if(ex){if(ex.outerHTML!==h)ex.outerHTML=h;return}const hd=dock.querySelector(".sc2")||dock.querySelector(".ldh2");if(hd)hd.insertAdjacentHTML("afterend",h)}
+/* individual poll page */
+function page(pi){const D=typed();if(!D)return;const scr=document.querySelector("#screen");scr.querySelector(".pqpage")?.remove();scr.querySelectorAll(".pxtn").forEach(x=>x.remove());const t=T[S.id];
+ const card=(d,i)=>{const s=st(i);const r=s.pick==null?["none","No prediction"]:s.pick===d.a?["win","You won"]:["lose","You lost"];
+  return `<section class="pqpc"><div class="hd"><span class="pqt pqt-pred">Prediction</span><span class="pqr ${r[0]}">${r[1]}</span></div><h3>${esc(d.q)}</h3>
+  ${d.o.map((o,j)=>`<div class="pqrow ${j===d.a?"ok":""} ${s.pick===j?"me":""}" style="--f:${d.f[j]/100}"><span>${esc(o)}${j===d.a?` <i>${ICK}</i>`:""}${s.pick===j?` <small>Your pick</small>`:""}</span><em>${d.f[j]}%</em></div>`).join("")}
+  <p class="pqv">${esc(d.v)}</p></section>`};
+ const made=D.filter((d,i)=>st(i).pick!=null),won=D.filter((d,i)=>st(i).pick===d.a).length;
+ scr.insertAdjacentHTML("beforeend",`<div class="pqpage" role="dialog" aria-label="Poll results"><header><button type="button" data-pqx aria-label="Back"><svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><b>Poll results</b><span></span></header>
+ <div class="sc"><div class="hero" style="background-image:url(${t.art})"><div><small>${esc(t.name)}</small><b>${esc(RES[S.id]||"")}</b></div></div>
+ <div class="sum ${won?"win":made.length?"lose":""}"><b>${made.length?(won===made.length?"You called it! 🎉":won?`${won} of ${made.length} right`:"Better luck next match"):"You didn't predict this match"}</b><span>${made.length?"Thanks for playing. Predict again in the next match.":"Predictions open before every match."}</span></div>
+ ${D.map(card).join("")}</div>
+ <div class="ft"><button type="button" class="pqb pri big" data-pqhl>${PLAY}Watch highlights</button></div></div>`);
+ requestAnimationFrame(()=>scr.querySelector(".pqpage").classList.add("show"))}
+function closePage(){const p=document.querySelector("#screen .pqpage");if(!p)return;p.classList.remove("show");setTimeout(()=>p.remove(),300)}
+/* result notification when the match ends */
+function notify(){const D=typed();if(!D||!D[0]||D[0].k!=="pred")return;const scr=document.querySelector("#screen");scr.querySelector(".pxtn")?.remove();
+ const s=st(0),d=D[0];const line=s.pick==null?"See how everyone predicted":s.pick===d.a?"Your prediction was right 🎉":"Your prediction didn't come through";
+ scr.insertAdjacentHTML("beforeend",`<button type="button" class="pxtn pqnote" data-pqpage="0"><span class="ic"><img src="assets/i3d_trophy.png" alt=""></span><span class="tx"><b>${esc(RES[S.id]||"Match over")}</b><small>${line}</small></span></button>`);
+ const el=scr.querySelector(".pqnote");requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("show")));setTimeout(()=>{el.classList.remove("show");setTimeout(()=>el.remove(),400)},4200)}
+function watch(){const b=document.querySelector('#screen #pg .play,#screen [data-act="play"]');toast("Opening the player…")}
+window.addEventListener("click",e=>{
+ const o=e.target.closest("#screen .rx-opt[data-pq]");if(o){e.stopImmediatePropagation();e.preventDefault();const card=o.closest(".rx-poll");if(card.classList.contains("pqfrozen")||card.classList.contains("pqhide"))return;
+  const [pi,i]=o.dataset.pq.split(":").map(Number);const s=st(pi),d=typed()[pi];if(d.k==="pred"&&phase()!=="open")return;
+  if(d.k==="pred"&&s.pick===i)return;s.pick=i;if(d.k==="quiz"||d.k==="lock")s.unlocked=false;sync();if(d.k==="pred")toast(`Prediction saved: ${d.o[i]}`);return}
+ const w=e.target.closest("#screen [data-pqw]");if(w){e.stopImmediatePropagation();const s=st(+w.dataset.pqw);s.unlocked=true;watch();sync();return}
+ const aw=e.target.closest("#screen [data-pqaw]");if(aw){e.stopImmediatePropagation();st(+aw.dataset.pqaw).shown=true;sync();return}
+ const pg=e.target.closest("#screen [data-pqpage]");if(pg){e.stopImmediatePropagation();page(+pg.dataset.pqpage);return}
+ if(e.target.closest("#screen [data-pqx]")){e.stopImmediatePropagation();closePage();return}
+ if(e.target.closest("#screen [data-pqhl]")){e.stopImmediatePropagation();closePage();toast("Playing highlights");return}
+ const ls=e.target.closest("#lstate [data-ls]");if(ls&&ls.dataset.ls==="end"&&LS!=="end"&&typed()){setTimeout(notify,500)}
+ if(e.target.closest('#cases [data-c],[data-sub]'))closePage()},true);
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);sync();return r};
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;sync()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});setTimeout(()=>{try{render()}catch(_){}},0);
 })();
 </script>
 </body></html>
