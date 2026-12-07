@@ -8141,7 +8141,7 @@ window.addEventListener("click",e=>{
 /* ===== Round 188: More like this — browse by genre (pills + rail), option ===== */
 (()=>{
 const AMB=()=>[1,11].includes(S.o);
-let GP="off";const SEL={};
+let GP="on";const SEL={};
 const X=[["Interstellar","2014","Sci-fi, Drama","interstellar",92],["Arrival","2016","Sci-fi, Drama","arrival",88],["Blade Runner 2049","2017","Sci-fi, Thriller","br2049",86],["Avatar: The Way of Water","2022","Sci-fi, Action","avatar2",81],["Mad Max: Fury Road","2015","Action, Thriller","madmax",90],["Kalki 2898 AD","2024","Sci-fi, Mythology, Action","kalki",84],["Chernobyl","2019","Drama, History","chernobyl",95],["Severance","2022","Thriller, Sci-fi","severance",91],["Game of Thrones","2011","Fantasy, Drama","got",89],["House of the Dragon","2022","Fantasy, Drama","hotd",83],["Mirzapur","2018","Crime, Thriller","mirzapur",87]];
 const gs=v=>String(v||"").split(/,\s*/).filter(Boolean);
 const BASE=["Action","Drama","Sci-fi","Comedy","Thriller","Fantasy","Crime"];
@@ -8161,7 +8161,7 @@ window.bodyHTML=function(id,t,one){const h=_body(id,t,one);if(!ON(t))return h;co
  const sec=rs.querySelector(":scope>.pxrl.pxhg")||rs.querySelector(":scope>.pxrl");if(!sec)return h;const rr=sec.querySelector(":scope>.pxrr");if(!rr)return h;
  ALLGRID=rr.innerHTML;sec.classList.add("pxgpg");rr.insertAdjacentHTML("beforebegin",pillsHTML(t));apply(sec,t);return d.innerHTML};
 const row=document.querySelector('#pxMlt')?.closest(".srow");
-if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Genre pills<small>Genre pills that filter the More like this grid</small></span><div class="seg sm" role="group" aria-label="Genre pills" id="pxGp"><button data-pxgpo="off" aria-pressed="true">Off</button><button data-pxgpo="on" aria-pressed="false">On</button></div></div>`);
+if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Genre pills<small>Genre pills that filter the More like this grid</small></span><div class="seg sm" role="group" aria-label="Genre pills" id="pxGp"><button data-pxgpo="off" aria-pressed="false">Off</button><button data-pxgpo="on" aria-pressed="true">On</button></div></div>`);
 window.addEventListener("click",e=>{
  const o=e.target.closest("[data-pxgpo]");if(o){GP=o.dataset.pxgpo;document.querySelectorAll("[data-pxgpo]").forEach(x=>x.setAttribute("aria-pressed",x===o));
   if(!AMB()){const b=document.querySelector('#opts [data-o="1"]');b&&b.click()}const t=T[S.id];if(!t||t.c==="live"){const c=document.querySelector('#cases [data-c="movie"]');if(c){c.click();return}}
