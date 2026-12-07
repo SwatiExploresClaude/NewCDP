@@ -6264,7 +6264,7 @@ window.mediaHTML=function(t){let h0=_media(t);if(useYT(t)&&!/class="ytf fg/.test
 function orderTabs(){Object.values(T).forEach(t=>{if(!t.tabs)return;if(!t._tabs)t._tabs=t.tabs.slice();
  if(!AMB()){t.tabs=t._tabs.slice();return}
  if(t.c==="live"){t.tabs=S.sub==="jhm"?[...t._tabs.filter(x=>x!=="Discover"&&x!=="Highlights"),"Discover","Schedule"]:[...t._tabs.filter(x=>x!=="Discover"&&x!=="Highlights"),"Discover","Schedule"];return}
- const ep=t._tabs.includes("Episodes")?["Episodes"]:[];const rest=t._tabs.filter(x=>x!=="Reviews"&&x!=="Discover"&&x!=="Episodes");t.tabs=window.__pxDescX&&rest.includes("Cast")?[...ep,...(ep.length?["Free"]:[]),"Discover","Cast","Reviews",...rest.filter(x=>x!=="Extras"&&x!=="Cast")]:[...ep,...(ep.length?["Free"]:[]),"Discover","Reviews",...rest.filter(x=>x!=="Extras")]})}
+ const ep=t._tabs.includes("Episodes")?["Episodes"]:[];const rest=t._tabs.filter(x=>x!=="Reviews"&&x!=="Discover"&&x!=="Episodes");t.tabs=window.__pxDescX&&rest.includes("Cast")?[...ep,...(ep.length?["Free"]:[]),"Discover","Reviews",...rest.filter(x=>x!=="Extras"&&x!=="Cast"),"Cast"]:[...ep,...(ep.length?["Free"]:[]),"Discover","Reviews",...rest.filter(x=>x!=="Extras")]})}
 const _tabs=window.tabsHTML;
 window.tabsHTML=function(t){if(!AMB())return _tabs(t);
  return `<div class="tabs" role="tablist">${t.tabs.map((x,i)=>`<button role="tab" data-tab="${i}" aria-selected="${i===S.tab}" >${x==="Discover"?"More like this":x==="Highlights"?"Extras":esc(x)}</button>`).join("")}</div>`};
@@ -7970,7 +7970,9 @@ function tvRails(){if(TM!=="eps"||!AMB())return;const t=T[S.id];if(!t||t.c!=="tv
  body.querySelectorAll(".pxepm").forEach(x=>x.remove());body.insertAdjacentHTML("beforeend",`<div class="pxtvr">${h}</div>`)}
 function liked(){if(TG!=="liked"||!AMB())return;const t=T[S.id];if(!t||t.c==="live")return;const r=document.querySelector("#screen #pg .pfr");if(!r||r.dataset.pxlk)return;
  const pct=t.likes?Math.round(t.likes*100/(t.likes+(t.dislikes||0))):(()=>{let h=0;for(const c of S.id)h=(h*31+c.charCodeAt(0))>>>0;return 80+h%17})();
- r.dataset.pxlk="1";r.innerHTML=`<span class="pxt pxlkt"><img src="assets/x3d/thumbsup.png" alt=""><b>${pct}%</b>&nbsp;liked watching this</span>`}
+ r.dataset.pxlk="1";
+ if(/^soon/.test(S.sub||"")){let h=0;for(const c of S.id)h=(h*31+c.charCodeAt(0))>>>0;const n=(2+h%40/10).toFixed(1);r.innerHTML=`<span class="pxt pxlkt pxhyp"><img src="assets/v_hyped.png" alt=""><b>${n}L+</b>&nbsp;are excited to watch</span>`;return}
+ r.innerHTML=`<span class="pxt pxlkt"><img src="assets/x3d/thumbsup.png" alt=""><b>${pct}%</b>&nbsp;liked watching this</span>`}
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);tvRails();liked();return r};
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tvRails();liked()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});setTimeout(()=>{tvRails();liked()},0);
 document.addEventListener("click",e=>{const a=e.target.closest("[data-pxtm]"),b=e.target.closest("[data-pxtg]");if(!a&&!b)return;
