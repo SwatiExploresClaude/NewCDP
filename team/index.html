@@ -6204,7 +6204,9 @@ details.xp[open]>summary{margin-bottom:12px}
 
 
 
-#scaler #screen #pg>.pxwltop{margin:18px 0 6px}
+#scaler #screen #pg>.pxwltop{margin:6px 0 4px!important;padding-top:0!important}
+#scaler #screen #pg>.pxwltop>.pxrl{margin-top:0!important;padding-top:0!important}
+#scaler #screen #pg>.pxwltop{padding-bottom:0!important}#scaler #screen #pg>.pxwltop>.pxrl{margin-bottom:0!important;padding-bottom:0!important}#scaler #screen #pg>.pxwltop{margin-top:10px!important}
 
 #scaler #screen .pxgpg>.pxgpp{padding-top:2px}
 #scaler #screen .pxgpg>.pxgpx{margin-top:16px}
@@ -8070,7 +8072,7 @@ window.__pxWL=function(raw){if(!raw&&window.__pxLVL!=="rail")return "";const L=C
   ufc:{English:"Pereira vs Hill",Hindi:"परेरा बनाम हिल"}}[S.id]||{};
  const t=T[S.id],art=t.art;
  const PST={final:1};
- if(PST[S.id])return `<section class="pxrl pxwl" aria-label="Watch in more languages"><div class="pxrh"><b>Watch in more languages</b></div><div class="pxrr pxwlr">${o.map(l=>`<button class="pxwlt pxwlp" data-pxwl="${l}" aria-label="Watch in ${l}"><span class="im" style="background-image:url(assets/r/lang/nzind_${l.toLowerCase()}.jpg)"></span></button>`).join("")}</div></section>`;
+ if(PST[S.id])return `<section class="pxrl pxwl" aria-label="Watch in more languages"><div class="pxrh"><b>Watch in more languages</b></div><div class="pxrr pxwlr">${o.map(l=>`<button class="pxwlt pxwlp" data-pxwl="${l}" aria-label="Watch in ${l}"><span class="im" style="background-image:url(assets/r/lang/nzind_${l.toLowerCase()}.jpg)">${LS==="live"?'<span class="lv"><i></i>LIVE</span>':""}</span></button>`).join("")}</div></section>`;
  return `<section class="pxrl pxwl" aria-label="Watch in more languages"><div class="pxrh"><b>Watch in more languages</b></div><div class="pxrr pxwlr">${o.map(l=>`<button class="pxwlt" data-pxwl="${l}" aria-label="Watch in ${l}"><span class="im" style="background-image:url(${art});background-position:${t.focus||"center"}">${LS==="live"?'<span class="lv"><i></i>LIVE</span>':""}<b>${esc(TT[l]||t.name)}</b></span><span class="nm">${NATIVE[l]&&NATIVE[l]!==l?`${NATIVE[l]} · ${l}`:l}${l===L[0]?" · Original":""}</span></button>`).join("")}</div></section>`};
 document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxwl]");if(!b)return;e.stopPropagation();LIVE_LANG[S.id]=b.dataset.pxwl;const bd=document.querySelector("#screen #body");if(bd)bd.innerHTML=bodyHTML(S.id,T[S.id]);if(window.__pxWLtop)window.__pxWLtop(true);toast("Commentary in "+b.dataset.pxwl)},true);
 })();
@@ -8110,7 +8112,7 @@ let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;d
 /* ===== Round 181: live — language in the details line (option), opens a picker sheet ===== */
 (()=>{
 const AMB=()=>[1,11].includes(S.o);const {CLANG,NATIVE,LIVE_LANG}=window.__CL;
-window.__pxLVL="rail";
+window.__pxLVL="top";
 const CK='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 const L=()=>CLANG[S.id]||["English","Hindi"],cur=()=>LIVE_LANG[S.id]||L()[0];
 const ON=()=>AMB()&&window.__pxLVL==="meta"&&T[S.id]&&T[S.id].c==="live"&&LS!=="end";
@@ -8126,7 +8128,7 @@ function shut(){const el=document.querySelector("#pxlvs");if(!el)return;el.class
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);chip();return r};
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;chip()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});setTimeout(chip,0);
 const row=document.querySelector('#pxTg')?.closest(".srow");
-if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Live languages<small>A rail in More like this, above the tabs, or in the details line</small></span><div class="seg sm" role="group" aria-label="Live languages" id="pxLvl"><button data-pxlvo="rail" aria-pressed="true">Rail</button><button data-pxlvo="top" aria-pressed="false">Above tabs</button><button data-pxlvo="meta" aria-pressed="false">Details line</button></div></div>`);
+if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Live languages<small>A rail in More like this, above the tabs, or in the details line</small></span><div class="seg sm" role="group" aria-label="Live languages" id="pxLvl"><button data-pxlvo="rail" aria-pressed="false">Rail</button><button data-pxlvo="top" aria-pressed="true">Above tabs</button><button data-pxlvo="meta" aria-pressed="false">Details line</button></div></div>`);
 window.addEventListener("click",e=>{
  const o=e.target.closest("[data-pxlvo]");if(o){window.__pxLVL=o.dataset.pxlvo;document.querySelectorAll("[data-pxlvo]").forEach(x=>x.setAttribute("aria-pressed",x===o));
   if(!AMB()){const b=document.querySelector('#opts [data-o="1"]');b&&b.click()}if(!(T[S.id]&&T[S.id].c==="live")){const c=document.querySelector('#cases [data-c="live"]');if(c){c.click();return}}render();return}
@@ -8200,7 +8202,7 @@ window.addEventListener("click",e=>{const b=e.target.closest("[data-pxps]");if(!
 <script>
 /* ===== Round 194: poll variant with four options per poll ===== */
 (()=>{
-let PQ="3";
+let PQ="4";
 const ADD={"Best part so far?":["The battle scenes"],"How was the ending?":["Confusing"],"Biggest hit of the year?":["Too early to say"],"Did the trailer sell it for you?":["Haven't seen it"],
  "Which language will you watch it in?":["English"],"First day, first show?":["Not sure yet"],"What are you most excited for?":["The story"],
  "Will Jatayu stop Ravana's chariot?":["Hanuman steps in"],"Who wins tonight?":["Tie","No result"],"Who wins today?":["Tie","No result"],"Who wins?":["Draw","No contest"],
@@ -8215,7 +8217,7 @@ window.__pxPQ=P=>PQ==="4"&&[1,11].includes(S.o)?P.map(four):P;
 function mark(){const scr=document.querySelector("#screen");scr&&scr.classList.toggle("pxq4",PQ==="4")}
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);mark();return r};
 const row=document.querySelector('#pxPs')?.closest(".srow")||document.querySelector('#pxPo')?.closest(".srow");
-if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Poll options<small>Three answers, or four</small></span><div class="seg sm" role="group" aria-label="Poll options" id="pxPq"><button data-pxpq="3" aria-pressed="true">3 options</button><button data-pxpq="4" aria-pressed="false">4 options</button></div></div>`);
+if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Poll options<small>Three answers, or four</small></span><div class="seg sm" role="group" aria-label="Poll options" id="pxPq"><button data-pxpq="3" aria-pressed="false">3 options</button><button data-pxpq="4" aria-pressed="true">4 options</button></div></div>`);
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxpq]");if(!b)return;PQ=b.dataset.pxpq;document.querySelectorAll("[data-pxpq]").forEach(x=>x.setAttribute("aria-pressed",x===b));
  if(![1,11].includes(S.o)){const o=document.querySelector('#opts [data-o="1"]');o&&o.click()}
  const t=T[S.id];if(t&&t.c!=="live"&&typeof setView==="function"&&S.view!=="discuss"){setView("discuss")}render();mark()},true);
