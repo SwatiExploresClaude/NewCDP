@@ -6242,8 +6242,10 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen .rx-c.pxspc:not(.open)>div>p,#scaler #screen .rx-c.pxspc:not(.open)>div>.nm,#scaler #screen .rx-c.pxspc:not(.open)>div>.ac,#scaler #screen .rx-c.pxspc:not(.open)>.av,#scaler #screen .rx-c.pxspc:not(.open)>[data-pxlike]{opacity:.28;filter:blur(3px);pointer-events:none;user-select:none}
 #scaler #screen .rx-c.pxspc:not(.open)>div>.nm{filter:none;opacity:.45}
 #scaler #screen .rx-c.pxspc:not(.open)>.av{filter:none;opacity:.45}
-#scaler #screen .pxspn{display:flex;align-items:center;gap:8px;width:100%;margin:6px 0 4px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-size:12.5px;color:rgba(255,255,255,.8);text-align:left}
-#scaler #screen .pxspn svg{flex:none;width:18px;height:18px;color:#fff}
+#scaler #screen .pxspn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:6px 0 4px;padding:6px 6px 6px 12px;border-radius:12px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-size:13px;color:rgba(255,255,255,.8)}
+#scaler #screen .pxspe{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:#fff;cursor:pointer;transition:background .2s,transform .15s}
+#scaler #screen .pxspe:active{transform:scale(.92);background:rgba(255,255,255,.24)}
+#scaler #screen .pxspe svg{width:18px;height:18px}
 #scaler #screen .rx-c.pxspc.open .pxspn{display:none}
 #scaler #screen .rx-c.pxspc>div>p,#scaler #screen .rx-c.pxspc>div>.ac,#scaler #screen .rx-c.pxspc>[data-pxlike]{transition:opacity .3s,filter .3s}
 </style>
@@ -8318,7 +8320,7 @@ function inject(){const list=document.querySelector("#screen .room.rx #rxl");if(
   const p=c.querySelector(":scope>div>p");if(p)p.textContent=it[1];
   const k=S.id+"|"+n;c.dataset.pxspk=k;
   const th=c.querySelector(".rx-th");if(th)th.innerHTML="";const rep=c.querySelector("[data-pxreps]");if(rep)rep.remove();
-  (c.querySelector(":scope>div>.nm")||c.querySelector(":scope>div")).insertAdjacentHTML("afterend",`<button type="button" class="pxspn" data-pxspr="${k}" aria-label="Show spoiler">${EYE}<span>Faded because this comment contains spoilers</span></button>`);
+  (c.querySelector(":scope>div>.nm")||c.querySelector(":scope>div")).insertAdjacentHTML("afterend",`<div class="pxspn"><span>Comment contains spoilers</span><button type="button" class="pxspe" data-pxspr="${k}" aria-label="Show comment">${EYE}</button></div>`);
   if(OPEN.has(k))c.classList.add("open");ref.after(c)})}
 window.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxspr]");if(!b)return;e.stopImmediatePropagation();const c=b.closest(".pxspc");OPEN.add(b.dataset.pxspr);c.classList.add("open")},true);
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);inject();return r};
