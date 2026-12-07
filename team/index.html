@@ -2160,7 +2160,7 @@ img{display:block;max-width:100%}
     <div id="pxRail"><div id="pxRail2">
     <section class="stp" id="stp3">
       <div class="sth"><span class="sn">3</span><div><b>Try a situation</b><small>See how the page changes for different users</small></div></div>
-      <div class="subopt" id="ambSub"><div class="subseg" id="subSeg"><div class="sgrp "><span class="sgl">Basics</span><div class="sgc"><button data-sub="" aria-pressed="true">Default</button><button data-sub="text" aria-pressed="false">Text title</button></div></div><div class="sgrp "><span class="sgl">Plans</span><div class="sgc"><button data-sub="banner1" aria-pressed="false">Single banner</button></div></div><div class="sgrp "><span class="sgl">Upcoming, no trailer</span><div class="sgc"><button data-sub="soonr" aria-pressed="false">Ramayana</button><button data-sub="soon" aria-pressed="false">Spider-Man</button></div></div><div class="sgrp "><span class="sgl">Reviews</span><div class="sgc"><button data-sub="fewrev" aria-pressed="false">Few reviews</button><button data-sub="norev" aria-pressed="false">No reviews yet</button></div></div><div class="sgrp lvonly"><span class="sgl">Live matches</span><div class="sgc"><button data-sub="jhm" aria-pressed="false">Match on JioHotstar</button><button data-sub="nosc" aria-pressed="false">No scorecard</button></div></div></div><div class="ctaseg" id="ctaSeg" hidden><button data-cta="watch" aria-pressed="true">Watch now</button><button data-cta="resume" aria-pressed="false">Resume</button><button data-cta="zee5" aria-pressed="false">Watch on ZEE5</button><button data-cta="jio" aria-pressed="false">Watch on JioHotstar</button><button data-cta="upgrade" aria-pressed="false">Upgrade to watch</button><button data-cta="sub" aria-pressed="false">Subscribe to watch</button></div>
+      <div class="subopt" id="ambSub"><div class="subseg" id="subSeg"><div class="sgrp "><span class="sgl">Basics</span><div class="sgc"><button data-sub="" aria-pressed="true">Default</button><button data-sub="text" aria-pressed="false">Text title</button></div></div><div class="sgrp "><span class="sgl">Plans</span><div class="sgc"><button data-sub="banner1" aria-pressed="false">Single banner</button></div></div><div class="sgrp "><span class="sgl">Upcoming, no trailer</span><div class="sgc"><button data-sub="soonr" aria-pressed="false">Ramayana</button><button data-sub="soon" aria-pressed="false">Spider-Man</button></div></div><div class="sgrp "><span class="sgl">Reviews</span><div class="sgc"><button data-sub="fewrev" aria-pressed="false">Reviews hidden (mostly negative)</button><button data-sub="norev" aria-pressed="false">No reviews yet</button></div></div><div class="sgrp lvonly"><span class="sgl">Live matches</span><div class="sgc"><button data-sub="jhm" aria-pressed="false">Match on JioHotstar</button><button data-sub="nosc" aria-pressed="false">No scorecard</button></div></div></div><div class="ctaseg" id="ctaSeg" hidden><button data-cta="watch" aria-pressed="true">Watch now</button><button data-cta="resume" aria-pressed="false">Resume</button><button data-cta="zee5" aria-pressed="false">Watch on ZEE5</button><button data-cta="jio" aria-pressed="false">Watch on JioHotstar</button><button data-cta="upgrade" aria-pressed="false">Upgrade to watch</button><button data-cta="sub" aria-pressed="false">Subscribe to watch</button></div>
         <div class="sgrp"><span class="sgl">Watch button</span><div class="sgc pxcta3"><button data-pxcta="play" aria-pressed="true">Watch now</button><button data-pxcta="resume" aria-pressed="false">Resume</button><button data-pxcta="claim" aria-pressed="false">Claim</button><button data-pxcta="subscribe" aria-pressed="false">Subscribe</button><button data-pxcta="upgrade" aria-pressed="false">Upgrade</button><button data-pxcta="jio" aria-pressed="false">JioHotstar</button><button data-pxcta="zee5" aria-pressed="false">ZEE5</button></div></div>
       </div>
       <p class="note s3off">Situations work with the Ambient design. Pick Ambient in step 2 to use them.</p>
@@ -6235,6 +6235,8 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen .pxfew .hd b{font-size:17px;font-weight:700;color:#fff}
 #scaler #screen .pxfew .hd span{font-size:13px;color:rgba(255,255,255,.55)}
 #scaler #screen .pxfew p{margin-top:6px;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.65)}
+
+#scaler #screen.pxneg .pfr .pxlkt:not(.pxhyp){display:none!important}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -8280,10 +8282,11 @@ function fix(){if(!AMB())return;const t=T[S.id];if(!t||t.c==="live"||t.tabs[S.ta
  if(S.sub==="norev"){body.querySelector(":scope>.pxwr")?.remove();return}
  if(S.sub!=="fewrev"||body.dataset.pxfew===S.id)return;
  const rv=body.querySelector(":scope>.pxrvs");if(!rv)return;body.dataset.pxfew=S.id;
+ /* too many negative reviews: show no score and no reviews, only the prompt to write one */
  ["pxfav","pxmen","h2","vsay","pxallrev"].forEach(c=>body.querySelectorAll(":scope>."+c).forEach(x=>x.remove()));
- rv.insertAdjacentHTML("beforebegin",`<div class="pxfew"><div class="hd"><b>Early reviews</b><span>2 reviews so far</span></div><p>Not enough ratings for a score yet. A few more reviews and we'll show what viewers think overall.</p></div>`);
- const w=body.querySelector(":scope>.pxwr");if(w){rv.after(w);const h=w.querySelector(".hd b"),sp=w.querySelector(".hd span");if(h)h.textContent="Write a review";if(sp)sp.textContent="Watched it? Help others decide"}}
-const _render=window.render;window.render=function(){const b=document.querySelector("#screen #body");if(b)delete b.dataset.pxfew;const r=_render.apply(this,arguments);fix();return r};
+ const w=body.querySelector(":scope>.pxwr");if(w){body.prepend(w);const h=w.querySelector(".hd b"),sp=w.querySelector(".hd span");if(h)h.textContent="Write a review";if(sp)sp.textContent="Watched it? Tell other fans what you thought"}
+ rv.remove()}
+const _render=window.render;window.render=function(){const b=document.querySelector("#screen #body");if(b)delete b.dataset.pxfew;const r=_render.apply(this,arguments);fix();const sc=document.querySelector("#screen");sc&&sc.classList.toggle("pxneg",AMB()&&S.sub==="fewrev");return r};
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fix()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
 })();
 </script>
