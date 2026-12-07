@@ -6256,6 +6256,9 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen .pxtour{display:inline-flex;align-items:center;gap:6px;margin:6px auto 2px;padding:5px 10px 5px 6px;border-radius:16px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:13px;font-weight:600;color:#fff}
 #scaler #screen .pxtour img{width:20px;height:20px;object-fit:contain}
 #scaler #screen .pxtour svg{width:14px;height:14px;opacity:.7}
+
+/* live: LIVE tag under the player removed (the player already shows it) */
+#scaler #screen #pg .lvh .lvt .lvb:not(.up):not(.end){display:none!important}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -6932,7 +6935,7 @@ const _body=window.bodyHTML;
 window.bodyHTML=function(id,t,one){if(NOREV()&&t.c!=="live"&&t.tabs[S.tab]==="Reviews")return emptyRev(t);return _body(id,t,one)};
 const _room=window.roomHTML;
 window.roomHTML=function(t,inSide){let h=_room(t,inSide);if(NOREV()&&t.c!=="live")h=h.replace(/<section data-rxp="r" hidden>[\s\S]*?<\/section>/,`<section data-rxp="r" hidden>${emptyRev(t)}</section>`);return h};
-window.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxnr]");if(!b)return;e.stopImmediatePropagation();openRev(1);const p=$("#rvP"),sh=$("#rvsh");if(p)p.textContent="";if(sh)sh.classList.add("pxnov");const h=$("#rvT");if(h)h.textContent="Review "+T[S.id].name},true);
+window.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxnr]");if(!b)return;e.stopImmediatePropagation();window.__pxRevOK=Date.now();openRev(1);const p=$("#rvP"),sh=$("#rvsh");if(p)p.textContent="";if(sh)sh.classList.add("pxnov");const h=$("#rvT");if(h)h.textContent="Review "+T[S.id].name},true);
 
 /* ---------- match on JioHotstar: still artwork, still background, no commentary languages ---------- */
 const JHM=()=>AMB()&&S.sub==="jhm"&&T[S.id]&&T[S.id].c==="live";
@@ -7940,7 +7943,7 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-pxdv]"))setTime
 (()=>{
 let allowT=0;
 window.addEventListener("click",e=>{if(e.target.closest("#screen [data-pxwr],#screen [data-pxnr]"))allowT=Date.now()},true);
-const _o=window.openRev;window.openRev=function(){if(Date.now()-allowT>2000)return;return _o.apply(this,arguments)};
+const _o=window.openRev;window.openRev=function(){if(Date.now()-Math.max(allowT,window.__pxRevOK||0)>2000)return;return _o.apply(this,arguments)};
 const FREE=new Set(["tmkoc","panchayat","twelfth","rrr","farzi","jawan"]);
 const pct=k=>{let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;return 78+h%19};
 function tag(){document.querySelectorAll("#screen #body .pxrails [data-go]").forEach(b=>{const im=b.querySelector(".im");if(!im)return;
@@ -8344,7 +8347,7 @@ const JHM=()=>AMB()&&S.sub==="jhm"&&T[S.id]&&T[S.id].c==="live";
 const EXP='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg>';
 const COL='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/></svg>';
 let BIG=false;
-function chat(){const d=document.querySelector("#screen #ldock");if(!d)return;const on=JHM();let b=d.querySelector("[data-pxcx]");
+function chat(){const d=document.querySelector("#screen #ldock");if(!d)return;const on=AMB()&&T[S.id]&&T[S.id].c==="live";let b=d.querySelector("[data-pxcx]");
  if(!on){b&&b.remove();d.classList.remove("pxbig");return}
  if(!b){const tg=d.querySelector("[data-ldtg]");(tg||d).insertAdjacentHTML(tg?"beforebegin":"afterbegin",`<button type="button" class="pxcx" data-pxcx aria-label="Expand chat">${EXP}</button>`);b=d.querySelector("[data-pxcx]")}
  d.classList.toggle("pxbig",BIG&&d.classList.contains("open"));b.innerHTML=BIG?COL:EXP;b.setAttribute("aria-label",BIG?"Shrink chat":"Expand chat")}
