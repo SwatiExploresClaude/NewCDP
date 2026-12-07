@@ -6153,7 +6153,7 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen #pg>.syn2,#scaler #screen #pg .pxpan>.syn2{text-align:center!important;text-align-last:center!important;word-spacing:normal!important;letter-spacing:normal!important}
 
 /* collapsed description: lines break at the letter so both reach the edges; word spacing untouched */
-#scaler #screen #pg>.syn2:not(.open):not(.pxfit),#scaler #screen #pg .pxpan>.syn2:not(.open):not(.pxfit){text-align:left!important;text-align-last:left!important;word-break:break-all!important;overflow-wrap:anywhere!important;hyphens:none!important}
+#scaler #screen #pg>.syn2:not(.open):not(.pxfit),#scaler #screen #pg .pxpan>.syn2:not(.open):not(.pxfit){text-align:center!important;text-align-last:center!important;word-break:normal!important;overflow-wrap:normal!important;hyphens:none!important}
 /* person page: works as a 3-column grid */
 #scaler #screen .pxperson .pxppg .pxrr>*:nth-child(n+7){display:block!important}
 
@@ -6975,7 +6975,7 @@ window.metaHTML=function(t){const h=_meta(t);if(!SOON())return h;return h.replac
 function fitSyn(){const p=$("#screen #syn2");if(!p||p.classList.contains("open"))return;const s=$(".s",p),f=$(".f",p);if(!s||!f)return;
  {const lh=parseFloat(getComputedStyle(p).lineHeight)||21,max=lh*2+2,full=f.textContent.trim();s.textContent=full;const m=$(".synm",p);
   if(p.offsetHeight<=max){p.classList.add("pxfit");if(m)m.style.display="none";return}p.classList.remove("pxfit");if(m)m.style.display="";
-  let lo=1,hi=full.length,best=1;const put=n=>{s.textContent=full.slice(0,n).replace(/\s+$/,"")+"…"};
+  const W=full.split(/\s+/);let lo=1,hi=W.length,best=1;const put=n=>{s.textContent=W.slice(0,n).join(" ").replace(/[.,;:!?]+$/,"")+"…"};
   while(lo<=hi){const mid=(lo+hi)>>1;put(mid);if(p.offsetHeight<=max){best=mid;lo=mid+1}else hi=mid-1}put(best);return}
  const lh=parseFloat(getComputedStyle(p).lineHeight)||21;const max=lh*2+2;const words=f.textContent.trim().split(/\s+/);
  let lo=1,hi=words.length,best=0;const set=n=>{s.textContent=n<words.length?words.slice(0,n).join(" ").replace(/[.,;:!?]+$/,"")+"…":words.join(" ")};
