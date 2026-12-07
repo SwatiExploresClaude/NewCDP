@@ -2160,7 +2160,7 @@ img{display:block;max-width:100%}
     <div id="pxRail"><div id="pxRail2">
     <section class="stp" id="stp3">
       <div class="sth"><span class="sn">3</span><div><b>Try a situation</b><small>See how the page changes for different users</small></div></div>
-      <div class="subopt" id="ambSub"><div class="subseg" id="subSeg"><div class="sgrp "><span class="sgl">Basics</span><div class="sgc"><button data-sub="" aria-pressed="true">Default</button><button data-sub="text" aria-pressed="false">Text title</button></div></div><div class="sgrp "><span class="sgl">Plans</span><div class="sgc"><button data-sub="banner1" aria-pressed="false">Single banner</button></div></div><div class="sgrp "><span class="sgl">Upcoming, no trailer</span><div class="sgc"><button data-sub="soonr" aria-pressed="false">Ramayana</button><button data-sub="soon" aria-pressed="false">Spider-Man</button></div></div><div class="sgrp "><span class="sgl">Reviews</span><div class="sgc"><button data-sub="fewrev" aria-pressed="false">Reviews hidden (mostly negative)</button><button data-sub="norev" aria-pressed="false">No reviews yet</button></div></div><div class="sgrp lvonly"><span class="sgl">Live matches</span><div class="sgc"><button data-sub="jhm" aria-pressed="false">Match on JioHotstar</button><button data-sub="nosc" aria-pressed="false">No scorecard</button></div></div></div><div class="ctaseg" id="ctaSeg" hidden><button data-cta="watch" aria-pressed="true">Watch now</button><button data-cta="resume" aria-pressed="false">Resume</button><button data-cta="zee5" aria-pressed="false">Watch on ZEE5</button><button data-cta="jio" aria-pressed="false">Watch on JioHotstar</button><button data-cta="upgrade" aria-pressed="false">Upgrade to watch</button><button data-cta="sub" aria-pressed="false">Subscribe to watch</button></div>
+      <div class="subopt" id="ambSub"><div class="subseg" id="subSeg"><div class="sgrp "><span class="sgl">Basics</span><div class="sgc"><button data-sub="" aria-pressed="true">Default</button><button data-sub="text" aria-pressed="false">Text title</button></div></div><div class="sgrp "><span class="sgl">Plans</span><div class="sgc"><button data-sub="banner1" aria-pressed="false">Single banner</button></div></div><div class="sgrp "><span class="sgl">Upcoming, no trailer</span><div class="sgc"><button data-sub="soonr" aria-pressed="false">Ramayana</button><button data-sub="soon" aria-pressed="false">Spider-Man</button></div></div><div class="sgrp "><span class="sgl">Reviews</span><div class="sgc"><button data-sub="norev" aria-pressed="false">No reviews yet</button></div></div><div class="sgrp lvonly"><span class="sgl">Live matches</span><div class="sgc"><button data-sub="jhm" aria-pressed="false">Match on JioHotstar</button><button data-sub="nosc" aria-pressed="false">No scorecard</button></div></div></div><div class="ctaseg" id="ctaSeg" hidden><button data-cta="watch" aria-pressed="true">Watch now</button><button data-cta="resume" aria-pressed="false">Resume</button><button data-cta="zee5" aria-pressed="false">Watch on ZEE5</button><button data-cta="jio" aria-pressed="false">Watch on JioHotstar</button><button data-cta="upgrade" aria-pressed="false">Upgrade to watch</button><button data-cta="sub" aria-pressed="false">Subscribe to watch</button></div>
         <div class="sgrp"><span class="sgl">Watch button</span><div class="sgc pxcta3"><button data-pxcta="play" aria-pressed="true">Watch now</button><button data-pxcta="resume" aria-pressed="false">Resume</button><button data-pxcta="claim" aria-pressed="false">Claim</button><button data-pxcta="subscribe" aria-pressed="false">Subscribe</button><button data-pxcta="upgrade" aria-pressed="false">Upgrade</button><button data-pxcta="jio" aria-pressed="false">JioHotstar</button><button data-pxcta="zee5" aria-pressed="false">ZEE5</button></div></div>
       </div>
       <p class="note s3off">Situations work with the Ambient design. Pick Ambient in step 2 to use them.</p>
@@ -6248,6 +6248,14 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen .pxspe svg{width:18px;height:18px}
 #scaler #screen .rx-c.pxspc.open .pxspn{display:none}
 #scaler #screen .rx-c.pxspc>div>p,#scaler #screen .rx-c.pxspc>div>.ac,#scaler #screen .rx-c.pxspc>[data-pxlike]{transition:opacity .3s,filter .3s}
+
+/* Round 206 */
+#scaler #screen #ldock .pxcx{position:absolute;top:14px;right:62px;z-index:3;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff}
+#scaler #screen #ldock .pxcx svg{width:17px;height:17px}
+#scaler #screen .ldock.pxbig{height:calc(100% - 54px)!important;border-radius:22px 22px 0 0!important}
+#scaler #screen .pxtour{display:inline-flex;align-items:center;gap:6px;margin:6px auto 2px;padding:5px 10px 5px 6px;border-radius:16px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:13px;font-weight:600;color:#fff}
+#scaler #screen .pxtour img{width:20px;height:20px;object-fit:contain}
+#scaler #screen .pxtour svg{width:14px;height:14px;opacity:.7}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -8326,6 +8334,32 @@ window.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxsp
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);inject();return r};
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;inject()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
 document.addEventListener("click",e=>{if(e.target.closest('#cases [data-c],[data-sub],#screen [data-go]'))OPEN.clear()},true);
+})();
+</script>
+<script>
+/* ===== Round 206: JioHotstar live — expand the chat to full height; tournament name (clickable) on live matches ===== */
+(()=>{
+const AMB=()=>[1,11].includes(S.o);
+const JHM=()=>AMB()&&S.sub==="jhm"&&T[S.id]&&T[S.id].c==="live";
+const EXP='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg>';
+const COL='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/></svg>';
+let BIG=false;
+function chat(){const d=document.querySelector("#screen #ldock");if(!d)return;const on=JHM();let b=d.querySelector("[data-pxcx]");
+ if(!on){b&&b.remove();d.classList.remove("pxbig");return}
+ if(!b){const tg=d.querySelector("[data-ldtg]");(tg||d).insertAdjacentHTML(tg?"beforebegin":"afterbegin",`<button type="button" class="pxcx" data-pxcx aria-label="Expand chat">${EXP}</button>`);b=d.querySelector("[data-pxcx]")}
+ d.classList.toggle("pxbig",BIG&&d.classList.contains("open"));b.innerHTML=BIG?COL:EXP;b.setAttribute("aria-label",BIG?"Shrink chat":"Expand chat")}
+/* tournament */
+const TOUR={final:["Australia tour of India · ODI series","assets/i3d_trophy.png"],derby:["UEFA Champions League 2025/26","assets/i3d_trophy.png"],ufc:["UFC 300 · Las Vegas","assets/i3d_trophy.png"]};
+const CHEV='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+function tour(){const lvh=document.querySelector("#screen #pg .lvh");if(!lvh||!AMB())return;const t=TOUR[S.id];if(!t||lvh.querySelector(".pxtour"))return;
+ const tg=lvh.querySelector(".lvteams");if(tg)tg.insertAdjacentHTML("beforebegin",`<button type="button" class="pxtour" data-pxtour="${S.id}"><img src="${t[1]}" alt=""><span>${esc(t[0])}</span>${CHEV}</button>`)}
+window.addEventListener("click",e=>{
+ const c=e.target.closest("#screen [data-pxcx]");if(c){e.stopImmediatePropagation();const d=document.querySelector("#screen #ldock");BIG=!BIG;if(BIG&&d&&!d.classList.contains("open")){d.querySelector("[data-ldtg]")?.click()}chat();return}
+ if(e.target.closest("#screen [data-ldtg]")){BIG=false;setTimeout(chat,0)}
+ const tr=e.target.closest("#screen [data-pxtour]");if(tr){e.stopImmediatePropagation();toast("Opening "+TOUR[tr.dataset.pxtour][0].split(" · ")[0])}
+ if(e.target.closest('#cases [data-c],[data-sub]'))BIG=false},true);
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);chat();tour();return r};
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;chat();tour()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
 })();
 </script>
 </body></html>
