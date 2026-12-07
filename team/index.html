@@ -6217,6 +6217,17 @@ details.xp[open]>summary{margin-bottom:12px}
 /* language posters: artwork only, no overlay title or caption */
 #scaler #screen .pxwlt.pxwlp .im{background-position:center}
 #scaler #screen .pxwlt.pxwlp .im::after{display:none}
+
+/* Round 201: rating info */
+#scaler #screen .pxfav h4{display:inline-flex;align-items:center;gap:6px}
+#scaler #screen .pxri{display:inline-grid;place-items:center;width:22px;height:22px;margin:-4px;color:rgba(255,255,255,.6)}
+#scaler #screen .pxri svg{width:16px;height:16px}
+#scaler #screen .pxrit{position:absolute;z-index:70;width:260px;padding:12px 14px;border-radius:14px;background:rgba(40,40,44,.96);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 12px 32px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.1);color:#fff;opacity:0;transform:translateY(-4px);transition:opacity .18s,transform .18s}
+#scaler #screen .pxrit.show{opacity:1;transform:none}
+#scaler #screen .pxrit::before{content:"";position:absolute;top:-6px;left:calc(var(--ax) - 6px);width:12px;height:12px;background:rgba(40,40,44,.96);transform:rotate(45deg);box-shadow:-1px -1px 0 rgba(255,255,255,.1)}
+#scaler #screen .pxrit b{display:block;font-size:13.5px;font-weight:600;margin-bottom:4px}
+#scaler #screen .pxrit p{font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.75)}
+#scaler #screen .pxrit p.sm{margin-top:6px;font-size:11px;color:rgba(255,255,255,.4)}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -8235,6 +8246,23 @@ window.__pxWLtop=function(force){const pg=document.querySelector("#screen #pg");
 function LIVE_LANG_SIG(){const L=(window.__CL&&window.__CL.LIVE_LANG)||{};return S.id+"|"+(L[S.id]||"")+"|"+LS}
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);window.__pxWLtop();return r};
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;window.__pxWLtop()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
+})();
+</script>
+<script>
+/* ===== Round 201: "i" on the review rating, tooltip explains how it's calculated (placeholder copy) ===== */
+(()=>{
+const INFO='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
+function deco(){document.querySelectorAll("#screen .pxfav h4").forEach(h=>{if(h.querySelector("[data-pxri]"))return;h.insertAdjacentHTML("beforeend",`<button type="button" class="pxri" data-pxri aria-label="How this rating is calculated">${INFO}</button>`)})}
+function close(){document.querySelectorAll("#screen .pxrit").forEach(x=>x.remove())}
+function open(b){close();const scr=document.querySelector("#screen");const t=T[S.id]||{};
+ scr.insertAdjacentHTML("beforeend",`<div class="pxrit" role="tooltip"><b>How this rating works</b><p>This score is based on ratings from viewers who have watched ${esc(t.name||"this title")} on Xstream. Recent ratings and verified viewers count for more.</p><p class="sm">Placeholder copy · final wording to come</p></div>`);
+ const tp=scr.querySelector(".pxrit"),sr=scr.getBoundingClientRect(),br=b.getBoundingClientRect(),k=sr.width/scr.offsetWidth;
+ const cx=(br.left+br.width/2-sr.left)/k,w=tp.offsetWidth,left=Math.max(14,Math.min(scr.offsetWidth-w-14,cx-w/2));
+ tp.style.left=left+"px";tp.style.top=((br.bottom-sr.top)/k+10)+"px";tp.style.setProperty("--ax",(cx-left)+"px");requestAnimationFrame(()=>tp.classList.add("show"))}
+window.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxri]");if(b){e.stopImmediatePropagation();e.preventDefault();document.querySelector("#screen .pxrit")?close():open(b);return}if(!e.target.closest("#screen .pxrit"))close()},true);
+addEventListener("scroll",close,true);
+const _render=window.render;window.render=function(){close();const r=_render.apply(this,arguments);deco();return r};
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;deco()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});setTimeout(deco,0);
 })();
 </script>
 </body></html>
