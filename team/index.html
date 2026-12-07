@@ -6211,6 +6211,10 @@ details.xp[open]>summary{margin-bottom:12px}
 
 #scaler #screen #pg>.pxwltop .pxrh{padding:0 18px!important}
 #scaler #screen #pg>.pxwltop .pxrr{padding:0 18px!important;margin:0!important;scroll-padding-left:18px}
+
+/* language posters: artwork only, no overlay title or caption */
+#scaler #screen .pxwlt.pxwlp .im{background-position:center}
+#scaler #screen .pxwlt.pxwlp .im::after{display:none}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -8065,6 +8069,8 @@ window.__pxWL=function(raw){if(!raw&&window.__pxLVL!=="rail")return "";const L=C
   derby:{English:"Real Madrid vs Man City",Hindi:"रियल मैड्रिड बनाम मैन सिटी",Bengali:"রিয়াল মাদ্রিদ বনাম ম্যান সিটি",Malayalam:"റയൽ മാഡ്രിഡ് vs മാൻ സിറ്റി"},
   ufc:{English:"Pereira vs Hill",Hindi:"परेरा बनाम हिल"}}[S.id]||{};
  const t=T[S.id],art=t.art;
+ const PST={final:1};
+ if(PST[S.id])return `<section class="pxrl pxwl" aria-label="Watch in more languages"><div class="pxrh"><b>Watch in more languages</b></div><div class="pxrr pxwlr">${o.map(l=>`<button class="pxwlt pxwlp" data-pxwl="${l}" aria-label="Watch in ${l}"><span class="im" style="background-image:url(assets/r/lang/nzind_${l.toLowerCase()}.jpg)"></span></button>`).join("")}</div></section>`;
  return `<section class="pxrl pxwl" aria-label="Watch in more languages"><div class="pxrh"><b>Watch in more languages</b></div><div class="pxrr pxwlr">${o.map(l=>`<button class="pxwlt" data-pxwl="${l}" aria-label="Watch in ${l}"><span class="im" style="background-image:url(${art});background-position:${t.focus||"center"}">${LS==="live"?'<span class="lv"><i></i>LIVE</span>':""}<b>${esc(TT[l]||t.name)}</b></span><span class="nm">${NATIVE[l]&&NATIVE[l]!==l?`${NATIVE[l]} · ${l}`:l}${l===L[0]?" · Original":""}</span></button>`).join("")}</div></section>`};
 document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxwl]");if(!b)return;e.stopPropagation();LIVE_LANG[S.id]=b.dataset.pxwl;const bd=document.querySelector("#screen #body");if(bd)bd.innerHTML=bodyHTML(S.id,T[S.id]);if(window.__pxWLtop)window.__pxWLtop(true);toast("Commentary in "+b.dataset.pxwl)},true);
 })();
