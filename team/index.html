@@ -6199,6 +6199,26 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen.pxpart .rx-poll.two .rx-opt .pxpat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.75))}
 #scaler #screen.pxpart .pxpollc .ic.pxpaic{width:44px!important;height:44px!important;border-radius:10px!important;background-size:cover!important;background-position:center!important}
 #scaler #screen.pxpart .pxpollc .ic.pxpaic svg{display:none}
+
+/* Round 194: four-option polls as a 2x2 grid */
+#scaler #screen.pxq4 .rx-poll:not(.vsp) .ops{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+#scaler #screen.pxq4 .rx-poll:not(.vsp) .rx-opt{margin:0!important;height:auto!important;min-height:52px;padding:10px 12px!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+#scaler #screen.pxq4 .rx-poll:not(.vsp) .rx-opt>span:not(.pxpat){font-size:13.5px;line-height:1.3}
+#scaler #screen.pxq4 .rx-poll:not(.vsp) .rx-opt>em{position:relative;margin:0;font-size:13px}
+#scaler #screen.pxq4 .rx-poll:not(.vsp) .rx-opt::before{transform-origin:left center}
+/* with artwork: picture tiles */
+#scaler #screen.pxq4.pxpart .rx-poll:not(.vsp) .rx-opt{min-height:104px;height:104px!important;justify-content:flex-end!important;align-items:flex-start!important;padding:10px 10px 9px!important}
+#scaler #screen.pxq4 .rx-poll:not(.vsp) .rx-opt>em{margin-left:0!important;order:2}
+#scaler #screen.pxq4 .rx-poll:not(.vsp) .rx-opt>span:not(.pxpat){flex:none!important}
+#scaler #screen.pxq4.pxpart .rx-poll:not(.vsp) .rx-opt .pxpat{position:absolute;inset:0;width:auto;height:auto;border-radius:0;z-index:0}
+#scaler #screen.pxq4.pxpart .rx-poll:not(.vsp) .rx-opt .pxpat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 20%,rgba(0,0,0,.8))}
+#scaler #screen.pxq4.pxpart .rx-poll:not(.vsp) .rx-opt::before{z-index:1;background:rgba(255,255,255,.18)}
+#scaler #screen.pxq4.pxpart .rx-poll:not(.vsp) .rx-opt>span:not(.pxpat),#scaler #screen.pxq4.pxpart .rx-poll:not(.vsp) .rx-opt>em{z-index:2;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+#scaler #screen.pxq4.pxpart .rx-poll:not(.vsp) .rx-opt>i.rd{z-index:2}
+
+#scaler #screen.pxq4 .rx-poll:not(.vsp) .rx-opt>i.rd{position:absolute!important;top:8px;right:8px;margin:0!important}
+
+#scaler #screen.pxq4 .rx-poll:not(.vsp):not(.voted):not(.closed) .rx-opt>em{display:none!important}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -6381,7 +6401,8 @@ function revealVote(box,btn,ev){const P=pollsOf(T[S.id]);const pi=+box.dataset.p
  if(PFX===2&&ev){const r=btn.getBoundingClientRect(),k=r.width/btn.offsetWidth||1;const rp=document.createElement("span");rp.className="rip";rp.style.left=((ev.clientX-r.left)/k)+"px";rp.style.top=((ev.clientY-r.top)/k)+"px";btn.appendChild(rp);setTimeout(()=>rp.remove(),700)}
  if(PFX===3){const sp=document.createElement("div");sp.className="spot";sp.innerHTML=`<b>${p.f[i]}%</b><span>${p.f[i]===Math.max(...p.f)?"Most viewers agree with you":"picked the same as you"}</span>`;box.appendChild(sp);setTimeout(()=>sp.classList.add("go"),1300);setTimeout(()=>sp.remove(),1700)}
  if(PFX===4){const names=["riya.k","arjun_k"];const c=document.createElement("span");c.className="crowd";c.innerHTML=names.map(n=>lav(n)).join("")+lav(myName()||"You","you");btn.insertBefore(c,btn.querySelector("em"))}}
-function pollsOf(t){if(t&&t.c!=="live"&&/^soon/.test(S.sub||"")&&[1,11].includes(S.o)){const r=fmt((t.room||1200)*6);
+function pollsOf(t){const P0=pollsOf0(t);return typeof window.__pxPQ==="function"?window.__pxPQ(P0):P0}
+function pollsOf0(t){if(t&&t.c!=="live"&&/^soon/.test(S.sub||"")&&[1,11].includes(S.o)){const r=fmt((t.room||1200)*6);
  return [{q:"Which language will you watch it in?",o:["Hindi","Tamil","Telugu"],f:[52,26,22],v:r+" votes",st:"open",left:"Until release"},
   {q:"First day, first show?",o:["Yes, on day one","This weekend","When reviews are in"],f:[48,33,19],v:fmt((t.room||1200)*3)+" votes",st:"open",left:"Until release"},
   {q:"What are you most excited for?",o:["The cast","The visuals","The music"],f:[41,37,22],v:"9.8K votes",st:"open",left:"3 days left"}]}
@@ -8174,6 +8195,30 @@ window.addEventListener("click",e=>{const b=e.target.closest("[data-pxps]");if(!
  if(![1,11].includes(S.o)){const o=document.querySelector('#opts [data-o="1"]');o&&o.click()}
  document.querySelectorAll("#screen .pxpab,#screen .pxpat").forEach(x=>x.remove());document.querySelectorAll("#screen [data-pxart]").forEach(x=>{delete x.dataset.pxart;x.style&&x.classList.contains("pxpaic")&&(x.style.backgroundImage="",x.classList.remove("pxpaic"))});
  if(typeof setView==="function"&&S.view!=="discuss"&&T[S.id].c!=="live")setView("discuss");deco()},true);
+})();
+</script>
+<script>
+/* ===== Round 194: poll variant with four options per poll ===== */
+(()=>{
+let PQ="3";
+const ADD={"Best part so far?":["The battle scenes"],"How was the ending?":["Confusing"],"Biggest hit of the year?":["Too early to say"],"Did the trailer sell it for you?":["Haven't seen it"],
+ "Which language will you watch it in?":["English"],"First day, first show?":["Not sure yet"],"What are you most excited for?":["The story"],
+ "Will Jatayu stop Ravana's chariot?":["Hanuman steps in"],"Who wins tonight?":["Tie","No result"],"Who wins today?":["Tie","No result"],"Who wins?":["Draw","No contest"],
+ "Runs in the next over?":null,"Who scores next?":["Own goal"],"How does it end?":["Doctor stoppage"],"Player of the match?":["Travis Head"]};
+const RUNS={o:["0–3","4–7","8–11","12+"],f:[22,38,27,13]};
+function four(p){if(!p||!p.o||p.o.length>=4||p.o.length===2&&!ADD[p.q])return p;const q={...p};
+ if(p.q==="Runs in the next over?")return {...q,o:RUNS.o,f:RUNS.f};
+ const ad=ADD[p.q]||["Something else"];const o=[...p.o,...ad].slice(0,4);while(o.length<4)o.push("Something else");
+ const extra=o.length-p.o.length,ex=extra===2?[9,5]:[8];const left=100-ex.reduce((a,b)=>a+b,0);
+ const f=p.f.map(x=>Math.round(x*left/100));f[0]+=left-f.reduce((a,b)=>a+b,0);return {...q,o,f:[...f,...ex]}}
+window.__pxPQ=P=>PQ==="4"&&[1,11].includes(S.o)?P.map(four):P;
+function mark(){const scr=document.querySelector("#screen");scr&&scr.classList.toggle("pxq4",PQ==="4")}
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);mark();return r};
+const row=document.querySelector('#pxPs')?.closest(".srow")||document.querySelector('#pxPo')?.closest(".srow");
+if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Poll options<small>Three answers, or four in a 2×2 grid</small></span><div class="seg sm" role="group" aria-label="Poll options" id="pxPq"><button data-pxpq="3" aria-pressed="true">3 options</button><button data-pxpq="4" aria-pressed="false">4 options</button></div></div>`);
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxpq]");if(!b)return;PQ=b.dataset.pxpq;document.querySelectorAll("[data-pxpq]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ if(![1,11].includes(S.o)){const o=document.querySelector('#opts [data-o="1"]');o&&o.click()}
+ const t=T[S.id];if(t&&t.c!=="live"&&typeof setView==="function"&&S.view!=="discuss"){setView("discuss")}render();mark()},true);
 })();
 </script>
 </body></html>
