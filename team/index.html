@@ -6200,25 +6200,9 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen.pxpart .pxpollc .ic.pxpaic{width:44px!important;height:44px!important;border-radius:10px!important;background-size:cover!important;background-position:center!important}
 #scaler #screen.pxpart .pxpollc .ic.pxpaic svg{display:none}
 
-/* Round 194: four-option polls as a 2x2 grid */
-#scaler #screen.pxq4 .rx-poll:not(.vsp) .ops{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
-#scaler #screen.pxq4 .rx-poll:not(.vsp) .rx-opt{margin:0!important;height:auto!important;min-height:52px;padding:10px 12px!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
-#scaler #screen.pxq4 .rx-poll:not(.vsp) .rx-opt>span:not(.pxpat){font-size:13.5px;line-height:1.3}
-#scaler #screen.pxq4 .rx-poll:not(.vsp) .rx-opt>em{position:relative;margin:0;font-size:13px}
-#scaler #screen.pxq4 .rx-poll:not(.vsp) .rx-opt::before{transform-origin:left center}
-/* with artwork: picture tiles */
-#scaler #screen.pxq4.pxpart .rx-poll:not(.vsp) .rx-opt{min-height:104px;height:104px!important;justify-content:flex-end!important;align-items:flex-start!important;padding:10px 10px 9px!important}
-#scaler #screen.pxq4 .rx-poll:not(.vsp) .rx-opt>em{margin-left:0!important;order:2}
-#scaler #screen.pxq4 .rx-poll:not(.vsp) .rx-opt>span:not(.pxpat){flex:none!important}
-#scaler #screen.pxq4.pxpart .rx-poll:not(.vsp) .rx-opt .pxpat{position:absolute;inset:0;width:auto;height:auto;border-radius:0;z-index:0}
-#scaler #screen.pxq4.pxpart .rx-poll:not(.vsp) .rx-opt .pxpat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 20%,rgba(0,0,0,.8))}
-#scaler #screen.pxq4.pxpart .rx-poll:not(.vsp) .rx-opt::before{z-index:1;background:rgba(255,255,255,.18)}
-#scaler #screen.pxq4.pxpart .rx-poll:not(.vsp) .rx-opt>span:not(.pxpat),#scaler #screen.pxq4.pxpart .rx-poll:not(.vsp) .rx-opt>em{z-index:2;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
-#scaler #screen.pxq4.pxpart .rx-poll:not(.vsp) .rx-opt>i.rd{z-index:2}
+/* Round 194: four-option polls keep the same stacked list as three */
 
-#scaler #screen.pxq4 .rx-poll:not(.vsp) .rx-opt>i.rd{position:absolute!important;top:8px;right:8px;margin:0!important}
 
-#scaler #screen.pxq4 .rx-poll:not(.vsp):not(.voted):not(.closed) .rx-opt>em{display:none!important}
 
 #scaler #screen #pg>.pxwltop{margin:18px 0 6px}
 
@@ -8225,7 +8209,7 @@ window.__pxPQ=P=>PQ==="4"&&[1,11].includes(S.o)?P.map(four):P;
 function mark(){const scr=document.querySelector("#screen");scr&&scr.classList.toggle("pxq4",PQ==="4")}
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);mark();return r};
 const row=document.querySelector('#pxPs')?.closest(".srow")||document.querySelector('#pxPo')?.closest(".srow");
-if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Poll options<small>Three answers, or four in a 2×2 grid</small></span><div class="seg sm" role="group" aria-label="Poll options" id="pxPq"><button data-pxpq="3" aria-pressed="true">3 options</button><button data-pxpq="4" aria-pressed="false">4 options</button></div></div>`);
+if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Poll options<small>Three answers, or four</small></span><div class="seg sm" role="group" aria-label="Poll options" id="pxPq"><button data-pxpq="3" aria-pressed="true">3 options</button><button data-pxpq="4" aria-pressed="false">4 options</button></div></div>`);
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxpq]");if(!b)return;PQ=b.dataset.pxpq;document.querySelectorAll("[data-pxpq]").forEach(x=>x.setAttribute("aria-pressed",x===b));
  if(![1,11].includes(S.o)){const o=document.querySelector('#opts [data-o="1"]');o&&o.click()}
  const t=T[S.id];if(t&&t.c!=="live"&&typeof setView==="function"&&S.view!=="discuss"){setView("discuss")}render();mark()},true);
