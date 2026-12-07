@@ -8020,7 +8020,7 @@ function tvRails(){if(TM!=="eps"||!AMB())return;const t=T[S.id];if(!t||t.c!=="tv
 function liked(){if(TG!=="liked"||!AMB())return;const t=T[S.id];if(!t||t.c==="live")return;const r=document.querySelector("#screen #pg .pfr");if(!r||r.dataset.pxlk)return;
  const pct=t.likes?Math.round(t.likes*100/(t.likes+(t.dislikes||0))):(()=>{let h=0;for(const c of S.id)h=(h*31+c.charCodeAt(0))>>>0;return 80+h%17})();
  r.dataset.pxlk="1";
- if(/^soon/.test(S.sub||"")){let h=0;for(const c of S.id)h=(h*31+c.charCodeAt(0))>>>0;const n=(2+h%40/10).toFixed(1);r.innerHTML=`<span class="pxt pxlkt pxhyp"><img src="assets/v_hyped.png" alt=""><b>${n}L+</b>&nbsp;are excited to watch</span>`;return}
+ if(/^soon/.test(S.sub||"")){let h=0;for(const c of S.id)h=(h*31+c.charCodeAt(0))>>>0;const n=(2+h%40/10).toFixed(1);r.innerHTML=`<span class="pxt pxlkt pxhyp"><img src="assets/rx/excited.png" alt=""><b>${n}L+</b>&nbsp;are excited to watch</span>`;return}
  r.innerHTML=`<span class="pxt pxlkt"><img src="assets/x3d/thumbsup.png" alt=""><b>${pct}%</b>&nbsp;liked watching this</span>`}
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);tvRails();liked();return r};
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;tvRails();liked()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});setTimeout(()=>{tvRails();liked()},0);
