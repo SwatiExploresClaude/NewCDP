@@ -6159,6 +6159,16 @@ details.xp[open]>summary{margin-bottom:12px}
 
 /* cast page grid: posters only, no title or subtitle */
 #scaler #screen .pxperson .pxppg .pxrp>b,#scaler #screen .pxperson .pxppg .pxrp>small{display:none!important}
+
+/* Round 188: browse by genre */
+#scaler #screen .pxgp .pxgph{margin-bottom:2px}
+#scaler #screen .pxgp .pxgps{margin:0 0 12px;font-size:13px;color:rgba(255,255,255,.55)}
+#scaler #screen .pxgpp{display:flex;gap:8px;overflow-x:auto;padding:0 24px 14px 0;margin-right:-24px;scrollbar-width:none}
+#scaler #screen .pxgpp::-webkit-scrollbar{display:none}
+#scaler #screen .pxgpp button{flex:none;height:36px;padding:0 16px;border-radius:18px;font-size:14px;font-weight:500;color:rgba(255,255,255,.85);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:background .2s,color .2s,box-shadow .2s}
+#scaler #screen .pxgpp button[aria-selected="true"]{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85)}
+#scaler #screen .pxgpx{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:48px;margin:16px 0 0;border-radius:14px;font-size:15px;font-weight:500;color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+#scaler #screen .pxgpx svg{width:16px;height:16px}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -8070,6 +8080,37 @@ window.addEventListener("click",e=>{
  const r=e.target.closest("#screen [data-pxlvs]");if(r){e.stopImmediatePropagation();const l=r.dataset.pxlvs;LIVE_LANG[S.id]=l;
   document.querySelectorAll("#pxlvs [data-pxlvs]").forEach(x=>{const on=x===r;x.setAttribute("aria-pressed",on);x.querySelector("svg")?.remove();if(on)x.insertAdjacentHTML("beforeend",CK)});
   chip();const bd=document.querySelector("#screen #body");if(bd)bd.innerHTML=bodyHTML(S.id,T[S.id]);setTimeout(()=>{shut();toast("Commentary in "+l)},220)}},true);
+})();
+</script>
+<script>
+/* ===== Round 188: More like this — browse by genre (pills + rail), option ===== */
+(()=>{
+const AMB=()=>[1,11].includes(S.o);
+let GP="off";const SEL={};
+const X=[["Interstellar","2014","Sci-fi, Drama","interstellar",92],["Arrival","2016","Sci-fi, Drama","arrival",88],["Blade Runner 2049","2017","Sci-fi, Thriller","br2049",86],["Avatar: The Way of Water","2022","Sci-fi, Action","avatar2",81],["Mad Max: Fury Road","2015","Action, Thriller","madmax",90],["Kalki 2898 AD","2024","Sci-fi, Mythology, Action","kalki",84],["Chernobyl","2019","Drama, History","chernobyl",95],["Severance","2022","Thriller, Sci-fi","severance",91],["Game of Thrones","2011","Fantasy, Drama","got",89],["House of the Dragon","2022","Fantasy, Drama","hotd",83],["Mirzapur","2018","Crime, Thriller","mirzapur",87]];
+const gs=v=>String(v||"").split(/,\s*/).filter(Boolean);
+const BASE=["Action","Drama","Sci-fi","Comedy","Thriller","Fantasy","Crime"];
+const pills=t=>[...new Set([...gs(t.meta[3]),...BASE])].slice(0,8);
+const ON=t=>GP==="on"&&AMB()&&t&&t.c!=="live"&&t.tabs[S.tab]==="Discover";
+function items(g){const own=[...ORDER.movie,...ORDER.tv].filter(k=>T[k]&&k!==S.id&&gs(T[k].meta[3]).includes(g)).map(k=>{const x=T[k];return `<button class="pxp pxrp" data-go="${k}" aria-label="${esc(x.name)}"><span class="im" style="background-image:url(${x.portrait||x.art})"></span><b>${esc(x.name)}</b><small>${esc(x.meta[0])} · ${esc(gs(x.meta[3])[0]||"")}</small></button>`});
+ const ext=X.filter(x=>gs(x[2]).includes(g)).map(x=>`<div class="pxp pxrp pxnot" aria-label="${esc(x[0])}"><span class="im" style="background-image:url(assets/r/poster_${x[3]}.jpg)"><span class="pxlk"><b>${x[4]}%</b> liked this</span></span><b>${esc(x[0])}</b><small>${x[1]} · ${esc(gs(x[2])[0])}</small></div>`);
+ return own.concat(ext).join("")}
+function inner(t){const P=pills(t),g=SEL[S.id]&&P.includes(SEL[S.id])?SEL[S.id]:P[0];
+ return `<div class="pxrh pxgph"><b>Browse by genre</b></div><p class="pxgps">Find more ${t.c==="tv"?"shows":"movies"} you'll love</p>
+ <div class="pxgpp" role="tablist" aria-label="Genres">${P.map(x=>`<button type="button" role="tab" data-pxgp="${esc(x)}" aria-selected="${x===g}">${esc(x)}</button>`).join("")}</div>
+ <div class="pxrr pxgpr">${items(g)}</div>
+ <button type="button" class="pxgpx" data-pxgpx="${esc(g)}">Explore all ${esc(g)} ${t.c==="tv"?"shows":"titles"}<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>`}
+const _body=window.bodyHTML;
+window.bodyHTML=function(id,t,one){const h=_body(id,t,one);if(!ON(t))return h;const d=document.createElement("div");d.innerHTML=h;const rs=d.querySelector(".pxrails");if(!rs)return h;
+ const sec=`<section class="pxrl pxgp">${inner(t)}</section>`;const first=rs.querySelector(":scope>.pxrl");if(first)first.insertAdjacentHTML("afterend",sec);else rs.insertAdjacentHTML("afterbegin",sec);return d.innerHTML};
+const row=document.querySelector('#pxMlt')?.closest(".srow");
+if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Genre pills<small>A rail you can filter by genre, in More like this</small></span><div class="seg sm" role="group" aria-label="Genre pills" id="pxGp"><button data-pxgpo="off" aria-pressed="true">Off</button><button data-pxgpo="on" aria-pressed="false">On</button></div></div>`);
+window.addEventListener("click",e=>{
+ const o=e.target.closest("[data-pxgpo]");if(o){GP=o.dataset.pxgpo;document.querySelectorAll("[data-pxgpo]").forEach(x=>x.setAttribute("aria-pressed",x===o));
+  if(!AMB()){const b=document.querySelector('#opts [data-o="1"]');b&&b.click()}const t=T[S.id];if(!t||t.c==="live"){const c=document.querySelector('#cases [data-c="movie"]');if(c){c.click();return}}
+  const i=T[S.id].tabs.indexOf("Discover");if(i>=0)S.tab=i;render();if(GP==="on")setTimeout(()=>document.querySelector("#screen .pxgp")?.scrollIntoView({block:"start",behavior:"smooth"}),150);return}
+ const g=e.target.closest("#screen [data-pxgp]");if(g){e.stopImmediatePropagation();SEL[S.id]=g.dataset.pxgp;const sec=g.closest(".pxgp"),sl=sec.querySelector(".pxgpp").scrollLeft;sec.innerHTML=inner(T[S.id]);const pp=sec.querySelector(".pxgpp");pp.scrollLeft=sl;const on=pp.querySelector("[aria-selected=true]");if(on){const a=on.offsetLeft-pp.offsetLeft,w=on.offsetWidth;if(a<pp.scrollLeft||a+w>pp.scrollLeft+pp.clientWidth-24)pp.scrollTo({left:Math.max(0,a-40),behavior:"smooth"})}return}
+ const x=e.target.closest("#screen [data-pxgpx]");if(x){e.stopImmediatePropagation();toast("Showing all "+x.dataset.pxgpx+" titles")}},true);
 })();
 </script>
 </body></html>
