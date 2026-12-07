@@ -6219,6 +6219,14 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen.pxq4 .rx-poll:not(.vsp) .rx-opt>i.rd{position:absolute!important;top:8px;right:8px;margin:0!important}
 
 #scaler #screen.pxq4 .rx-poll:not(.vsp):not(.voted):not(.closed) .rx-opt>em{display:none!important}
+
+#scaler #screen #pg>.pxwltop{margin:18px 0 6px}
+
+#scaler #screen .pxgpg>.pxgpp{padding-top:2px}
+#scaler #screen .pxgpg>.pxgpx{margin-top:16px}
+
+#scaler #screen #pg>.pxwltop .pxrh{padding:0 18px!important}
+#scaler #screen #pg>.pxwltop .pxrr{padding:0 18px!important;margin:0!important;scroll-padding-left:18px}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -8068,13 +8076,13 @@ new MutationObserver(()=>{if(openKey&&!document.querySelector("#screen .pxctip")
 /* ===== Round 176/179: live — "Watch in more languages" rail inside More like this ===== */
 (()=>{
 const {CLANG,NATIVE,LIVE_LANG}=window.__CL;
-window.__pxWL=function(){if(window.__pxLVL==="meta")return "";const L=CLANG[S.id]||["English","Hindi"],cur=LIVE_LANG[S.id]||L[0];const o=L.filter(l=>l!==cur);if(!o.length)return "";
+window.__pxWL=function(raw){if(!raw&&window.__pxLVL!=="rail")return "";const L=CLANG[S.id]||["English","Hindi"],cur=LIVE_LANG[S.id]||L[0];const o=L.filter(l=>l!==cur);if(!o.length)return "";
  const TT={final:{Hindi:"भारत बनाम ऑस्ट्रेलिया",English:"India vs Australia",Tamil:"இந்தியா vs ஆஸ்திரேலியா",Telugu:"భారత్ vs ఆస్ట్రేలియా",Kannada:"ಭಾರತ vs ಆಸ್ಟ್ರೇಲಿಯಾ",Bengali:"ভারত বনাম অস্ট্রেলিয়া",Marathi:"भारत विरुद्ध ऑस्ट्रेलिया"},
   derby:{English:"Real Madrid vs Man City",Hindi:"रियल मैड्रिड बनाम मैन सिटी",Bengali:"রিয়াল মাদ্রিদ বনাম ম্যান সিটি",Malayalam:"റയൽ മാഡ്രിഡ് vs മാൻ സിറ്റി"},
   ufc:{English:"Pereira vs Hill",Hindi:"परेरा बनाम हिल"}}[S.id]||{};
  const t=T[S.id],art=t.art;
  return `<section class="pxrl pxwl" aria-label="Watch in more languages"><div class="pxrh"><b>Watch in more languages</b></div><div class="pxrr pxwlr">${o.map(l=>`<button class="pxwlt" data-pxwl="${l}" aria-label="Watch in ${l}"><span class="im" style="background-image:url(${art});background-position:${t.focus||"center"}">${LS==="live"?'<span class="lv"><i></i>LIVE</span>':""}<b>${esc(TT[l]||t.name)}</b></span><span class="nm">${NATIVE[l]&&NATIVE[l]!==l?`${NATIVE[l]} · ${l}`:l}${l===L[0]?" · Original":""}</span></button>`).join("")}</div></section>`};
-document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxwl]");if(!b)return;e.stopPropagation();LIVE_LANG[S.id]=b.dataset.pxwl;const bd=document.querySelector("#screen #body");if(bd)bd.innerHTML=bodyHTML(S.id,T[S.id]);toast("Commentary in "+b.dataset.pxwl)},true);
+document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxwl]");if(!b)return;e.stopPropagation();LIVE_LANG[S.id]=b.dataset.pxwl;const bd=document.querySelector("#screen #body");if(bd)bd.innerHTML=bodyHTML(S.id,T[S.id]);if(window.__pxWLtop)window.__pxWLtop(true);toast("Commentary in "+b.dataset.pxwl)},true);
 })();
 </script>
 <script>
@@ -8128,7 +8136,7 @@ function shut(){const el=document.querySelector("#pxlvs");if(!el)return;el.class
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);chip();return r};
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;chip()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});setTimeout(chip,0);
 const row=document.querySelector('#pxTg')?.closest(".srow");
-if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Live languages<small>A rail in More like this, or in the details line</small></span><div class="seg sm" role="group" aria-label="Live languages" id="pxLvl"><button data-pxlvo="rail" aria-pressed="true">Rail</button><button data-pxlvo="meta" aria-pressed="false">Details line</button></div></div>`);
+if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Live languages<small>A rail in More like this, above the tabs, or in the details line</small></span><div class="seg sm" role="group" aria-label="Live languages" id="pxLvl"><button data-pxlvo="rail" aria-pressed="true">Rail</button><button data-pxlvo="top" aria-pressed="false">Above tabs</button><button data-pxlvo="meta" aria-pressed="false">Details line</button></div></div>`);
 window.addEventListener("click",e=>{
  const o=e.target.closest("[data-pxlvo]");if(o){window.__pxLVL=o.dataset.pxlvo;document.querySelectorAll("[data-pxlvo]").forEach(x=>x.setAttribute("aria-pressed",x===o));
   if(!AMB()){const b=document.querySelector('#opts [data-o="1"]');b&&b.click()}if(!(T[S.id]&&T[S.id].c==="live")){const c=document.querySelector('#cases [data-c="live"]');if(c){c.click();return}}render();return}
@@ -8147,26 +8155,28 @@ let GP="off";const SEL={};
 const X=[["Interstellar","2014","Sci-fi, Drama","interstellar",92],["Arrival","2016","Sci-fi, Drama","arrival",88],["Blade Runner 2049","2017","Sci-fi, Thriller","br2049",86],["Avatar: The Way of Water","2022","Sci-fi, Action","avatar2",81],["Mad Max: Fury Road","2015","Action, Thriller","madmax",90],["Kalki 2898 AD","2024","Sci-fi, Mythology, Action","kalki",84],["Chernobyl","2019","Drama, History","chernobyl",95],["Severance","2022","Thriller, Sci-fi","severance",91],["Game of Thrones","2011","Fantasy, Drama","got",89],["House of the Dragon","2022","Fantasy, Drama","hotd",83],["Mirzapur","2018","Crime, Thriller","mirzapur",87]];
 const gs=v=>String(v||"").split(/,\s*/).filter(Boolean);
 const BASE=["Action","Drama","Sci-fi","Comedy","Thriller","Fantasy","Crime"];
-const pills=t=>[...new Set([...gs(t.meta[3]),...BASE])].slice(0,8);
+const pills=t=>["All",...new Set([...gs(t.meta[3]),...BASE])].slice(0,9);
 const ON=t=>GP==="on"&&AMB()&&t&&t.c!=="live"&&t.tabs[S.tab]==="Discover";
 function items(g){const own=[...ORDER.movie,...ORDER.tv].filter(k=>T[k]&&k!==S.id&&gs(T[k].meta[3]).includes(g)).map(k=>{const x=T[k];return `<button class="pxp pxrp" data-go="${k}" aria-label="${esc(x.name)}"><span class="im" style="background-image:url(${x.portrait||x.art})"></span><b>${esc(x.name)}</b><small>${esc(x.meta[0])} · ${esc(gs(x.meta[3])[0]||"")}</small></button>`});
  const ext=X.filter(x=>gs(x[2]).includes(g)).map(x=>`<div class="pxp pxrp pxnot" aria-label="${esc(x[0])}"><span class="im" style="background-image:url(assets/r/poster_${x[3]}.jpg)"><span class="pxlk"><b>${x[4]}%</b> liked this</span></span><b>${esc(x[0])}</b><small>${x[1]} · ${esc(gs(x[2])[0])}</small></div>`);
  return own.concat(ext).join("")}
-function inner(t){const P=pills(t),g=SEL[S.id]&&P.includes(SEL[S.id])?SEL[S.id]:P[0];
- return `<div class="pxrh pxgph"><b>Browse by genre</b></div><p class="pxgps">Find more ${t.c==="tv"?"shows":"movies"} you'll love</p>
- <div class="pxgpp" role="tablist" aria-label="Genres">${P.map(x=>`<button type="button" role="tab" data-pxgp="${esc(x)}" aria-selected="${x===g}">${esc(x)}</button>`).join("")}</div>
- <div class="pxrr pxgpr">${items(g)}</div>
- <button type="button" class="pxgpx" data-pxgpx="${esc(g)}">Explore all ${esc(g)} ${t.c==="tv"?"shows":"titles"}<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>`}
+const cur=t=>{const P=pills(t);return SEL[S.id]&&P.includes(SEL[S.id])?SEL[S.id]:"All"};
+const pillsHTML=t=>{const g=cur(t);return `<div class="pxgpp" role="tablist" aria-label="Genres">${pills(t).map(x=>`<button type="button" role="tab" data-pxgp="${esc(x)}" aria-selected="${x===g}">${esc(x)}</button>`).join("")}</div>`};
+const moreBtn=(t,g)=>g==="All"?"":`<button type="button" class="pxgpx" data-pxgpx="${esc(g)}">Explore all ${esc(g)} ${t.c==="tv"?"shows":"titles"}<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>`;
+let ALLGRID="";
+function apply(sec,t){const g=cur(t);const rr=sec.querySelector(":scope>.pxrr");if(!rr)return;if(!sec.dataset.all)sec.dataset.all="1";
+ rr.innerHTML=g==="All"?ALLGRID:items(g);sec.querySelector(":scope>.pxgpx")?.remove();rr.insertAdjacentHTML("afterend",moreBtn(t,g))}
 const _body=window.bodyHTML;
 window.bodyHTML=function(id,t,one){const h=_body(id,t,one);if(!ON(t))return h;const d=document.createElement("div");d.innerHTML=h;const rs=d.querySelector(".pxrails");if(!rs)return h;
- const sec=`<section class="pxrl pxgp">${inner(t)}</section>`;const first=rs.querySelector(":scope>.pxrl");if(first)first.insertAdjacentHTML("afterend",sec);else rs.insertAdjacentHTML("afterbegin",sec);return d.innerHTML};
+ const sec=rs.querySelector(":scope>.pxrl.pxhg")||rs.querySelector(":scope>.pxrl");if(!sec)return h;const rr=sec.querySelector(":scope>.pxrr");if(!rr)return h;
+ ALLGRID=rr.innerHTML;sec.classList.add("pxgpg");rr.insertAdjacentHTML("beforebegin",pillsHTML(t));apply(sec,t);return d.innerHTML};
 const row=document.querySelector('#pxMlt')?.closest(".srow");
-if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Genre pills<small>A rail you can filter by genre, in More like this</small></span><div class="seg sm" role="group" aria-label="Genre pills" id="pxGp"><button data-pxgpo="off" aria-pressed="true">Off</button><button data-pxgpo="on" aria-pressed="false">On</button></div></div>`);
+if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Genre pills<small>Genre pills that filter the More like this grid</small></span><div class="seg sm" role="group" aria-label="Genre pills" id="pxGp"><button data-pxgpo="off" aria-pressed="true">Off</button><button data-pxgpo="on" aria-pressed="false">On</button></div></div>`);
 window.addEventListener("click",e=>{
  const o=e.target.closest("[data-pxgpo]");if(o){GP=o.dataset.pxgpo;document.querySelectorAll("[data-pxgpo]").forEach(x=>x.setAttribute("aria-pressed",x===o));
   if(!AMB()){const b=document.querySelector('#opts [data-o="1"]');b&&b.click()}const t=T[S.id];if(!t||t.c==="live"){const c=document.querySelector('#cases [data-c="movie"]');if(c){c.click();return}}
-  const i=T[S.id].tabs.indexOf("Discover");if(i>=0)S.tab=i;render();if(GP==="on")setTimeout(()=>document.querySelector("#screen .pxgp")?.scrollIntoView({block:"start",behavior:"smooth"}),150);return}
- const g=e.target.closest("#screen [data-pxgp]");if(g){e.stopImmediatePropagation();SEL[S.id]=g.dataset.pxgp;const sec=g.closest(".pxgp"),sl=sec.querySelector(".pxgpp").scrollLeft;sec.innerHTML=inner(T[S.id]);const pp=sec.querySelector(".pxgpp");pp.scrollLeft=sl;const on=pp.querySelector("[aria-selected=true]");if(on){const a=on.offsetLeft-pp.offsetLeft,w=on.offsetWidth;if(a<pp.scrollLeft||a+w>pp.scrollLeft+pp.clientWidth-24)pp.scrollTo({left:Math.max(0,a-40),behavior:"smooth"})}return}
+  const i=T[S.id].tabs.indexOf("Discover");if(i>=0)S.tab=i;render();if(GP==="on")setTimeout(()=>document.querySelector("#screen .pxgpg")?.scrollIntoView({block:"start",behavior:"smooth"}),150);return}
+ const g=e.target.closest("#screen [data-pxgp]");if(g){e.stopImmediatePropagation();SEL[S.id]=g.dataset.pxgp;const sec=g.closest(".pxgpg"),pp=sec.querySelector(".pxgpp");pp.querySelectorAll("[data-pxgp]").forEach(x=>x.setAttribute("aria-selected",x===g));apply(sec,T[S.id]);const on=pp.querySelector("[aria-selected=true]");if(on){const a=on.offsetLeft-pp.offsetLeft,w=on.offsetWidth;if(a<pp.scrollLeft||a+w>pp.scrollLeft+pp.clientWidth-24)pp.scrollTo({left:Math.max(0,a-40),behavior:"smooth"})}return}
  const x=e.target.closest("#screen [data-pxgpx]");if(x){e.stopImmediatePropagation();toast("Showing all "+x.dataset.pxgpx+" titles")}},true);
 })();
 </script>
@@ -8219,6 +8229,20 @@ if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Poll options<s
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxpq]");if(!b)return;PQ=b.dataset.pxpq;document.querySelectorAll("[data-pxpq]").forEach(x=>x.setAttribute("aria-pressed",x===b));
  if(![1,11].includes(S.o)){const o=document.querySelector('#opts [data-o="1"]');o&&o.click()}
  const t=T[S.id];if(t&&t.c!=="live"&&typeof setView==="function"&&S.view!=="discuss"){setView("discuss")}render();mark()},true);
+})();
+</script>
+<script>
+/* ===== Round 195: live — language rail above the tabs (variant) ===== */
+(()=>{
+const AMB=()=>[1,11].includes(S.o);
+const ON=()=>AMB()&&window.__pxLVL==="top"&&T[S.id]&&T[S.id].c==="live"&&LS!=="end";
+window.__pxWLtop=function(force){const pg=document.querySelector("#screen #pg");if(!pg)return;const ex=pg.querySelector(":scope>.pxwltop");
+ if(!ON()){ex&&ex.remove();return}const h=window.__pxWL?window.__pxWL(true):"";const sig=(LIVE_LANG_SIG());if(ex&&ex.dataset.sig===sig&&!force)return;
+ const html=`<div class="pxrails pxwltop" data-sig="${sig}">${h}</div>`;
+ if(ex){ex.outerHTML=html;return}const tabs=pg.querySelector(":scope>.tabs");if(tabs)tabs.insertAdjacentHTML("beforebegin",html)};
+function LIVE_LANG_SIG(){const L=(window.__CL&&window.__CL.LIVE_LANG)||{};return S.id+"|"+(L[S.id]||"")+"|"+LS}
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);window.__pxWLtop();return r};
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;window.__pxWLtop()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
 })();
 </script>
 </body></html>
