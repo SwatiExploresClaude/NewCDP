@@ -8165,7 +8165,8 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-pxdv]"))setTime
 (()=>{
 let allowT=0;
 window.addEventListener("click",e=>{if(e.target.closest("#screen [data-pxwr],#screen [data-pxnr]"))allowT=Date.now()},true);
-const _o=window.openRev;window.openRev=function(){if(Date.now()-Math.max(allowT,window.__pxRevOK||0)>2000)return;return _o.apply(this,arguments)};
+window.__pxRS=window.__pxRS||"sheet";
+const _o=window.openRev;window.openRev=function(){if(window.__pxRS!=="sheet"&&Date.now()-Math.max(allowT,window.__pxRevOK||0)>2000)return;return _o.apply(this,arguments)};
 const FREE=new Set(["tmkoc","panchayat","twelfth","rrr","farzi","jawan"]);
 const pct=k=>{let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))>>>0;return 78+h%19};
 function tag(){document.querySelectorAll("#screen #body .pxrails [data-go]").forEach(b=>{const im=b.querySelector(".im");if(!im)return;
@@ -8862,6 +8863,14 @@ let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;d
 const row=document.querySelector('#pxTg')?.closest(".srow");
 if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Rating info icon<small>Show an ⓘ next to the star rating</small></span><div class="seg sm" role="group" aria-label="Rating info icon" id="pxSi"><button data-pxsio="on" aria-pressed="true">Show</button><button data-pxsio="off" aria-pressed="false">Hide</button></div></div>`);
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxsio]");if(!b)return;SI=b.dataset.pxsio;document.querySelectorAll("[data-pxsio]").forEach(x=>x.setAttribute("aria-pressed",x===b));close();deco()},true);
+})();
+</script>
+<script>
+/* ===== Round 235: option — rating sheet after Like / Dislike / Superlike (default on) ===== */
+(()=>{
+const row=document.querySelector('#pxTg')?.closest(".srow");
+if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Rating sheet<small>After Like / Dislike / Superlike, open the rating sheet or not</small></span><div class="seg sm" role="group" aria-label="Rating sheet" id="pxRs"><button data-pxrso="sheet" aria-pressed="true">Open sheet</button><button data-pxrso="none" aria-pressed="false">No sheet</button></div></div>`);
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxrso]");if(!b)return;window.__pxRS=b.dataset.pxrso;document.querySelectorAll("[data-pxrso]").forEach(x=>x.setAttribute("aria-pressed",x===b))},true);
 })();
 </script>
 </body></html>
