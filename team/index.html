@@ -6478,6 +6478,11 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen .pxwr .pxwst path{fill:transparent;stroke:rgba(255,255,255,.32);stroke-width:1.2px;transition:fill .2s,stroke .2s}
 #scaler #screen .pxwr .pxwst button.on path{fill:#FFC83D;stroke:#FFC83D}
 #scaler #screen .pxwr .pxwst button:active svg{transform:scale(.9)}
+
+/* live main CTA */
+#scaler #screen #pg>.pxlcta{margin:22px 18px 0}
+#scaler #screen #pg>.pxlcta .play{margin:0!important;width:100%!important}
+#scaler #screen #pg>.pxlcta .ctanote{margin-top:10px;text-align:center}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -8871,6 +8876,24 @@ window.addEventListener("click",e=>{const b=e.target.closest("[data-pxsio]");if(
 const row=document.querySelector('#pxTg')?.closest(".srow");
 if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Rating sheet<small>After Like / Dislike / Superlike, open the rating sheet or not</small></span><div class="seg sm" role="group" aria-label="Rating sheet" id="pxRs"><button data-pxrso="sheet" aria-pressed="true">Open sheet</button><button data-pxrso="none" aria-pressed="false">No sheet</button></div></div>`);
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxrso]");if(!b)return;window.__pxRS=b.dataset.pxrso;document.querySelectorAll("[data-pxrso]").forEach(x=>x.setAttribute("aria-pressed",x===b))},true);
+})();
+</script>
+<script>
+/* ===== Round 236: live matches get a main CTA under the match details ===== */
+(()=>{
+const AMB=()=>[1,11].includes(S.o);
+const PLAY='<svg aria-hidden="true" class="lu luf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>';
+const BELL='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+function go(){const pg=document.querySelector("#screen #pg");if(!pg)return;const t=T[S.id];const ex=pg.querySelector(":scope>.pxlcta");
+ if(!(AMB()&&t&&t.c==="live")){ex&&ex.remove();return}
+ const jhm=S.sub==="jhm",rem=(U.rem||{})[S.id];
+ const btn=LS==="up"?`<button class="play" data-act="remind">${BELL}${rem?"Reminder set":"Remind me"}</button>`:LS==="end"?`<button class="play" data-act="hlplay">${PLAY}Watch highlights</button>`:`<button class="play" data-act="play">${PLAY}Watch now</button>`;
+ const note=jhm&&LS!=="up"?`<p class="ctanote pxnote">Opens in the JioHotstar app</p>`:"";
+ const sig=LS+"|"+S.sub+"|"+!!rem;if(ex&&ex.dataset.sig===sig)return;
+ const h=`<div class="pxlcta" data-sig="${sig}">${btn}${note}</div>`;
+ if(ex){ex.outerHTML=h;return}const lvh=pg.querySelector(":scope>.lvh");if(lvh)lvh.insertAdjacentHTML("afterend",h)}
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);go();return r};
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;go()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});setTimeout(go,0);
 })();
 </script>
 </body></html>
