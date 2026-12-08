@@ -8840,7 +8840,7 @@ window.addEventListener("click",e=>{const b=e.target.closest("[data-pxdi]");if(!
 /* ===== Round 230: ⓘ on the star rating tag ===== */
 (()=>{
 const INFO='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
-function deco(){document.querySelectorAll("#screen .pfr .pxstar").forEach(t=>{if(t.querySelector("[data-pxsi]"))return;t.insertAdjacentHTML("beforeend",`<button type="button" class="pxsi" data-pxsi aria-label="How this rating is calculated">${INFO}</button>`)})}
+let SI="on";function deco(){document.querySelectorAll("#screen .pfr .pxstar").forEach(t=>{if(SI!=="on"){t.querySelector("[data-pxsi]")?.remove();return}if(t.querySelector("[data-pxsi]"))return;t.insertAdjacentHTML("beforeend",`<button type="button" class="pxsi" data-pxsi aria-label="How this rating is calculated">${INFO}</button>`)})}
 function close(){document.querySelectorAll("#screen .pxrit.pxsit").forEach(x=>x.remove())}
 function open(b){close();const scr=document.querySelector("#screen");
  scr.insertAdjacentHTML("beforeend",`<div class="pxrit pxsit" role="tooltip"><p>This score is based on the average rating from viewers.</p></div>`);
@@ -8851,6 +8851,9 @@ window.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxsi
 addEventListener("scroll",close,true);
 const _render=window.render;window.render=function(){close();const r=_render.apply(this,arguments);deco();return r};
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;deco()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});setTimeout(deco,0);
+const row=document.querySelector('#pxTg')?.closest(".srow");
+if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Rating info icon<small>Show an ⓘ next to the star rating</small></span><div class="seg sm" role="group" aria-label="Rating info icon" id="pxSi"><button data-pxsio="on" aria-pressed="true">Show</button><button data-pxsio="off" aria-pressed="false">Hide</button></div></div>`);
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxsio]");if(!b)return;SI=b.dataset.pxsio;document.querySelectorAll("[data-pxsio]").forEach(x=>x.setAttribute("aria-pressed",x===b));close();deco()},true);
 })();
 </script>
 </body></html>
