@@ -6373,6 +6373,21 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen .rx-poll.pxpmore em svg{width:14px;height:14px}
 #scaler #screen .pqpage>.ft{display:flex;flex-direction:column;gap:8px}
 #scaler #screen .pxphl{background:rgba(255,255,255,.1)!important;color:#fff!important}
+
+/* Round 213 */
+#scaler #screen .pxmeta .pxlab{font-weight:800;letter-spacing:.02em;color:#6fd3c4!important}
+#scaler #screen .pxmeta .cert{background:none!important;border:0!important;padding:0!important}
+#scaler #screen .pxmeta .cert .cb{font-style:normal;display:inline-block!important;width:auto!important;height:auto!important;margin:0!important;padding:0 6px;border-radius:4px;background:rgba(255,255,255,.18);color:#fff;font-weight:600;line-height:20px}
+#scaler #screen #pg>.pxgen{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:16px 0 0;padding:0 18px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent)}
+#scaler #screen #pg>.pxgen::-webkit-scrollbar{display:none}
+#scaler #screen #pg>.pxgen span{flex:none;height:28px;display:inline-flex;align-items:center;padding:0 12px;border-radius:14px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:12.5px;color:rgba(255,255,255,.8);white-space:nowrap}
+#scaler #screen #pg>.pxgen+.syn2{margin-top:12px!important}
+#scaler #screen .pfr .pxstar{display:inline-flex;align-items:center;gap:4px}
+#scaler #screen .pfr .pxstar svg{width:16px;height:16px}
+#scaler #screen .pfr .pxstar b{font-weight:800;color:#fff}
+#scaler #screen .pfr .pxstar small{font-size:12px;color:rgba(255,255,255,.55)}
+#scaler #screen .pfr{display:flex!important;justify-content:center;align-items:center;gap:0}
+#scaler #screen .pfr .pxstar+.pxt::before{content:"";display:inline-block;width:1px;height:14px;margin:0 12px;background:rgba(255,255,255,.25)}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -8621,6 +8636,39 @@ function ingress(){
 window.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxph]");if(!b)return;e.stopImmediatePropagation();e.preventDefault();document.querySelector("#screen .pqpage")?.remove();toast("Opening Polls")},true);
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);closeChat();ingress();return r};
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;closeChat();ingress()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});setTimeout(()=>{closeChat();ingress()},0);
+})();
+</script>
+<script>
+/* ===== Round 213: meta label (e.g. PREVIEW), genres moved to a scrollable row above the description, star rating tag ===== */
+(()=>{
+const AMB=()=>[1,11].includes(S.o);
+const LAB={ramayana:"NEW",dune:"TRENDING",jawan:"POPULAR",twelfth:"AWARD WINNER",oppen:"OSCAR WINNER",rrr:"BLOCKBUSTER",barbie:"TRENDING",spiderverse:"NEW",tlou:"NEW SEASON",farzi:"TOP 10",panchayat:"NEW SEASON",stranger:"FINAL SEASON",tmkoc:"NEW EPISODES"};
+const MORE={ramayana:["Drama","Action","Adventure","Fantasy","Period","Family","Devotional","Indian","Hindi cinema"],
+ dune:["Adventure","Drama","Action","Space opera","Political","Desert","Based on a book","Hollywood"],
+ jawan:["Drama","Vigilante","Heist","Masala","Family","Hindi cinema","Mass entertainer"],
+ twelfth:["Inspirational","Based on a true story","Coming of age","Family","Hindi cinema","Feel-good"],
+ oppen:["Biography","Thriller","War","Science","Political","Based on a book","Hollywood"],
+ rrr:["Period","Friendship","Epic","Adventure","Telugu cinema","Mass entertainer","Musical"],
+ barbie:["Adventure","Satire","Musical","Feel-good","Hollywood","Coming of age"],
+ spiderverse:["Superhero","Adventure","Sci-fi","Family","Comic book","Coming of age"],
+ tlou:["Thriller","Post-apocalyptic","Horror","Adventure","Based on a game","HBO"],
+ farzi:["Drama","Heist","Dark comedy","Hindi series","Binge-worthy"],
+ panchayat:["Slice of life","Feel-good","Rural","Hindi series","Family","Binge-worthy"],
+ stranger:["Drama","Mystery","Adventure","Coming of age","80s","Supernatural","Binge-worthy"],
+ tmkoc:["Sitcom","Feel-good","Gujarati","Hindi series","Long-running","Ensemble"]};
+const STAR='<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#F5C518" d="M12 2.5l2.9 6.2 6.6.7-4.9 4.5 1.4 6.6L12 17.2l-6 3.3 1.4-6.6L2.5 9.4l6.6-.7z"/></svg>';
+function go(){if(!AMB())return;const t=T[S.id];if(!t||t.c==="live")return;const pg=document.querySelector("#screen #pg");if(!pg)return;
+ const m=pg.querySelector(":scope>.pxmeta");
+ if(m){/* drop the genre */const sp=[...m.children].filter(x=>x.tagName==="SPAN"&&!x.classList.contains("cert")&&!x.classList.contains("pxml2")&&!x.classList.contains("pxml")&&!x.classList.contains("pxlab"));const g=String(t.meta[3]||"");sp.forEach(x=>{if(g&&x.textContent.trim()===g)x.remove()});
+  const cert=m.querySelector(".cert");if(cert&&!cert.querySelector(".cb"))cert.innerHTML=`<b class="cb">${esc(cert.textContent.trim())}</b>`;if(cert&&LAB[S.id]){const lb=m.querySelector(".pxlab");if(!lb)cert.insertAdjacentHTML("afterend",`<span class="pxlab">${LAB[S.id]}</span>`);else if(cert.nextElementSibling!==lb)cert.after(lb)}}
+ /* genres row above the description */
+ const syn=pg.querySelector(":scope>.syn2");const G=[...new Set([...String(t.meta[3]||"").split(/,\s*/).filter(Boolean),...(MORE[S.id]||[])])];
+ let gr=pg.querySelector(":scope>.pxgen");if(!gr&&syn&&G.length){syn.insertAdjacentHTML("beforebegin",`<div class="pxgen" role="list" aria-label="Genres">${G.map(x=>`<span role="listitem">${esc(x)}</span>`).join("")}</div>`)}
+ else if(gr&&syn&&gr.nextElementSibling!==syn)syn.before(gr);
+ /* star rating first in the tags row */
+ const r=pg.querySelector(":scope>.pfr");if(r&&!/^soon/.test(S.sub||"")&&!r.querySelector(".pxstar")){r.insertAdjacentHTML("afterbegin",`<span class="pxt pxstar">${STAR}<b>${revScore(t).toFixed(1)}</b><small>/5</small></span>`)}}
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);go();return r};
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;go()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});setTimeout(go,0);
 })();
 </script>
 </body></html>
