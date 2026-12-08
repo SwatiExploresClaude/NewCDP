@@ -6485,9 +6485,17 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen #pg>.pxlcta .ctanote{margin-top:10px;text-align:center}
 
 /* CTA inside the chat header so it stays visible while chatting */
-#scaler #screen #ldock .pxdcta{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin:12px 0 4px;border-radius:12px;background:#fff;color:#111;font-size:15px;font-weight:700}
-#scaler #screen #ldock .pxdcta span{display:inline!important;color:#111!important;font-size:15px!important}
-#scaler #screen #ldock .pxdcta svg{width:14px;height:14px}
+#scaler #screen #ldock .pxdcta{position:absolute;top:16px;right:58px;z-index:3;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:17px;background:#fff;color:#111;white-space:nowrap}
+#scaler #screen #ldock .pxdcta b{font-size:13.5px;font-weight:700;color:#111}
+#scaler #screen #ldock .pxdcta svg{width:11px;height:11px}
+#scaler #screen #ldock:has(.pxcx) .pxdcta{right:102px}
+/* title with the watching count as a subline */
+#scaler #screen #ldock .ldh2{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:40px;padding:0!important;margin-top:-8px!important;margin-bottom:6px!important}
+#scaler #screen #ldock .ldh2>.ldd{display:none!important}
+#scaler #screen #ldock .ldh2>b{margin:0!important;line-height:1.15}
+#scaler #screen #ldock .ldh2>span:not(.ldd){margin:0!important;padding:0!important;font-size:12.5px!important;line-height:1.2}
+#scaler #screen #ldock .ldh2>span:not(.ldd) em{display:none!important}
+#scaler #screen #ldock.pxjhmd .ldh2>span:not(.ldd){display:none!important}
 #scaler #screen #ldock .pxdcta svg.luf{fill:currentColor}
 #scaler #screen #ldock.pxchc .pxdcta{display:none}
 </style>
@@ -8893,8 +8901,8 @@ const PLAY='<svg aria-hidden="true" class="lu luf" viewBox="0 0 24 24" fill="non
 const BELL='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
 function dock(jhm,rem){const d=document.querySelector("#screen #ldock");if(!d)return;const ex=d.querySelector(".pxdcta");
  const lab=LS==="up"?(rem?"Reminder set":"Remind me"):LS==="end"?"Highlights":(jhm?"Watch on JioHotstar":"Watch now");const act=LS==="up"?"remind":LS==="end"?"hlplay":"play";
- const h=`<button type="button" class="pxdcta" data-act="${act}">${LS==="up"?BELL:PLAY}<span>${lab}</span></button>`;
- if(ex){if(ex.outerHTML!==h)ex.outerHTML=h;return}const hd=d.querySelector(".ldh2");if(hd)hd.insertAdjacentHTML("afterend",h);else d.insertAdjacentHTML("afterbegin",h)}
+ const h=`<button type="button" class="pxdcta" data-act="${act}">${LS==="up"?BELL:PLAY}<b>${lab}</b></button>`;d.classList.toggle("pxjhmd",jhm);
+ if(ex){if(ex.outerHTML!==h)ex.outerHTML=h;return}const tg=d.querySelector(".ldtg");if(tg)tg.insertAdjacentHTML("beforebegin",h);else d.insertAdjacentHTML("afterbegin",h)}
 function go(){const pg=document.querySelector("#screen #pg");if(!pg)return;const t=T[S.id];const ex=pg.querySelector(":scope>.pxlcta");if(!(AMB()&&t&&t.c==="live"))document.querySelector("#screen #ldock .pxdcta")?.remove();
  if(!(AMB()&&t&&t.c==="live")){ex&&ex.remove();return}
  const jhm=S.sub==="jhm",rem=(U.rem||{})[S.id];
