@@ -8817,4 +8817,18 @@ window.addEventListener("click",e=>{const b=e.target.closest("[data-pxlp]");if(!
  if(![1,11].includes(S.o)){const o=document.querySelector('#opts [data-o="1"]');o&&o.click()}if(T[S.id]&&T[S.id].c==="live"){const c=document.querySelector('#cases [data-c="movie"]');if(c){c.click();return}}render()},true);
 })();
 </script>
+<script>
+/* ===== Round 228: choose the Discuss icon ===== */
+(()=>{
+const IC={bubbles:"assets/i3d_chat2.png",dots:"assets/x3d/discuss1.png",typing:"assets/i3d_chatfab.png",orig:"assets/x3d/discuss.png"};
+let K="bubbles";
+const SEL='#screen img[src$="x3d/discuss.png"],#screen img[data-pxdi]';
+function swap(){document.querySelectorAll(SEL).forEach(im=>{im.dataset.pxdi="1";const want=IC[K];if(im.getAttribute("src")!==want)im.setAttribute("src",want)})}
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);swap();return r};
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;swap()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});setTimeout(swap,0);
+const row=document.querySelector('#pxTg')?.closest(".srow");
+if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Discuss icon<small>The icon on the Discuss button and tab</small></span><div class="seg sm" role="group" aria-label="Discuss icon" id="pxDi">${[["bubbles","Bubbles"],["dots","Metal"],["typing","Typing"],["orig","Original"]].map(([k,l])=>`<button data-pxdi="${k}" aria-pressed="${k===K}">${l}</button>`).join("")}</div></div>`);
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxdi]");if(!b||b.tagName!=="BUTTON")return;K=b.dataset.pxdi;document.querySelectorAll("button[data-pxdi]").forEach(x=>x.setAttribute("aria-pressed",x===b));swap()},true);
+})();
+</script>
 </body></html>
