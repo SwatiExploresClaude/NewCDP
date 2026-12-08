@@ -6483,6 +6483,13 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen #pg>.pxlcta{margin:22px 18px 0}
 #scaler #screen #pg>.pxlcta .play{margin:0!important;width:100%!important}
 #scaler #screen #pg>.pxlcta .ctanote{margin-top:10px;text-align:center}
+
+/* CTA inside the chat header so it stays visible while chatting */
+#scaler #screen #ldock .pxdcta{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin:0 0 10px;border-radius:12px;background:#fff;color:#111;font-size:15px;font-weight:700}
+#scaler #screen #ldock .pxdcta span{display:inline!important;color:#111!important;font-size:15px!important}
+#scaler #screen #ldock .pxdcta svg{width:14px;height:14px}
+#scaler #screen #ldock .pxdcta svg.luf{fill:currentColor}
+#scaler #screen #ldock.pxchc .pxdcta{display:none}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -8884,12 +8891,17 @@ window.addEventListener("click",e=>{const b=e.target.closest("[data-pxrso]");if(
 const AMB=()=>[1,11].includes(S.o);
 const PLAY='<svg aria-hidden="true" class="lu luf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>';
 const BELL='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
-function go(){const pg=document.querySelector("#screen #pg");if(!pg)return;const t=T[S.id];const ex=pg.querySelector(":scope>.pxlcta");
+function dock(jhm,rem){const d=document.querySelector("#screen #ldock");if(!d)return;const ex=d.querySelector(".pxdcta");
+ const lab=LS==="up"?(rem?"Reminder set":"Remind me"):LS==="end"?"Highlights":(jhm?"Watch on JioHotstar":"Watch now");const act=LS==="up"?"remind":LS==="end"?"hlplay":"play";
+ const h=`<button type="button" class="pxdcta" data-act="${act}">${LS==="up"?BELL:PLAY}<span>${lab}</span></button>`;
+ if(ex){if(ex.outerHTML!==h)ex.outerHTML=h;return}const f=d.querySelector("#ldf")||d.querySelector(".pxchb");if(f)f.insertAdjacentHTML("beforebegin",h);else d.insertAdjacentHTML("beforeend",h)}
+function go(){const pg=document.querySelector("#screen #pg");if(!pg)return;const t=T[S.id];const ex=pg.querySelector(":scope>.pxlcta");if(!(AMB()&&t&&t.c==="live"))document.querySelector("#screen #ldock .pxdcta")?.remove();
  if(!(AMB()&&t&&t.c==="live")){ex&&ex.remove();return}
  const jhm=S.sub==="jhm",rem=(U.rem||{})[S.id];
- const btn=LS==="up"?`<button class="play" data-act="remind">${BELL}${rem?"Reminder set":"Remind me"}</button>`:LS==="end"?`<button class="play" data-act="hlplay">${PLAY}Watch highlights</button>`:`<button class="play" data-act="play">${PLAY}Watch now</button>`;
+ const btn=LS==="up"?`<button class="play" data-act="remind">${BELL}${rem?"Reminder set":"Remind me"}</button>`:LS==="end"?`<button class="play" data-act="hlplay">${PLAY}Watch highlights</button>`:`<button class="play" data-act="play">${PLAY}${jhm?"Watch on JioHotstar":"Watch now"}</button>`;
  const note=jhm&&LS!=="up"?`<p class="ctanote pxnote">Opens in the JioHotstar app</p>`:"";
- const sig=LS+"|"+S.sub+"|"+!!rem;if(ex&&ex.dataset.sig===sig)return;
+ dock(jhm,rem);
+ const sig=LS+"|"+S.sub+"|"+!!rem;if(ex&&ex.dataset.sig===sig){dock(jhm,rem);return}
  const h=`<div class="pxlcta" data-sig="${sig}">${btn}${note}</div>`;
  if(ex){ex.outerHTML=h;return}const lvh=pg.querySelector(":scope>.lvh");if(lvh)lvh.insertAdjacentHTML("afterend",h)}
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);go();return r};
