@@ -6470,6 +6470,14 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen .pfr .pxstar .pxsi svg{width:15px;height:15px}
 #scaler #screen .pxrit.pxsit{width:220px}
 #scaler #screen .pxrit.pxsit p{font-size:13px;color:rgba(255,255,255,.85)}
+
+/* Write a review stars = the review sheet's stars */
+#scaler #screen .pxwr .pxwst{gap:8px!important}
+#scaler #screen .pxwr .pxwst button{width:48px!important;height:48px!important}
+#scaler #screen .pxwr .pxwst svg{width:40px;height:40px;overflow:visible;transition:transform .15s}
+#scaler #screen .pxwr .pxwst path{fill:transparent;stroke:rgba(255,255,255,.32);stroke-width:1.2px;transition:fill .2s,stroke .2s}
+#scaler #screen .pxwr .pxwst button.on path{fill:#FFC83D;stroke:#FFC83D}
+#scaler #screen .pxwr .pxwst button:active svg{transform:scale(.9)}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -8077,7 +8085,7 @@ function revCard(){const t=T[S.id];if(!AMB()||!t||t.c==="live")return;const body
  if(t.tabs[S.tab]!=="Reviews"||/^soon/.test(S.sub||""))return;
  const v=(vote(S.id)||{}).v||0;
  body.insertAdjacentHTML("beforeend",`<div class="pxwr"><div class="hd"><b>Write a review</b><span>Tell other fans what you thought</span></div>
-  <div class="pxwst" role="radiogroup" aria-label="Rate out of 5">${[1,2,3,4,5].map(n=>`<button type="button" data-pxwrs="${n}" aria-label="${n} out of 5"><img src="assets/x3d/star.png" alt=""></button>`).join("")}</div>
+  <div class="pxwst" role="radiogroup" aria-label="Rate out of 5">${[1,2,3,4,5].map(n=>`<button type="button" data-pxwrs="${n}" aria-label="${n} out of 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c.4 0 .8.2 1 .6l2.3 4.7 5.2.8c.9.1 1.3 1.3.6 1.9l-3.8 3.7.9 5.2c.2.9-.8 1.6-1.6 1.2L12 18.4l-4.6 2.5c-.8.4-1.8-.3-1.6-1.2l.9-5.2-3.8-3.7c-.7-.6-.3-1.8.6-1.9l5.2-.8L11 3.4c.2-.4.6-.6 1-.6Z"/></svg></button>`).join("")}</div>
   <button type="button" class="tx" data-pxwrs="0">Share your thoughts…</button></div>`);const w=body.querySelector(":scope>.pxwr");if(w){const fav=body.querySelector(":scope>.pxfav");if(fav)fav.after(w);else body.prepend(w)}}
 document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxwrs]");if(!b)return;e.stopImmediatePropagation();const n=+b.dataset.pxwrs;
  document.querySelectorAll("#screen .pxwst [data-pxwrs]").forEach(x=>x.classList.toggle("on",n>0&&+x.dataset.pxwrs<=n));
