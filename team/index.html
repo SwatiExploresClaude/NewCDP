@@ -6389,7 +6389,7 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen .pfr .pxstar b{line-height:1}#scaler #screen .pfr .pxstar small{margin-left:-2px;line-height:1}
 #scaler #screen .pfr .pxstar b{font-weight:800;color:#fff}
 #scaler #screen .pfr .pxstar small{font-size:12px;color:rgba(255,255,255,.55)}
-#scaler #screen .pfr{display:flex!important;justify-content:center;align-items:center;gap:0!important}
+#scaler #screen .pfr:has(.pxstar){display:flex!important;justify-content:center;align-items:center;gap:0!important}
 #scaler #screen .pfr .pxstar+.pxt{margin:0!important;padding-left:0!important}
 #scaler #screen .pfr .pxstar+.pxt::before{content:"";display:inline-block;flex:none;width:1px;height:14px;margin:0 8px 0 14px;background:rgba(255,255,255,.25)}
 #scaler #screen .pfr .pxstar+.pxt::before{display:none!important}#scaler #screen .pfr .pxstar+.pxt{margin-left:18px!important}
@@ -6415,6 +6415,9 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen .pxwr .pxwst img{width:36px;height:36px;object-fit:contain;filter:grayscale(1) brightness(.75);opacity:.55;transition:filter .2s,opacity .2s,transform .15s}
 #scaler #screen .pxwr .pxwst button.on img{filter:none;opacity:1;transform:scale(1.08)}
 #scaler #screen .pxwr .pxwst button:active img{transform:scale(.92)}
+
+/* tournament name: plain text, not clickable */
+#scaler #screen #pg>.lvh>.pxtour{display:block!important;margin:14px auto 0!important;padding:0!important;background:none!important;box-shadow:none!important;text-align:center;font-size:13px!important;font-weight:600!important;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.6)!important;cursor:default}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -8514,7 +8517,7 @@ function chat(){const d=document.querySelector("#screen #ldock");if(!d)return;co
 const TOUR={final:["Australia tour of India · ODI series","assets/i3d_trophy.png"],derby:["UEFA Champions League 2025/26","assets/i3d_trophy.png"],ufc:["UFC 300 · Las Vegas","assets/i3d_trophy.png"]};
 const CHEV='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
 function tour(){const lvh=document.querySelector("#screen #pg .lvh");if(!lvh||!AMB())return;const t=TOUR[S.id];if(!t||lvh.querySelector(".pxtour"))return;
- const tg=lvh.querySelector(".lvteams");if(tg)tg.insertAdjacentHTML("beforebegin",`<button type="button" class="pxtour" data-pxtour="${S.id}"><img src="${t[1]}" alt=""><span>${esc(t[0])}</span>${CHEV}</button>`)}
+ const tg=lvh.querySelector(".lvteams");if(tg)tg.insertAdjacentHTML("beforebegin",`<p class="pxtour"><span>${esc(t[0])}</span></p>`)}
 window.addEventListener("click",e=>{
  const c=e.target.closest("#screen [data-pxcx]");if(c){e.stopImmediatePropagation();e.preventDefault();const d=document.querySelector("#screen #ldock");const want=!BIG;if(want&&d&&!d.classList.contains("open")){INT=true;d.querySelector("[data-ldtg]")?.click();INT=false}BIG=want;chat();setTimeout(chat,60);setTimeout(chat,400);return}
  if(e.target.closest("#screen [data-ldtg]")&&!INT){BIG=false;setTimeout(chat,0)}
