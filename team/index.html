@@ -6465,6 +6465,11 @@ details.xp[open]>summary{margin-bottom:12px}
 /* content label positions */
 #scaler #screen .media>.pxlabb{position:absolute;left:12px;bottom:12px;z-index:4;padding:4px 9px;border-radius:6px;background:rgba(10,30,28,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(111,211,196,.45);font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#6fd3c4;pointer-events:none}
 #scaler #screen #pg>.pxlabt{margin:18px 0 -6px;text-align:center;font-size:12px;font-weight:800;letter-spacing:.16em;color:#6fd3c4}
+
+#scaler #screen .pfr .pxstar .pxsi{display:inline-grid;place-items:center;width:22px;height:22px;margin:0 -4px 0 0;color:rgba(255,255,255,.55)}
+#scaler #screen .pfr .pxstar .pxsi svg{width:15px;height:15px}
+#scaler #screen .pxrit.pxsit{width:220px}
+#scaler #screen .pxrit.pxsit p{font-size:13px;color:rgba(255,255,255,.85)}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -8066,7 +8071,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-pxst]");if
 (()=>{
 const AMB=()=>[1,11].includes(S.o);
 /* 1. drop the star rating tag */
-function noStar(){document.querySelectorAll('#screen .pfr .pxt').forEach(t=>{const i=t.querySelector("img");if(i&&/\/star\.(png|svg)/.test(i.getAttribute("src")||"")&&!t.classList.contains("pxcpt"))t.remove()})}
+function noStar(){document.querySelectorAll('#screen .pfr .pxt').forEach(t=>{const i=t.querySelector("img");if(i&&/\/star\.(png|svg)/.test(i.getAttribute("src")||"")&&!t.classList.contains("pxcpt")&&!t.classList.contains("pxstar"))t.remove()})}
 /* 4. write a review, at the top of the Reviews tab */
 function revCard(){const t=T[S.id];if(!AMB()||!t||t.c==="live")return;const body=document.querySelector("#screen #body");if(!body||body.querySelector(".pxwr"))return;
  if(t.tabs[S.tab]!=="Reviews"||/^soon/.test(S.sub||""))return;
@@ -8495,7 +8500,7 @@ const INFO='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" s
 function deco(){document.querySelectorAll("#screen .pxfav h4").forEach(h=>{if(h.querySelector("[data-pxri]"))return;h.insertAdjacentHTML("beforeend",`<button type="button" class="pxri" data-pxri aria-label="How this rating is calculated">${INFO}</button>`)})}
 function close(){document.querySelectorAll("#screen .pxrit").forEach(x=>x.remove())}
 function open(b){close();const scr=document.querySelector("#screen");const t=T[S.id]||{};
- scr.insertAdjacentHTML("beforeend",`<div class="pxrit" role="tooltip"><b>How this rating works</b><p>This score is based on ratings from viewers who have watched ${esc(t.name||"this title")} on Xstream. Recent ratings and verified viewers count for more.</p><p class="sm">Placeholder copy · final wording to come</p></div>`);
+ scr.insertAdjacentHTML("beforeend",`<div class="pxrit" role="tooltip"><b>How this rating works</b><p>This score is based on the average rating from viewers.</p></div>`);
  const tp=scr.querySelector(".pxrit"),sr=scr.getBoundingClientRect(),br=b.getBoundingClientRect(),k=sr.width/scr.offsetWidth;
  const cx=(br.left+br.width/2-sr.left)/k,w=tp.offsetWidth,left=Math.max(14,Math.min(scr.offsetWidth-w-14,cx-w/2));
  tp.style.left=left+"px";tp.style.top=((br.bottom-sr.top)/k+10)+"px";tp.style.setProperty("--ax",(cx-left)+"px");requestAnimationFrame(()=>tp.classList.add("show"))}
@@ -8829,6 +8834,23 @@ let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;s
 const row=document.querySelector('#pxTg')?.closest(".srow");
 if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Discuss icon<small>The icon on the Discuss button and tab</small></span><div class="seg sm" role="group" aria-label="Discuss icon" id="pxDi">${[["coral","Coral bubble"],["chrome","Chrome bubble"],["orig","Original"]].map(([k,l])=>`<button data-pxdi="${k}" aria-pressed="${k===K}">${l}</button>`).join("")}</div></div>`);
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxdi]");if(!b||b.tagName!=="BUTTON")return;K=b.dataset.pxdi;document.querySelectorAll("button[data-pxdi]").forEach(x=>x.setAttribute("aria-pressed",x===b));swap()},true);
+})();
+</script>
+<script>
+/* ===== Round 230: ⓘ on the star rating tag ===== */
+(()=>{
+const INFO='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
+function deco(){document.querySelectorAll("#screen .pfr .pxstar").forEach(t=>{if(t.querySelector("[data-pxsi]"))return;t.insertAdjacentHTML("beforeend",`<button type="button" class="pxsi" data-pxsi aria-label="How this rating is calculated">${INFO}</button>`)})}
+function close(){document.querySelectorAll("#screen .pxrit.pxsit").forEach(x=>x.remove())}
+function open(b){close();const scr=document.querySelector("#screen");
+ scr.insertAdjacentHTML("beforeend",`<div class="pxrit pxsit" role="tooltip"><p>This score is based on the average rating from viewers.</p></div>`);
+ const tp=scr.querySelector(".pxsit"),sr=scr.getBoundingClientRect(),br=b.getBoundingClientRect(),k=sr.width/scr.offsetWidth;
+ const cx=(br.left+br.width/2-sr.left)/k,w=tp.offsetWidth,left=Math.max(14,Math.min(scr.offsetWidth-w-14,cx-w/2));
+ tp.style.left=left+"px";tp.style.top=((br.bottom-sr.top)/k+10)+"px";tp.style.setProperty("--ax",(cx-left)+"px");requestAnimationFrame(()=>tp.classList.add("show"))}
+window.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxsi]");if(b){e.stopImmediatePropagation();e.preventDefault();document.querySelector("#screen .pxsit")?close():open(b);return}if(!e.target.closest("#screen .pxsit"))close()},true);
+addEventListener("scroll",close,true);
+const _render=window.render;window.render=function(){close();const r=_render.apply(this,arguments);deco();return r};
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;deco()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});setTimeout(deco,0);
 })();
 </script>
 </body></html>
