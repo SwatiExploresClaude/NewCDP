@@ -6395,6 +6395,15 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen .pfr .pxstar+.pxt::before{display:none!important}#scaler #screen .pfr .pxstar+.pxt{margin-left:18px!important}
 #scaler #screen .pfr .pxstar+.pxt{display:inline-flex;align-items:center;gap:6px}
 #scaler #screen .pfr .pxstar+.pxt img{margin:0!important}
+
+/* Round 218: language dropdown (read-only list) */
+#scaler #screen .pxldd{position:absolute;z-index:80;min-width:180px;max-height:300px;overflow-y:auto;padding:10px 0 6px;border-radius:14px;background:rgba(36,36,40,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.1);color:#fff;opacity:0;transform:translateY(-4px);transition:opacity .16s,transform .16s;scrollbar-width:none}
+#scaler #screen .pxldd.show{opacity:1;transform:none}
+#scaler #screen .pxldd::before{content:"";position:absolute;top:-6px;left:calc(var(--ax) - 6px);width:12px;height:12px;background:rgba(36,36,40,.97);transform:rotate(45deg);box-shadow:-1px -1px 0 rgba(255,255,255,.1)}
+#scaler #screen .pxldd .hd{padding:0 16px 8px;font-size:12px;color:rgba(255,255,255,.5)}
+#scaler #screen .pxldd ul{list-style:none;margin:0;padding:0}
+#scaler #screen .pxldd li{display:flex;align-items:baseline;gap:8px;padding:7px 16px;font-size:14.5px;color:rgba(255,255,255,.9);cursor:default;user-select:none}
+#scaler #screen .pxldd li small{font-size:11.5px;color:rgba(255,255,255,.45)}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -8676,6 +8685,28 @@ function go(){if(!AMB())return;const t=T[S.id];if(!t||t.c==="live")return;const 
  const r=pg.querySelector(":scope>.pfr");if(r&&!/^soon/.test(S.sub||"")&&!r.querySelector(".pxstar")){r.insertAdjacentHTML("afterbegin",`<span class="pxt pxstar">${STAR}<b>${revScore(t).toFixed(1)}</b><small>/5</small></span>`)}}
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);go();return r};
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;go()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});setTimeout(go,0);
+})();
+</script>
+<script>
+/* ===== Round 218: "+5 more" languages open a plain dropdown list (default) instead of the bottom sheet ===== */
+(()=>{
+const AMB=()=>[1,11].includes(S.o);
+let LD="drop";
+function close(){const d=document.querySelector("#screen .pxldd");if(!d)return;d.classList.remove("show");setTimeout(()=>d.remove(),160)}
+function open(chip){const scr=document.querySelector("#screen");close();const L=langsOf(S.id);if(!L.length)return;
+ scr.insertAdjacentHTML("beforeend",`<div class="pxldd" role="note" aria-label="Available languages"><div class="hd">Available in ${L.length} languages</div><ul>${L.map((l,i)=>`<li>${esc(l)}${i===0?"<small>Original</small>":""}</li>`).join("")}</ul></div>`);
+ const d=scr.querySelector(".pxldd"),sr=scr.getBoundingClientRect(),br=chip.getBoundingClientRect(),k=sr.width/scr.offsetWidth;
+ const cx=(br.left+br.width/2-sr.left)/k,w=d.offsetWidth,left=Math.max(14,Math.min(scr.offsetWidth-w-14,cx-w/2));
+ d.style.left=left+"px";d.style.top=((br.bottom-sr.top)/k+8)+"px";d.style.setProperty("--ax",(cx-left)+"px");requestAnimationFrame(()=>d.classList.add("show"))}
+window.addEventListener("click",e=>{
+ const o=e.target.closest("[data-pxldo]");if(o){LD=o.dataset.pxldo;document.querySelectorAll("[data-pxldo]").forEach(x=>x.setAttribute("aria-pressed",x===o));return}
+ if(LD!=="drop"||!AMB()){return}
+ const c=e.target.closest("#screen [data-pxml2],#screen [data-pxlang]");if(c){e.stopImmediatePropagation();e.preventDefault();document.querySelector("#screen .pxldd")?close():open(c);return}
+ if(!e.target.closest("#screen .pxldd"))close()},true);
+addEventListener("scroll",e=>{if(e.target&&e.target.classList&&e.target.classList.contains("pxmeta"))return;close()},true);
+const _render=window.render;window.render=function(){close();return _render.apply(this,arguments)};
+const row=document.querySelector('#pxTg')?.closest(".srow");
+if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Language list<small>"+5 more" opens a dropdown, or the bottom sheet</small></span><div class="seg sm" role="group" aria-label="Language list" id="pxLd"><button data-pxldo="drop" aria-pressed="true">Dropdown</button><button data-pxldo="sheet" aria-pressed="false">Bottom sheet</button></div></div>`);
 })();
 </script>
 </body></html>
