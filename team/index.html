@@ -8084,9 +8084,9 @@ function noStar(){document.querySelectorAll('#screen .pfr .pxt').forEach(t=>{con
 function revCard(){const t=T[S.id];if(!AMB()||!t||t.c==="live")return;const body=document.querySelector("#screen #body");if(!body||body.querySelector(".pxwr"))return;
  if(t.tabs[S.tab]!=="Reviews"||/^soon/.test(S.sub||""))return;
  const v=(vote(S.id)||{}).v||0;
- body.insertAdjacentHTML("beforeend",`<div class="pxwr"><div class="hd"><b>Write a review</b><span>Tell other fans what you thought</span></div>
+ body.insertAdjacentHTML("beforeend",`<div class="pxwr"><div class="hd"><b>Write a review</b></div>
   <div class="pxwst" role="radiogroup" aria-label="Rate out of 5">${[1,2,3,4,5].map(n=>`<button type="button" data-pxwrs="${n}" aria-label="${n} out of 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c.4 0 .8.2 1 .6l2.3 4.7 5.2.8c.9.1 1.3 1.3.6 1.9l-3.8 3.7.9 5.2c.2.9-.8 1.6-1.6 1.2L12 18.4l-4.6 2.5c-.8.4-1.8-.3-1.6-1.2l.9-5.2-3.8-3.7c-.7-.6-.3-1.8.6-1.9l5.2-.8L11 3.4c.2-.4.6-.6 1-.6Z"/></svg></button>`).join("")}</div>
-  <button type="button" class="tx" data-pxwrs="0">Share your thoughts…</button></div>`);const w=body.querySelector(":scope>.pxwr");if(w){const fav=body.querySelector(":scope>.pxfav");if(fav)fav.after(w);else body.prepend(w)}}
+  <button type="button" class="tx" data-pxwrs="0">Tell other fans what you think…</button></div>`);const w=body.querySelector(":scope>.pxwr");if(w){const fav=body.querySelector(":scope>.pxfav");if(fav)fav.after(w);else body.prepend(w)}}
 document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxwrs]");if(!b)return;e.stopImmediatePropagation();const n=+b.dataset.pxwrs;
  document.querySelectorAll("#screen .pxwst [data-pxwrs]").forEach(x=>x.classList.toggle("on",n>0&&+x.dataset.pxwrs<=n));
  window.__pxRevOK=Date.now();openRev(1);const sh=document.querySelector("#rvsh");if(sh)sh.classList.add("pxnov");const h=document.querySelector("#rvT");if(h)h.textContent="Review "+T[S.id].name;const pp=document.querySelector("#rvP");if(pp)pp.textContent="";
