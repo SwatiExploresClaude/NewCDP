@@ -6498,6 +6498,11 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen #ldock.pxjhmd .ldh2>span:not(.ldd){display:none!important}
 #scaler #screen #ldock .pxdcta svg.luf{fill:currentColor}
 #scaler #screen #ldock.pxchc .pxdcta{display:none}
+
+/* tournament name: clickable text (no pill) */
+#scaler #screen #pg>.lvh>.pxtour{display:flex!important;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:rgba(255,255,255,.75)!important}
+#scaler #screen #pg>.lvh>.pxtour svg{width:14px;height:14px;opacity:.8}
+#scaler #screen #pg>.lvh>.pxtour:active{opacity:.6}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -8598,7 +8603,7 @@ function chat(){const d=document.querySelector("#screen #ldock");if(!d)return;co
 const TOUR={final:["Australia tour of India · ODI series","assets/i3d_trophy.png"],derby:["UEFA Champions League 2025/26","assets/i3d_trophy.png"],ufc:["UFC 300 · Las Vegas","assets/i3d_trophy.png"]};
 const CHEV='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
 function tour(){const lvh=document.querySelector("#screen #pg .lvh");if(!lvh||!AMB())return;const t=TOUR[S.id];if(!t||lvh.querySelector(".pxtour"))return;
- const tg=lvh.querySelector(".lvteams");if(tg)tg.insertAdjacentHTML("beforebegin",`<p class="pxtour"><span>${esc(t[0])}</span></p>`)}
+ const tg=lvh.querySelector(".lvteams");if(tg)tg.insertAdjacentHTML("beforebegin",`<button type="button" class="pxtour" data-pxtour="${S.id}"><span>${esc(t[0])}</span>${CHEV}</button>`)}
 window.addEventListener("click",e=>{
  const c=e.target.closest("#screen [data-pxcx]");if(c){e.stopImmediatePropagation();e.preventDefault();const d=document.querySelector("#screen #ldock");const want=!BIG;if(want&&d&&!d.classList.contains("open")){INT=true;d.querySelector("[data-ldtg]")?.click();INT=false}BIG=want;chat();setTimeout(chat,60);setTimeout(chat,400);return}
  if(e.target.closest("#screen [data-ldtg]")&&!INT){BIG=false;setTimeout(chat,0)}
