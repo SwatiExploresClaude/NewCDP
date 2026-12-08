@@ -6408,6 +6408,13 @@ details.xp[open]>summary{margin-bottom:12px}
 /* age rating badge: solid slate box, regular white text (per reference) */
 #scaler #screen .pxmeta .cert .cb{background:#515865!important;color:#fff!important;font-weight:500!important;border-radius:5px!important;padding:0 6px!important;line-height:21px!important;min-width:21px;text-align:center;letter-spacing:.01em}
 #scaler #screen .pxmeta .pxlab::before{font-weight:400!important;-webkit-text-fill-color:rgba(232,232,240,.28)}
+
+/* Write a review: 5 stars */
+#scaler #screen .pxwr .pxwst{display:flex;justify-content:center;gap:14px;margin:14px 0 14px}
+#scaler #screen .pxwr .pxwst button{display:grid;place-items:center;width:44px;height:44px;background:none}
+#scaler #screen .pxwr .pxwst img{width:36px;height:36px;object-fit:contain;filter:grayscale(1) brightness(.75);opacity:.55;transition:filter .2s,opacity .2s,transform .15s}
+#scaler #screen .pxwr .pxwst button.on img{filter:none;opacity:1;transform:scale(1.08)}
+#scaler #screen .pxwr .pxwst button:active img{transform:scale(.92)}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -8015,9 +8022,12 @@ function revCard(){const t=T[S.id];if(!AMB()||!t||t.c==="live")return;const body
  if(t.tabs[S.tab]!=="Reviews"||/^soon/.test(S.sub||""))return;
  const v=(vote(S.id)||{}).v||0;
  body.insertAdjacentHTML("beforeend",`<div class="pxwr"><div class="hd"><b>Write a review</b><span>Tell other fans what you thought</span></div>
-  <div class="ops">${[[-1,"Didn't like it"],[1,"Liked it"],[2,"Loved it"]].map(([k,l])=>`<button type="button" data-pxwr="${k}" aria-pressed="${v===k}"><span class="ri">${rateIcon(k,v===k)}</span><small>${l}</small></button>`).join("")}</div>
-  <button type="button" class="tx" data-pxwr="${v||1}">Share your thoughts…</button></div>`);const w=body.querySelector(":scope>.pxwr"),after=body.querySelector(":scope>.pxallrev")||body.querySelector(":scope>.pxrvs");if(w&&after)after.after(w)}
-document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxwr]");if(!b)return;e.stopPropagation();openRev(+b.dataset.pxwr)},true);
+  <div class="pxwst" role="radiogroup" aria-label="Rate out of 5">${[1,2,3,4,5].map(n=>`<button type="button" data-pxwrs="${n}" aria-label="${n} out of 5"><img src="assets/x3d/star.png" alt=""></button>`).join("")}</div>
+  <button type="button" class="tx" data-pxwrs="0">Share your thoughts…</button></div>`);const w=body.querySelector(":scope>.pxwr");if(w)body.prepend(w)}
+document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxwrs]");if(!b)return;e.stopImmediatePropagation();const n=+b.dataset.pxwrs;
+ document.querySelectorAll("#screen .pxwst [data-pxwrs]").forEach(x=>x.classList.toggle("on",n>0&&+x.dataset.pxwrs<=n));
+ window.__pxRevOK=Date.now();openRev(1);const sh=document.querySelector("#rvsh");if(sh)sh.classList.add("pxnov");const h=document.querySelector("#rvT");if(h)h.textContent="Review "+T[S.id].name;const pp=document.querySelector("#rvP");if(pp)pp.textContent="";
+ if(n>0)setTimeout(()=>{const st=document.querySelector('#rvsh #rvStars [data-rvs="'+n+'"]');st&&st.click()},380)},true);
 /* 2. reactions in the live chat */
 const RX=["fire","heart","joy","wow","clap","100"];
 function liveRx(){const f=document.querySelector("#screen #ldf");if(!f||f.querySelector(".pxlrx"))return;
