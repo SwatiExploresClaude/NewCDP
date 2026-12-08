@@ -6485,7 +6485,7 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen #pg>.pxlcta .ctanote{margin-top:10px;text-align:center}
 
 /* CTA inside the chat header so it stays visible while chatting */
-#scaler #screen #ldock .pxdcta{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin:0 0 10px;border-radius:12px;background:#fff;color:#111;font-size:15px;font-weight:700}
+#scaler #screen #ldock .pxdcta{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin:12px 0 4px;border-radius:12px;background:#fff;color:#111;font-size:15px;font-weight:700}
 #scaler #screen #ldock .pxdcta span{display:inline!important;color:#111!important;font-size:15px!important}
 #scaler #screen #ldock .pxdcta svg{width:14px;height:14px}
 #scaler #screen #ldock .pxdcta svg.luf{fill:currentColor}
@@ -8894,7 +8894,7 @@ const BELL='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" s
 function dock(jhm,rem){const d=document.querySelector("#screen #ldock");if(!d)return;const ex=d.querySelector(".pxdcta");
  const lab=LS==="up"?(rem?"Reminder set":"Remind me"):LS==="end"?"Highlights":(jhm?"Watch on JioHotstar":"Watch now");const act=LS==="up"?"remind":LS==="end"?"hlplay":"play";
  const h=`<button type="button" class="pxdcta" data-act="${act}">${LS==="up"?BELL:PLAY}<span>${lab}</span></button>`;
- if(ex){if(ex.outerHTML!==h)ex.outerHTML=h;return}const f=d.querySelector("#ldf")||d.querySelector(".pxchb");if(f)f.insertAdjacentHTML("beforebegin",h);else d.insertAdjacentHTML("beforeend",h)}
+ if(ex){if(ex.outerHTML!==h)ex.outerHTML=h;return}const hd=d.querySelector(".ldh2");if(hd)hd.insertAdjacentHTML("afterend",h);else d.insertAdjacentHTML("afterbegin",h)}
 function go(){const pg=document.querySelector("#screen #pg");if(!pg)return;const t=T[S.id];const ex=pg.querySelector(":scope>.pxlcta");if(!(AMB()&&t&&t.c==="live"))document.querySelector("#screen #ldock .pxdcta")?.remove();
  if(!(AMB()&&t&&t.c==="live")){ex&&ex.remove();return}
  const jhm=S.sub==="jhm",rem=(U.rem||{})[S.id];
