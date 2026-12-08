@@ -6461,6 +6461,10 @@ details.xp[open]>summary{margin-bottom:12px}
 #scaler #screen #pg>.pxrnt .x svg{width:16px;height:16px}
 #scaler #screen.pxrnexp #pg>.play{background:linear-gradient(180deg,#ff8a7a,#e8574a)!important;color:#fff!important}
 #scaler #screen.pxrnexp #pg>.ctanote{color:#ff8a7a!important}
+
+/* content label positions */
+#scaler #screen .media>.pxlabb{position:absolute;left:12px;bottom:12px;z-index:4;padding:4px 9px;border-radius:6px;background:rgba(10,30,28,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(111,211,196,.45);font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#6fd3c4;pointer-events:none}
+#scaler #screen #pg>.pxlabt{margin:18px 0 -6px;text-align:center;font-size:12px;font-weight:800;letter-spacing:.16em;color:#6fd3c4}
 </style>
 <script>
 /* ===== CDP polish · Nov 2026 =====
@@ -8718,6 +8722,7 @@ let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;c
 /* ===== Round 213: meta label (e.g. PREVIEW), genres moved to a scrollable row above the description, star rating tag ===== */
 (()=>{
 const AMB=()=>[1,11].includes(S.o);
+window.__pxLP=window.__pxLP||"meta";
 const LAB={ramayana:"PREVIEW",dune:"TRENDING",jawan:"POPULAR",twelfth:"AWARD WINNER",oppen:"OSCAR WINNER",rrr:"BLOCKBUSTER",barbie:"TRENDING",spiderverse:"PREVIEW",tlou:"NEW SEASON",farzi:"TOP 10",panchayat:"NEW SEASON",stranger:"FINAL SEASON",tmkoc:"NEW EPISODES"};
 const MORE={ramayana:["Drama","Action","Adventure","Fantasy","Period","Family","Devotional","Indian","Hindi cinema"],
  dune:["Adventure","Drama","Action","Space opera","Political","Desert","Based on a book","Hollywood"],
@@ -8736,7 +8741,12 @@ const STAR='<img src="assets/x3d/star.png" alt="">';
 function go(){if(!AMB())return;const t=T[S.id];if(!t||t.c==="live")return;const pg=document.querySelector("#screen #pg");if(!pg)return;
  const m=pg.querySelector(":scope>.pxmeta");
  if(m){/* drop the genre */const sp=[...m.children].filter(x=>x.tagName==="SPAN"&&!x.classList.contains("cert")&&!x.classList.contains("pxml2")&&!x.classList.contains("pxml")&&!x.classList.contains("pxlab"));const g=String(t.meta[3]||"");sp.forEach(x=>{if(g&&x.textContent.trim()===g)x.remove()});
-  const cert=m.querySelector(".cert");if(cert&&!cert.querySelector(".cb"))cert.innerHTML=`<b class="cb">${esc(cert.textContent.trim())}</b>`;if(cert&&LAB[S.id]){const lb=m.querySelector(".pxlab");if(!lb)cert.insertAdjacentHTML("afterend",`<span class="pxlab">${LAB[S.id]}</span>`);else if(cert.nextElementSibling!==lb)cert.after(lb)}}
+  const cert=m.querySelector(".cert");if(cert&&!cert.querySelector(".cb"))cert.innerHTML=`<b class="cb">${esc(cert.textContent.trim())}</b>`;if(cert&&LAB[S.id]&&window.__pxLP==="meta"){const lb=m.querySelector(".pxlab");if(!lb)cert.insertAdjacentHTML("afterend",`<span class="pxlab">${LAB[S.id]}</span>`);else if(cert.nextElementSibling!==lb)cert.after(lb)}
+  if(window.__pxLP!=="meta")m.querySelector(".pxlab")?.remove()}
+ {const LP=window.__pxLP,lab=LAB[S.id];const media=pg.querySelector(":scope>.media"),logo=pg.querySelector(":scope>.logo");
+  const ob=media&&media.querySelector(":scope>.pxlabb"),ot=pg.querySelector(":scope>.pxlabt");
+  if(LP!=="banner"||!lab)ob&&ob.remove();else if(media&&!ob)media.insertAdjacentHTML("beforeend",`<span class="pxlabb">${lab}</span>`);
+  if(LP!=="title"||!lab)ot&&ot.remove();else if(logo&&!ot)logo.insertAdjacentHTML("beforebegin",`<p class="pxlabt">${lab}</p>`)}
  /* genres row above the description */
  const syn=pg.querySelector(":scope>.syn2");const G=[...new Set([...String(t.meta[3]||"").split(/,\s*/).filter(Boolean),...(MORE[S.id]||[])])];
  let gr=pg.querySelector(":scope>.pxgen");if(!gr&&syn&&G.length){syn.insertAdjacentHTML("beforebegin",`<div class="pxgen" role="list" aria-label="Genres">${G.map(x=>`<span role="listitem">${esc(x)}</span>`).join("")}</div>`)}
@@ -8796,6 +8806,15 @@ window.addEventListener("click",e=>{
  if(e.target.closest("[data-sub]"))shut=false},true);
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);go();return r};
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;go()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
+})();
+</script>
+<script>
+/* ===== Round 226: option — where the content label (PREVIEW…) sits ===== */
+(()=>{
+const row=document.querySelector('#pxTg')?.closest(".srow");
+if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Content label<small>PREVIEW / TRENDING… in the details line, on the banner, or above the title</small></span><div class="seg sm" role="group" aria-label="Content label" id="pxLp"><button data-pxlp="meta" aria-pressed="true">Details line</button><button data-pxlp="banner" aria-pressed="false">On banner</button><button data-pxlp="title" aria-pressed="false">Above title</button></div></div>`);
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxlp]");if(!b)return;window.__pxLP=b.dataset.pxlp;document.querySelectorAll("[data-pxlp]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ if(![1,11].includes(S.o)){const o=document.querySelector('#opts [data-o="1"]');o&&o.click()}if(T[S.id]&&T[S.id].c==="live"){const c=document.querySelector('#cases [data-c="movie"]');if(c){c.click();return}}render()},true);
 })();
 </script>
 </body></html>
