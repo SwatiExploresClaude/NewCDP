@@ -8078,7 +8078,7 @@ function revCard(){const t=T[S.id];if(!AMB()||!t||t.c==="live")return;const body
  const v=(vote(S.id)||{}).v||0;
  body.insertAdjacentHTML("beforeend",`<div class="pxwr"><div class="hd"><b>Write a review</b><span>Tell other fans what you thought</span></div>
   <div class="pxwst" role="radiogroup" aria-label="Rate out of 5">${[1,2,3,4,5].map(n=>`<button type="button" data-pxwrs="${n}" aria-label="${n} out of 5"><img src="assets/x3d/star.png" alt=""></button>`).join("")}</div>
-  <button type="button" class="tx" data-pxwrs="0">Share your thoughts…</button></div>`);const w=body.querySelector(":scope>.pxwr");if(w)body.prepend(w)}
+  <button type="button" class="tx" data-pxwrs="0">Share your thoughts…</button></div>`);const w=body.querySelector(":scope>.pxwr");if(w){const fav=body.querySelector(":scope>.pxfav");if(fav)fav.after(w);else body.prepend(w)}}
 document.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxwrs]");if(!b)return;e.stopImmediatePropagation();const n=+b.dataset.pxwrs;
  document.querySelectorAll("#screen .pxwst [data-pxwrs]").forEach(x=>x.classList.toggle("on",n>0&&+x.dataset.pxwrs<=n));
  window.__pxRevOK=Date.now();openRev(1);const sh=document.querySelector("#rvsh");if(sh)sh.classList.add("pxnov");const h=document.querySelector("#rvT");if(h)h.textContent="Review "+T[S.id].name;const pp=document.querySelector("#rvP");if(pp)pp.textContent="";
