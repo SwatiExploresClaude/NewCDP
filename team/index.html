@@ -9941,11 +9941,11 @@ document.addEventListener("pointerup",e=>{const o=e.target.closest("#screen .roo
 function pics(){const t=T[S.id];if(!t)return;const cast=(t.cast||[]).map(c=>[String(c[1]||"").toLowerCase(),c[0]]);
   document.querySelectorAll("#screen .room.rx #rxpolls>.rx-poll[data-pi]:not(.mine-rxp)").forEach(c=>{if(c.dataset.minepics===S.id)return;const opts=[...c.querySelectorAll(".ops>.rx-opt")];if(!opts.length)return;
     const hit=opts.map(o=>{const n=((o.querySelector(":scope>span:not(.pxpat)")||{}).textContent||"").trim().toLowerCase();const m=n&&cast.find(([cn])=>cn&&(cn===n||cn.includes(n)||n.includes(cn)));return m&&m[1]});
-    if(hit.every(Boolean)){c.classList.remove("mine-text");opts.forEach((o,i)=>{const p=o.querySelector(".pxpat");if(p)p.style.backgroundImage=`url(${hit[i]})`})}else c.classList.add("mine-text");
+    if(false&&hit.every(Boolean)){c.classList.remove("mine-text");opts.forEach((o,i)=>{const p=o.querySelector(".pxpat");if(p)p.style.backgroundImage=`url(${hit[i]})`})}else c.classList.add("mine-text");
     c.dataset.minepics=S.id})}
 
 /* results-later poll sits right after the reaction card so it is easy to find */
-function sealedUp(){const w=document.querySelector("#screen .room.rx #rxpolls");if(!w)return;const sl=w.querySelector(":scope>.rx-poll.sealed"),rx=w.querySelector(":scope>.mine-rxp");if(sl&&rx&&rx.nextElementSibling!==sl)rx.after(sl)}
+function sealedUp(){return;const w=document.querySelector("#screen .room.rx #rxpolls");if(!w)return;const sl=w.querySelector(":scope>.rx-poll.sealed"),rx=w.querySelector(":scope>.mine-rxp");if(sl&&rx&&rx.nextElementSibling!==sl)rx.after(sl)}
 /* ===== Polls landing (Go to Polls) ===== */
 const PL_CHEV='<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
 const PL_BACK='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
@@ -10313,6 +10313,13 @@ setTimeout(go,0);
 #scaler #screen .room.rx .rx-polls>.rx-poll .pmeta>.pxmissw>b{flex:0 1 auto!important;position:static!important;opacity:1!important;transform:none!important}
 #scaler #screen .room.rx .rx-polls>.rx-poll .pmeta>.pxmissw>.pqwn{margin-left:auto!important}
 #scaler #screen .room.rx .rx-polls>.rx-poll.rx-poll .pmeta.pmeta>span.pxmissw.pxmissw{display:flex!important;align-items:center!important;justify-content:space-between!important}
+
+/* reviews score: stars + count instead of the "Viewer favourite" title */
+#scaler #screen .pxfav>h4,#scaler #screen .pxfav>p{display:none!important}
+#scaler #screen .pxfav>.pxfst{display:flex;justify-content:center;gap:4px;margin-top:10px;font-size:22px;line-height:1}
+#scaler #screen .pxfav>.pxfst i{font-style:normal;color:rgba(255,255,255,.22)}
+#scaler #screen .pxfav>.pxfst i.on{color:#F5C33B}
+#scaler #screen .pxfav>.pxfrc{display:block;margin-top:10px;text-align:center;font-size:15px;color:rgba(255,255,255,.5)}
 </style>
 <script>
 (()=>{
@@ -10524,6 +10531,20 @@ document.addEventListener("pointerup",e=>{const o=e.target.closest("#screen .roo
  setTimeout(()=>{if(o.classList.contains("pqno"))MISS.add(key(c));else if(o.classList.contains("pqok"))MISS.delete(key(c));paint()},90)},true);
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;paint()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});paint()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== Reviews score: stars + ratings count under the laurel ===== */
+(()=>{
+const cnt=()=>{const t=T[S.id];const n=(t&&t.say&&t.say.n)||"";const m=n.match(/([\d.,]+\s*[KLCr]*)\s*ratings/i);if(m)return m[1].replace(/\s+/g,"")+" ratings";
+ const sm=document.querySelector("#screen .pxs5 small");return sm?sm.textContent.trim():""};
+const run=()=>{document.querySelectorAll("#screen .pxfav").forEach(f=>{const sc=parseFloat((f.querySelector(".n b")||{}).textContent)||0;const k=S.id+"|"+sc;
+ if(f.dataset.pxst===k&&f.querySelector(".pxfst"))return;f.dataset.pxst=k;f.querySelectorAll(".pxfst,.pxfrc").forEach(x=>x.remove());
+ const full=Math.round(sc);const st=Array.from({length:5},(_,i)=>`<i class="${i<full?"on":""}">★</i>`).join("");
+ const h=f.querySelector("h4");(h||f.querySelector(".n")).insertAdjacentHTML("afterend",`<div class="pxfst" aria-label="${sc} out of 5">${st}</div><small class="pxfrc">${cnt()}</small>`)})};
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 })();
 </script>
