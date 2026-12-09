@@ -3138,7 +3138,7 @@ const TEAM={MON:["Monsoons","#F2A93B"],THU:["Thunder","#2F7DF6"],CTY:["City FC",
 const LDN=["cover_drive","neha","lanka_lion","mumbaikar","priya.s","arjun_k","rahul_07","meera","sana","kiwi_fan","ravi.t"];
 function teamBadge(t,i){const m=t.teams&&t.teams[i];if(!m)return "";return m.img?`<img class="tfl ${m.rd?"rd":""}" src="${m.img}" alt="">`:`<span class="tcr" style="background:${m.bg};color:${m.fg}">${m.crest}</span>`}
 function liveHead(t){const long=(t.teams[0].n+t.teams[1].n).length>15;
- const st=t.st||{};const top=LS==="up"?`<span class="lvb up">UPCOMING</span><span>${esc(st.when)}</span>`:LS==="end"?`<span class="lvb end">ENDED</span><span>${esc(t.watching)} watched</span>`:``;
+ const st=t.st||{};const top=LS==="up"?`<span class="lvb up">UPCOMING</span><span>${esc(st.when)}</span>`:LS==="end"?`<span class="lvb end">ENDED</span>`:``;
  return `<div class="lvh"><div class="lvt">${top}</div>
  <div class="lvteams ${long?"sm":""}">${teamBadge(t,0)}<b>${esc(t.teams[0].n)}</b><em>vs</em><b>${esc(t.teams[1].n)}</b>${teamBadge(t,1)}</div>
  <p class="lvv">${esc(t.venue)}</p>${LS==="up"?`<div class="lcd" id="lcd" data-s="${st.cd}">${cdFmt(st.cd)}</div><p class="lcs">${esc(st.waiting)} people set a reminder</p>`:LS==="end"?`<div class="lres"><b>${esc(st.result)}</b><span>Player of the match · ${esc(st.pom)}</span></div>`:""}</div>`}
@@ -10285,6 +10285,9 @@ setTimeout(go,0);
 #screen .ldav.pxme img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 #scaler #screen #rxc .rx-dock>.pxcav{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;align-self:center;margin-right:10px}
 #scaler #screen #rxc .rx-dock>.pxcav img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* live: tags hidden by default */
+#scaler #screen.pxlvnotag #pg>.lvh .pfr{display:none!important}
 </style>
 <script>
 (()=>{
@@ -10442,6 +10445,26 @@ const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;
  const d=sc.querySelector("#rxc .rx-dock");if(d&&!d.querySelector(":scope>.pxcav"))d.insertAdjacentHTML("afterbegin",`<span class="pxcav"><img src="${meSrc()}" alt="You"></span>`);
  const ci=d&&d.querySelector(":scope>.pxcav img");if(ci&&ci.getAttribute("src")!==meSrc())ci.src=meSrc()};
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxlc]");if(b)window.__pxLcOn=b.dataset.pxlc==="on"},true);
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== Reactions poll last in the rail; no viewer counts on live; live tags option (hidden by default) ===== */
+(()=>{
+let LT="off";
+const ins=()=>{if(document.querySelector('#pxLt'))return;const row=document.querySelector('.srow');if(!row)return;
+ row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Live event tags<small>Tags like 3-match series, Day-night, Multi-cam under the venue</small></span><div class="seg sm" role="group" aria-label="Live event tags" id="pxLt"><button data-pxlt="off" aria-pressed="true">Hidden</button><button data-pxlt="on" aria-pressed="false">Shown</button></div></div>`)};
+ins();setTimeout(ins,500);addEventListener("load",ins);
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxlt]");if(!b)return;LT=b.dataset.pxlt;document.querySelectorAll("[data-pxlt]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ if(!(T[S.id]&&T[S.id].c==="live")){const c=document.querySelector('#cases [data-c="live"]');if(c)c.click()}run()},true);
+const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;
+ sc.classList.toggle("pxlvnotag",LT==="off");
+ sc.querySelectorAll(".rx-polls,#rxpolls").forEach(r=>{const x=r.querySelector(":scope>.mine-rxp"),m=r.querySelector(":scope>.pxpmore");
+  if(x){if(m){if(x.nextElementSibling!==m)r.insertBefore(x,m)}else if(r.lastElementChild!==x)r.appendChild(x)}});
+ if(T[S.id]&&T[S.id].c==="live"){const w=T[S.id].watching;if(w){const re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s*watch(ing|ed)","i");
+  sc.querySelectorAll("span,small,em,p,div").forEach(e=>{if(e.children.length===0&&re.test(e.textContent))e.textContent=e.textContent.replace(re,"").replace(/^\s*[·•|]\s*|\s*[·•|]\s*$/g,"").trim()})}}};
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
