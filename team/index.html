@@ -9908,6 +9908,8 @@ setTimeout(go,0);
 /* multiple reactions (option) */
 #scaler #screen.pxmulti .room.rx .rx-c.pxmix .pxrsum{display:flex!important}
 #scaler #screen.pxmulti .room.rx .rx-c.pxmix>[data-pxlike]>svg,#scaler #screen.pxmulti .room.rx .rx-c.pxmix>[data-pxlike]>img.pxcri,#scaler #screen.pxmulti .room.rx .rx-c.pxmix>[data-pxlike]>span:not(.pxrsum){display:none!important}
+
+#screen .pxlk.pxlkoff{display:none!important}
 </style>
 <script>
 (()=>{
@@ -10040,6 +10042,17 @@ ins();setTimeout(ins,500);addEventListener("load",ins);
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxmr]");if(!b)return;MR=b.dataset.pxmr;document.querySelectorAll("[data-pxmr]").forEach(x=>x.setAttribute("aria-pressed",x===b));apply();
  if(MR==="multi"&&typeof setView==="function"&&S.view!=="discuss"&&T[S.id]&&T[S.id].c!=="live")setView("discuss")},true);
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};apply();
+})();
+</script>
+<script>
+/* ===== "% liked this" only on the standout poster per rail ===== */
+(()=>{
+const run=()=>{const rows=new Set();document.querySelectorAll("#screen .pxlk").forEach(l=>{const im=l.closest(".im");const card=im&&im.parentElement;card&&card.parentElement&&rows.add(card.parentElement)});
+ rows.forEach(row=>{let best=null,bv=-1;row.querySelectorAll(".pxlk").forEach(l=>{const v=parseInt(l.textContent)||0;if(v>bv){bv=v;best=l}});
+  row.querySelectorAll(".pxlk").forEach(l=>l.classList.toggle("pxlkoff",!(l===best&&bv>=90)))})};
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{const sc=document.querySelector("#scaler")||document.body;new MutationObserver(sched).observe(sc,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 })();
 </script>
 </body></html>
