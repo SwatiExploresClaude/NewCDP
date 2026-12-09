@@ -8676,9 +8676,10 @@ function sync(){const D=typed();const scr=document.querySelector("#screen");if(!
    if(d.k==="lock"&&!s.shown){card.classList.add("pqhide");ft="Answer hidden so the options don't spoil it";
     if(!ops.querySelector(".pqlk"))ops.insertAdjacentHTML("beforeend",`<div class="pqlk"><b>Options may have spoilers</b><span>Seen it already? Reveal the options and answer.</span><div class="b"><button type="button" class="pqb pri" data-pqaw="${pi}">Already watched</button><button type="button" class="pqb" data-pqw="${pi}">${PLAY}Watch now</button></div></div>`)}
    else{ops.querySelector(".pqlk")?.remove();
-    if(s.pick==null)ft="Pick an answer";
-    else if(s.pick===d.a){opts[s.pick].classList.add("me");mark(s.pick,true);card.classList.add("pqfrozen");ft=`<span class="pqok-t">Spot on! You know this ${T[S.id].c==="tv"?"show":"film"} 🎉</span>`}
-    else{opts[s.pick].classList.add("me");mark(s.pick,false);ft="Not quite. Try again"}}}
+    const WN=`<button type="button" class="pqb sm pri pqwn" data-pqw="${pi}">${PLAY}Watch now</button>`;
+    if(s.pick==null)ft=s.miss?`<span class="pqno-t">Not quite. Try again</span>${WN}`:"Pick an answer";
+    else if(s.pick===d.a){s.miss=0;opts[s.pick].classList.add("me");mark(s.pick,true);card.classList.add("pqfrozen");ft=`<span class="pqok-t">Spot on! You know this ${T[S.id].c==="tv"?"show":"film"} 🎉</span>`}
+    else{s.miss=1;opts[s.pick].classList.add("me");mark(s.pick,false);ft=`<span class="pqno-t">Wrong answer. Try again</span>${WN}`}}}
   else if(d.k==="poll"){if(s.pick==null)ft="Tap an option to vote";else{card.classList.add("voted","pqfrozen");opts[s.pick].classList.add("me");ft=`<b>${d.f[s.pick]}%</b> users feel the same`}}
   else if(d.k==="pred"){const ph=phase();
    if(ph==="open"){if(s.pick!=null){card.classList.add("voted");opts[s.pick].classList.add("me");ft=`Your pick: <b>${esc(d.o[s.pick])}</b> · you can switch till the poll closes`}else ft="Make your prediction · share of votes shows after you pick";meta="Closes 1 hour after the match starts"}
@@ -10288,6 +10289,30 @@ setTimeout(go,0);
 
 /* live: tags hidden by default */
 #scaler #screen.pxlvnotag #pg>.lvh .pfr{display:none!important}
+
+/* live chat sheet: no grab handle */
+#scaler #screen #ldock .ldg{display:none!important}
+/* upcoming live: CTA sits above the countdown */
+#scaler #screen #pg>.pxupw{display:flex;flex-direction:column;align-items:center;text-align:center;margin:14px 18px 0}
+#scaler #screen #pg>.pxupw>.lcd{margin-top:4px!important}
+#scaler #screen #pg>.pxupw>.pxsum2{margin-top:12px!important}
+#scaler #screen #pg>.lvh>.lvt:not(:empty)+.pxtour{margin-top:12px!important}
+#scaler #screen #ldock .ldh2.ldh3{margin-top:3px!important}
+
+/* quiz wrong answer: Watch now CTA beside the message */
+#scaler #screen .rx-poll>.ft .pqwn{margin-left:auto;height:30px!important;padding:0 12px!important;font-size:12.5px!important;gap:5px}
+#scaler #screen .rx-poll>.ft .pqwn svg{width:10px;height:10px;fill:currentColor}
+#scaler #screen .rx-poll>.ft:has(.pqwn){display:flex;align-items:center;gap:10px}
+
+#scaler #screen .room.rx .rx-polls>.rx-poll .pmeta.pxmiss{position:relative}
+#scaler #screen .room.rx .rx-polls>.rx-poll .pmeta.pxmiss>*:not(.pxmissw){visibility:hidden!important}
+#scaler #screen .room.rx .rx-polls>.rx-poll .pmeta>.pxmissw{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:space-between;gap:10px;visibility:visible!important}
+#scaler #screen .room.rx .rx-polls>.rx-poll .pmeta>.pxmissw>b{font-size:13px;font-weight:600;color:#FF9B7A}
+#scaler #screen .room.rx .rx-polls>.rx-poll .pmeta>.pxmissw .pqwn{height:30px!important;padding:0 12px!important;font-size:12.5px!important;gap:5px;flex:none}
+#scaler #screen .room.rx .rx-polls>.rx-poll .pmeta>.pxmissw .pqwn svg{width:10px;height:10px}
+#scaler #screen .room.rx .rx-polls>.rx-poll .pmeta>.pxmissw>b{flex:0 1 auto!important;position:static!important;opacity:1!important;transform:none!important}
+#scaler #screen .room.rx .rx-polls>.rx-poll .pmeta>.pxmissw>.pqwn{margin-left:auto!important}
+#scaler #screen .room.rx .rx-polls>.rx-poll.rx-poll .pmeta.pmeta>span.pxmissw.pxmissw{display:flex!important;align-items:center!important;justify-content:space-between!important}
 </style>
 <script>
 (()=>{
@@ -10467,6 +10492,38 @@ const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;
   sc.querySelectorAll("span,small,em,p,div").forEach(e=>{if(e.children.length===0&&re.test(e.textContent))e.textContent=e.textContent.replace(re,"").replace(/^\s*[·•|]\s*|\s*[·•|]\s*$/g,"").trim()})}}};
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== Upcoming live: CTA above the countdown ===== */
+(()=>{
+const run=()=>{const pg=document.querySelector("#screen #pg");if(!pg)return;const h=pg.querySelector(":scope>.lvh");const cta=pg.querySelector(":scope>.pxlcta");
+ let w=pg.querySelector(":scope>.pxupw");
+ if(!h||!cta||!h.querySelector(":scope>.lcd")){if(w&&!(h&&w.childElementCount))w.remove();return}
+ if(!w){cta.insertAdjacentHTML("afterend",'<div class="pxupw"></div>');w=pg.querySelector(":scope>.pxupw")}
+ if(w.previousElementSibling!==cta)cta.after(w);
+ [":scope>.lcd",":scope>.lcs",":scope>.pxsum2"].forEach(q=>{const el=h.querySelector(q);if(el){w.querySelector(":scope>"+q.slice(7))?.remove();w.appendChild(el)}})};
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== Quiz wrong answer: keep the notice and offer Watch now until answered right ===== */
+(()=>{
+const MISS=new Set();const key=c=>S.id+":"+c.dataset.pi;
+const PL='<svg aria-hidden="true" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" fill="currentColor"/></svg>';
+const paint=()=>{document.querySelectorAll("#screen .room.rx .rx-polls>.rx-poll[data-pi]").forEach(c=>{const k=key(c);
+  if(c.querySelector(".rx-opt.pqok")){MISS.delete(k)}
+  const pm=c.querySelector(".pmeta");if(!pm)return;const on=MISS.has(k);pm.classList.toggle("pxmiss",on);
+  let w=pm.querySelector(":scope>.pxmissw");
+  if(on&&!w)pm.insertAdjacentHTML("beforeend",`<span class="pxmissw"><b>✗ Wrong answer · try again</b><button type="button" class="pqb sm pri pqwn" data-pqw="${c.dataset.pi}">${PL}Watch now</button></span>`);
+  else if(!on&&w)w.remove()})};
+document.addEventListener("pointerup",e=>{const o=e.target.closest("#screen .room.rx .rx-opt");if(!o)return;const c=o.closest(".rx-poll[data-pi]");if(!c)return;
+ setTimeout(()=>{if(o.classList.contains("pqno"))MISS.add(key(c));else if(o.classList.contains("pqok"))MISS.delete(key(c));paint()},90)},true);
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;paint()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});paint()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 })();
 </script>
