@@ -10279,6 +10279,12 @@ setTimeout(go,0);
 
 /* spoiler-ahead poll card: both CTAs rectangular like Watch now */
 #scaler #screen .room.rx .mine-splk .b .pqb{border-radius:5px!important}
+
+/* composer avatars */
+#screen .ldav.pxme{padding:0;overflow:hidden;background:none!important;border:0!important}
+#screen .ldav.pxme img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+#scaler #screen #rxc .rx-dock>.pxcav{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;align-self:center;margin-right:10px}
+#scaler #screen #rxc .rx-dock>.pxcav img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 <script>
 (()=>{
@@ -10366,10 +10372,10 @@ window.addEventListener("click",e=>{const b=e.target.closest("[data-pxfps]");if(
 <script>
 /* ===== Option: Watch button inside the live chat ===== */
 (()=>{
-let LC="off";
+let LC="on";
 const apply=()=>{const sc=document.querySelector("#screen");sc&&sc.classList.toggle("pxdcon",LC==="on")};
 const ins=()=>{if(document.querySelector('#pxLc'))return;const row=document.querySelector('.srow');if(!row)return;
- row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Watch button in live chat<small>Keep a Watch now button in the chat header while the chat is open</small></span><div class="seg sm" role="group" aria-label="Watch button in live chat" id="pxLc"><button data-pxlc="off" aria-pressed="true">Off</button><button data-pxlc="on" aria-pressed="false">On</button></div></div>`)};
+ row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Watch button in live chat<small>Keep a Watch now button in the chat header while the chat is open</small></span><div class="seg sm" role="group" aria-label="Watch button in live chat" id="pxLc"><button data-pxlc="off" aria-pressed="false">Off</button><button data-pxlc="on" aria-pressed="true">On</button></div></div>`)};
 ins();setTimeout(ins,500);addEventListener("load",ins);
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxlc]");if(!b)return;LC=b.dataset.pxlc;document.querySelectorAll("[data-pxlc]").forEach(x=>x.setAttribute("aria-pressed",x===b));
  if(LC==="on"&&!(T[S.id]&&T[S.id].c==="live")){const c=document.querySelector('#cases [data-c="live"]');if(c)c.click()}apply()},true);
@@ -10421,6 +10427,23 @@ const run=()=>{const rows=new Set();document.querySelectorAll("#screen .pxlk").f
   row.querySelectorAll(".pxlk").forEach(l=>l.classList.toggle("pxlkoff",!(l===best&&bv>=90)))})};
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{const sc=document.querySelector("#scaler")||document.body;new MutationObserver(sched).observe(sc,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== Composer avatars: real avatar next to the input (Discuss + live chat), live chat header Watch CTA default on ===== */
+(()=>{
+const meSrc=()=>{try{if(typeof U==="object"&&U.av!=null&&U.av>=0)return `assets/av${(U.av%8)+1}.jpg`}catch(_){}return "assets/av3.jpg"};
+const _ld=window.ldavHTML;
+window.ldavHTML=function(){const h=_ld?_ld():"";if(/pxav/.test(h))return h;return `<span class="ldav pxme"><img src="${meSrc()}" alt="You"></span>`};
+const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;
+ if(!sc.classList.contains("pxdcon")&&window.__pxLcOn!==false)sc.classList.add("pxdcon");
+ sc.querySelectorAll(".ldav:not(.pxav):not(.pxme)").forEach(a=>{a.outerHTML=window.ldavHTML()});
+ const d=sc.querySelector("#rxc .rx-dock");if(d&&!d.querySelector(":scope>.pxcav"))d.insertAdjacentHTML("afterbegin",`<span class="pxcav"><img src="${meSrc()}" alt="You"></span>`);
+ const ci=d&&d.querySelector(":scope>.pxcav img");if(ci&&ci.getAttribute("src")!==meSrc())ci.src=meSrc()};
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxlc]");if(b)window.__pxLcOn=b.dataset.pxlc==="on"},true);
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 })();
 </script>
