@@ -8609,7 +8609,7 @@ const CHEV='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" s
 function tour(){const lvh=document.querySelector("#screen #pg .lvh");if(!lvh||!AMB())return;const t=TOUR[S.id];if(!t||lvh.querySelector(".pxtour"))return;
  const tg=lvh.querySelector(".lvteams");if(tg)tg.insertAdjacentHTML("beforebegin",`<button type="button" class="pxtour" data-pxtour="${S.id}"><span>${esc(t[0])}</span>${CHEV}</button>`)}
 window.addEventListener("click",e=>{
- const c=e.target.closest("#screen [data-pxcx]");if(c){e.stopImmediatePropagation();e.preventDefault();const d=document.querySelector("#screen #ldock");const want=!BIG;if(want&&d&&!d.classList.contains("open")){INT=true;d.querySelector("[data-ldtg]")?.click();INT=false}BIG=want;chat();setTimeout(chat,60);setTimeout(chat,400);return}
+ const c=e.target.closest("#screen [data-pxcx]");if(c){e.stopImmediatePropagation();e.preventDefault();const d=document.querySelector("#screen #ldock");const want=!BIG;if(want&&d&&!d.classList.contains("open")){INT=true;try{if(typeof ldOpen==="function")ldOpen();else d.querySelector("[data-ldtg]")?.click()}catch(_){}if(typeof ldToggle==="function"&&!d.classList.contains("open"))ldToggle(true);INT=false}BIG=want;chat();setTimeout(chat,60);setTimeout(chat,400);return}
  if(e.target.closest("#screen [data-ldtg]")&&!INT){BIG=false;setTimeout(chat,0)}
  const tr=e.target.closest("#screen [data-pxtour]");if(tr){e.stopImmediatePropagation();toast("Opening "+TOUR[tr.dataset.pxtour][0].split(" · ")[0])}
  if(e.target.closest('#cases [data-c],[data-sub]'))BIG=false},true);
@@ -9889,6 +9889,11 @@ setTimeout(go,0);
 /* free preview strip follows the new corner */
 #scaler #screen #pg>button.play.pxfpb{border-radius:6px 6px 0 0!important}
 #scaler #screen #pg>.pxfps{border-radius:0 0 6px 6px!important}
+
+/* Watch button in live chat (option) */
+#scaler #screen.pxdcon #ldock .pxdcta{display:inline-flex!important}
+#scaler #screen.pxdcon #ldock .ldh2{padding-right:190px!important}
+#scaler #screen.pxdcon #ldock:has(.pxcx) .ldh2{padding-right:234px!important}
 </style>
 <script>
 (()=>{
@@ -9971,6 +9976,19 @@ const ins=()=>{if(document.querySelector('#pxFps'))return;const row=document.que
 if(row)row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Free preview<small>A small strip stuck to the Watch now button</small></span><div class="seg sm" role="group" aria-label="Free preview" id="pxFps"><button data-pxfps="off" aria-pressed="true">Off</button><button data-pxfps="strip" aria-pressed="false">Strip on CTA</button></div></div>`);};ins();setTimeout(ins,500);addEventListener("load",ins);
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxfps]");if(!b)return;FPS=b.dataset.pxfps;document.querySelectorAll("[data-pxfps]").forEach(x=>x.setAttribute("aria-pressed",x===b));
  if(!AMB()){const o=document.querySelector('#opts [data-o="1"]');o&&o.click()}if(T[S.id]&&T[S.id].c==="live"){const c=document.querySelector('#cases [data-c="movie"]');if(c){c.click();return}}render()},true);
+})();
+</script>
+<script>
+/* ===== Option: Watch button inside the live chat ===== */
+(()=>{
+let LC="off";
+const apply=()=>{const sc=document.querySelector("#screen");sc&&sc.classList.toggle("pxdcon",LC==="on")};
+const ins=()=>{if(document.querySelector('#pxLc'))return;const row=document.querySelector('.srow');if(!row)return;
+ row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Watch button in live chat<small>Keep a Watch now button in the chat header while the chat is open</small></span><div class="seg sm" role="group" aria-label="Watch button in live chat" id="pxLc"><button data-pxlc="off" aria-pressed="true">Off</button><button data-pxlc="on" aria-pressed="false">On</button></div></div>`)};
+ins();setTimeout(ins,500);addEventListener("load",ins);
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxlc]");if(!b)return;LC=b.dataset.pxlc;document.querySelectorAll("[data-pxlc]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ if(LC==="on"&&!(T[S.id]&&T[S.id].c==="live")){const c=document.querySelector('#cases [data-c="live"]');if(c)c.click()}apply()},true);
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};
 })();
 </script>
 </body></html>
