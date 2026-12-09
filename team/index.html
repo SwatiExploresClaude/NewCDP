@@ -9898,6 +9898,12 @@ setTimeout(go,0);
 /* Polls page back button = same as other pages' back button */
 #scaler #screen [data-minepl-x]{width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:rgba(255,255,255,.1)!important;-webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.08)!important;color:#fff!important}
 #scaler #screen [data-minepl-x] svg,#scaler #screen [data-minepl-x] svg *{width:20px!important;height:20px!important;stroke-width:2!important;fill:none!important;stroke:currentColor!important}
+
+/* show the reaction you picked in place of the heart (other comments stay plain) */
+#scaler #screen .room.rx .rx-c [data-pxlike].pxreacted>svg{display:none!important}
+#scaler #screen .room.rx .rx-c [data-pxlike].pxreacted>img.pxcri{display:block!important;width:24px!important;height:24px!important;object-fit:contain;animation:pxrpop .35s cubic-bezier(.34,1.6,.5,1)}
+#scaler #screen .room.rx .rx-c [data-pxlike].pxreacted>span:not(.pxrsum){display:block!important;color:rgba(255,255,255,.75)!important}
+@keyframes pxrpop{0%{transform:scale(.4)}100%{transform:scale(1)}}
 </style>
 <script>
 (()=>{
@@ -9993,6 +9999,20 @@ ins();setTimeout(ins,500);addEventListener("load",ins);
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxlc]");if(!b)return;LC=b.dataset.pxlc;document.querySelectorAll("[data-pxlc]").forEach(x=>x.setAttribute("aria-pressed",x===b));
  if(LC==="on"&&!(T[S.id]&&T[S.id].c==="live")){const c=document.querySelector('#cases [data-c="live"]');if(c)c.click()}apply()},true);
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};
+})();
+</script>
+<script>
+/* ===== Keep comment reactions after the list re-renders ===== */
+(()=>{
+const MEM={};const key=b=>{const c=b.closest(".rx-c,.rx-r");const p=c&&c.querySelector("p");return p?S.id+"|"+p.textContent.trim().slice(0,80):""};
+function sweep(){document.querySelectorAll("#screen .room.rx [data-pxlike]").forEach(b=>{const k=key(b);if(!k)return;
+ const im=b.querySelector("img.pxcri");
+ if(b.classList.contains("pxreacted")&&im){const r=(im.getAttribute("src").match(/rx\/(\w+)\.png/)||[])[1];if(r)MEM[k]=r;return}
+ const r=MEM[k];if(!r)return;
+ const sv=b.querySelector("svg");if(sv)sv.outerHTML=`<img class="pxcri" src="assets/rx/${r}.png" alt="">`;else if(!im)b.insertAdjacentHTML("afterbegin",`<img class="pxcri" src="assets/rx/${r}.png" alt="">`);
+ b.classList.add("pxreacted");b.setAttribute("aria-pressed","true");
+ const sp=b.querySelector(":scope>span:not(.pxrsum)");if(sp&&!sp.dataset.o){const t=sp.textContent.trim();sp.dataset.o=t;sp.textContent=/K|L/.test(t)?t:String((+t||0)+1)}})}
+let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;sweep()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["src","class"]});
 })();
 </script>
 </body></html>
