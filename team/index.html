@@ -9876,10 +9876,10 @@ setTimeout(go,0);
 #screen .pxavf .avsm i svg{width:11px;height:11px}
 
 /* free preview strip stuck to the CTA */
-#scaler #screen #pg>.pxfps{position:relative;z-index:1;display:flex;align-items:center;gap:6px;width:max-content;margin:16px 0 -1px 18px;padding:4px 10px 5px;border-radius:8px 8px 0 0;background:#6fd3c4;color:#0b2a26;font-size:11px;line-height:1.2}
+#scaler #screen #pg>.pxfps{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:6px;margin:0 18px 14px;padding:6px 12px 7px;border-radius:0 0 12px 12px;background:#6fd3c4;color:#0b2a26;font-size:11.5px;line-height:1.2}
 #scaler #screen #pg>.pxfps b{font-weight:800;font-style:italic;letter-spacing:.03em}
 #scaler #screen #pg>.pxfps span{font-weight:500;opacity:.8}
-#scaler #screen #pg>.pxfps+button.play.pxfpb{margin-top:0!important;border-top-left-radius:0!important;position:relative;z-index:2}
+#scaler #screen #pg>button.play.pxfpb{margin-bottom:0!important;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important;position:relative;z-index:2}
 </style>
 <script>
 (()=>{
@@ -9954,8 +9954,8 @@ function strip(){const b=document.querySelector("#screen #pg>button.play");const
  const t=T[S.id];const on=FPS==="strip"&&AMB()&&t&&t.c!=="live"&&b&&!/^soon/.test(S.sub||"");
  document.querySelector("#screen")?.classList.toggle("pxfpson",!!on);
  if(!on){ex&&ex.remove();b&&b.classList.remove("pxfpb");return}
- b.classList.add("pxfpb");if(ex&&ex.nextElementSibling===b)return;ex&&ex.remove();
- b.insertAdjacentHTML("beforebegin",`<div class="pxfps" aria-hidden="true"><b>FREE PREVIEW</b><span>First 10 min free</span></div>`)}
+ b.classList.add("pxfpb");if(ex&&ex.previousElementSibling===b)return;ex&&ex.remove();
+ b.insertAdjacentHTML("afterend",`<div class="pxfps" aria-hidden="true"><b>FREE PREVIEW</b><span>First 10 min free</span></div>`)}
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);strip();return r};
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;strip()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true});
 const ins=()=>{if(document.querySelector('#pxFps'))return;const row=document.querySelector('.srow');
