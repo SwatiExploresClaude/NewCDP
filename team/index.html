@@ -9880,6 +9880,15 @@ setTimeout(go,0);
 #scaler #screen #pg>.pxfps b{font-weight:800;font-style:italic;letter-spacing:.03em}
 #scaler #screen #pg>.pxfps span{font-weight:500;opacity:.8}
 #scaler #screen #pg>button.play.pxfpb{margin-bottom:0!important;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important;position:relative;z-index:2}
+
+/* ===== CTAs: silver gradient, gently rounded (reference) ===== */
+#scaler #screen{--ctag:linear-gradient(180deg,#ffffff 0%,#ececec 22%,#d2d2d2 52%,#b7b6b6 82%,#a4a4a4 100%)}
+#scaler #screen #pg button.play,#scaler #screen .pxlcta .play,#scaler #screen .pxnw,#scaler #screen .pxrxw,#scaler #screen .pqb.pri,#scaler #screen #ldock .pxdcta,#scaler #screen #pg>.pxrnc .b .p,#scaler #screen #pg>.pxrnt .p,#scaler #screen .pxchb .pqb.pri,#scaler #screen .pqend .go,#scaler #screen .pxgpx{background:var(--ctag)!important;color:#141416!important;border:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(0,0,0,.25)!important;border-radius:6px!important}
+#scaler #screen .pxnw,#scaler #screen .pxrxw,#scaler #screen .pqb.pri,#scaler #screen #ldock .pxdcta,#scaler #screen #pg>.pxrnt .p,#scaler #screen .pqend .go{border-radius:5px!important}
+#scaler #screen #pg button.play *,#scaler #screen .pxnw *,#scaler #screen .pxrxw *,#scaler #screen #ldock .pxdcta b{color:#141416!important}
+/* free preview strip follows the new corner */
+#scaler #screen #pg>button.play.pxfpb{border-radius:6px 6px 0 0!important}
+#scaler #screen #pg>.pxfps{border-radius:0 0 6px 6px!important}
 </style>
 <script>
 (()=>{
