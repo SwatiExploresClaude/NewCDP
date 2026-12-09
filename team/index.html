@@ -6568,7 +6568,7 @@ function langLine(full){const L=langsOf(S.id),cur=curLang();const ord=[cur,...L.
 const _syn=window.synHTML;
 window.synHTML=function(t){return _syn(t)};
 const _bn=window.bannersHTML;
-window.bannersHTML=function(t){return AMB()&&!BANNER?"":_bn(t)};
+window.bannersHTML=function(t){return AMB()&&!BANNER&&S.sub!=="banner1"?"":_bn(t)};
 const SUBS=["Off","English","Hindi"];let curSub="English";
 function langSheet(){const L=langsOf(S.id),cur=curLang();
  return `<div class="pxls" id="pxls"><div class="scrim" data-pxlx></div><div class="card" role="dialog" aria-label="Languages"><div class="grab"></div><h3>Audio languages</h3><p class="sub">Available in ${L.length} languages</p>
