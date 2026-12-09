@@ -9904,6 +9904,10 @@ setTimeout(go,0);
 #scaler #screen .room.rx .rx-c [data-pxlike].pxreacted>img.pxcri{display:block!important;width:24px!important;height:24px!important;object-fit:contain;animation:pxrpop .35s cubic-bezier(.34,1.6,.5,1)}
 #scaler #screen .room.rx .rx-c [data-pxlike].pxreacted>span:not(.pxrsum){display:block!important;color:rgba(255,255,255,.75)!important}
 @keyframes pxrpop{0%{transform:scale(.4)}100%{transform:scale(1)}}
+
+/* multiple reactions (option) */
+#scaler #screen.pxmulti .room.rx .rx-c.pxmix .pxrsum{display:flex!important}
+#scaler #screen.pxmulti .room.rx .rx-c.pxmix>[data-pxlike]>svg,#scaler #screen.pxmulti .room.rx .rx-c.pxmix>[data-pxlike]>img.pxcri,#scaler #screen.pxmulti .room.rx .rx-c.pxmix>[data-pxlike]>span:not(.pxrsum){display:none!important}
 </style>
 <script>
 (()=>{
@@ -10013,6 +10017,29 @@ function sweep(){document.querySelectorAll("#screen .room.rx [data-pxlike]").for
  b.classList.add("pxreacted");b.setAttribute("aria-pressed","true");
  const sp=b.querySelector(":scope>span:not(.pxrsum)");if(sp&&!sp.dataset.o){const t=sp.textContent.trim();sp.dataset.o=t;sp.textContent=/K|L/.test(t)?t:String((+t||0)+1)}})}
 let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;sweep()})}).observe(document.getElementById("scaler")||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["src","class"]});
+})();
+</script>
+<script>
+/* ===== Polls: no hover states ===== */
+(()=>{const RX=/rx-opt|rx-poll|vsb|rx-mini|lpo|pxpollc|pqb|pqlk|minepl|\.mpl/;
+function strip(list){for(let i=list.length-1;i>=0;i--){const r=list[i];if(r.cssRules&&!r.selectorText){try{strip(r.cssRules)}catch(e){}continue}
+ if(r.selectorText&&/:hover/.test(r.selectorText)){const parts=r.selectorText.split(",");const keep=parts.filter(x=>!(/:hover/.test(x)&&RX.test(x)));
+  if(keep.length===parts.length)continue;try{if(keep.length)r.selectorText=keep.join(",");else list===r.parentStyleSheet?.cssRules?r.parentStyleSheet.deleteRule(i):r.parentRule.deleteRule(i)}catch(e){}}}}
+function run(){for(const sh of document.styleSheets){try{strip(sh.cssRules)}catch(e){}}}
+run();addEventListener("load",run);setTimeout(run,1500);
+})();
+</script>
+<script>
+/* ===== Option: multiple reactions on Discuss comments ===== */
+(()=>{
+let MR="plain";
+const apply=()=>{const sc=document.querySelector("#screen");sc&&sc.classList.toggle("pxmulti",MR==="multi")};
+const ins=()=>{if(document.querySelector('#pxMr'))return;const row=document.querySelector('.srow');if(!row)return;
+ row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Comment reactions<small>Plain heart and count, or stacked multiple reactions</small></span><div class="seg sm" role="group" aria-label="Comment reactions" id="pxMr"><button data-pxmr="plain" aria-pressed="true">Plain</button><button data-pxmr="multi" aria-pressed="false">Multiple</button></div></div>`)};
+ins();setTimeout(ins,500);addEventListener("load",ins);
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxmr]");if(!b)return;MR=b.dataset.pxmr;document.querySelectorAll("[data-pxmr]").forEach(x=>x.setAttribute("aria-pressed",x===b));apply();
+ if(MR==="multi"&&typeof setView==="function"&&S.view!=="discuss"&&T[S.id]&&T[S.id].c!=="live")setView("discuss")},true);
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};apply();
 })();
 </script>
 </body></html>
