@@ -2373,7 +2373,7 @@ function startYT(){clearInterval(ytT);const t=T[S.id];if(!t||!ytOn(t))return;con
  ytT=setInterval(()=>{ytCmd("seekTo",[st,true]);ytCmd("playVideo")},8000)}
 function mediaHTML(t){const live=t.c==="live"&&LS==="live";
  const fp=`style="object-position:${t.focus||"center"}"`;const vis=t.video?`<img src="${t.art}" ${fp} alt=""><video src="${t.video}" ${fp} muted loop playsinline autoplay preload="auto" poster="${t.art}"></video>`:`<img class="kb" src="${t.art}" ${fp} alt="">`;
- return `<div class="media">${vis}${live?`<span class="livebadge"><i></i>LIVE</span><span class="lvw">${t.watching||""} watching</span><div class="score"><span>${t.score.map(s=>`<b>${s[0]}</b> ${s[1]} <small>${s[2]}</small>`).join("<br>")}</span></div>`:""}
+ return `<div class="media">${vis}${live?`<span class="livebadge"><i></i>LIVE</span><div class="score"><span>${t.score.map(s=>`<b>${s[0]}</b> ${s[1]} <small>${s[2]}</small>`).join("<br>")}</span></div>`:""}
  ${ytOn(t)?ytFrame("fg"):""}${live?"":partnerHTML(S.id)}<button class="fsb" data-act="fs" aria-label="Full screen"><svg aria-hidden="true" class="lu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" x2="14" y1="3" y2="10" /><line x1="3" x2="10" y1="21" y2="14" /></svg></button><button class="mute" data-act="mute" aria-label="${S.muted?"Unmute":"Mute"}">${S.muted?IC.mute:IC.unmute}</button>${live?"":`<span class="prog"><i></i></span>`}</div>`}
 const LANGS={wuthering:["English","Hindi"],hanuman:["Hindi","Telugu","Tamil","Kannada","Malayalam","Gujarati"],ramayana:["Hindi","English","Tamil","Telugu","Kannada","Malayalam"],jawan:["Hindi","Tamil","Telugu"],twelfth:["Hindi","Tamil","Telugu","Kannada","Malayalam"],rrr:["Telugu","Hindi","Tamil","Kannada","Malayalam"],farzi:["Hindi","Tamil","Telugu"],panchayat:["Hindi","Tamil","Telugu"],tmkoc:["Hindi","Telugu"]};
 const GX={dune:["Adventure","Drama"],oppen:["History","Drama"],barbie:["Fantasy","Satire"],spiderverse:["Animation","Adventure"],rrr:["Drama","Period"],jawan:["Drama","Revenge"],twelfth:["Biopic","Inspiring"],ramayana:["Mythology","Drama"],tlou:["Drama","Horror"],stranger:["Horror","Mystery"],farzi:["Drama","Comedy"],panchayat:["Drama","Feel-good"],tmkoc:["Family","Sitcom"]};
@@ -3138,7 +3138,7 @@ const TEAM={MON:["Monsoons","#F2A93B"],THU:["Thunder","#2F7DF6"],CTY:["City FC",
 const LDN=["cover_drive","neha","lanka_lion","mumbaikar","priya.s","arjun_k","rahul_07","meera","sana","kiwi_fan","ravi.t"];
 function teamBadge(t,i){const m=t.teams&&t.teams[i];if(!m)return "";return m.img?`<img class="tfl ${m.rd?"rd":""}" src="${m.img}" alt="">`:`<span class="tcr" style="background:${m.bg};color:${m.fg}">${m.crest}</span>`}
 function liveHead(t){const long=(t.teams[0].n+t.teams[1].n).length>15;
- const st=t.st||{};const top=LS==="up"?`<span class="lvb up">UPCOMING</span><span>${esc(st.when)}</span>`:LS==="end"?`<span class="lvb end">ENDED</span><span>${esc(t.watching)} watched</span>`:`<span class="lvb"><i></i>LIVE</span><span>${esc(t.watching)} watching</span>`;
+ const st=t.st||{};const top=LS==="up"?`<span class="lvb up">UPCOMING</span><span>${esc(st.when)}</span>`:LS==="end"?`<span class="lvb end">ENDED</span><span>${esc(t.watching)} watched</span>`:``;
  return `<div class="lvh"><div class="lvt">${top}</div>
  <div class="lvteams ${long?"sm":""}">${teamBadge(t,0)}<b>${esc(t.teams[0].n)}</b><em>vs</em><b>${esc(t.teams[1].n)}</b>${teamBadge(t,1)}</div>
  <p class="lvv">${esc(t.venue)}</p>${LS==="up"?`<div class="lcd" id="lcd" data-s="${st.cd}">${cdFmt(st.cd)}</div><p class="lcs">${esc(st.waiting)} people set a reminder</p>`:LS==="end"?`<div class="lres"><b>${esc(st.result)}</b><span>Player of the match · ${esc(st.pom)}</span></div>`:""}</div>`}
@@ -6651,7 +6651,7 @@ window.pillHTML=function(t){if(!AMB())return _pill(t);if(S.view==="discuss")retu
  return `<div class="pill fab pxfab">${fabBtn("Discuss",fmt(t.room)+" talking",'data-view="discuss"')}</div>`};
 const _ld=window.liveDockHTML;
 window.liveDockHTML=function(t){const h=_ld(t);if(!AMB())return h;const n=LS==="up"?fmt(t.room*4):LS==="end"?fmt(t.room*6):fmt(t.room*19);
- return h.replace(/<b>Live chat<\/b><span>[^<]*<\/span>/,`<b>Live chat</b><span class="pxlive"><em>LIVE</em>${esc(t.watching||"")} watching</span>`).replace('<div class="pill fab lfabw">','<div class="pill fab lfabw pxfab">').replace(/<button class="fabd" data-lfab([^>]*)>[\s\S]*?<\/button>/,(m,a)=>fabBtn("Live chat",n+(LS==="up"?" waiting":" chatting"),"data-lfab"+a.replace(/aria-label="[^"]*"/,"")))};
+ return h.replace(/<b>Live chat<\/b><span>[^<]*<\/span>/,`<b>Live chat</b>`).replace('<div class="pill fab lfabw">','<div class="pill fab lfabw pxfab">').replace(/<button class="fabd" data-lfab([^>]*)>[\s\S]*?<\/button>/,(m,a)=>fabBtn("Live chat",n+(LS==="up"?" waiting":" chatting"),"data-lfab"+a.replace(/aria-label="[^"]*"/,"")))};
 /* ---------- Discuss page (L2) ---------- */
 const POOL={
  ramayana:[["riya.k","Ayodhya at night on a big TV. I paused just to look at it.",2400],["arjun_k","Ravana's entry gave me chills. The score in that scene is something else.",1800],["dev.writes","First hour is slow, but the forest chapters pay it all off.",960],["kavya.s","Watched with my grandparents. Nani knew every line before it came.",1500],["mumbaikar","Ranbir is so calm as Ram. Not one scene where he raises his voice.",840],["neha_m","The bow-breaking scene in Mithila. Whole room clapped at home.",1200],["priya.s","Watching the Tamil dub tonight, curious how the songs land.",310]],
@@ -9910,6 +9910,16 @@ setTimeout(go,0);
 #scaler #screen.pxmulti .room.rx .rx-c.pxmix>[data-pxlike]>svg,#scaler #screen.pxmulti .room.rx .rx-c.pxmix>[data-pxlike]>img.pxcri,#scaler #screen.pxmulti .room.rx .rx-c.pxmix>[data-pxlike]>span:not(.pxrsum){display:none!important}
 
 #screen .pxlk.pxlkoff{display:none!important}
+
+/* live CDP: no watching count, tighter header so Watch now sits higher */
+#scaler #screen #pg .lvh .lvt:empty{display:none!important}
+#scaler #screen #pg>.lvh{margin-top:14px!important;padding-top:0!important}
+#scaler #screen #pg>.lvh .pxtour{margin-top:0!important}
+#scaler #screen #pg>.lvh .lvteams{margin-top:14px!important}
+#scaler #screen #pg>.lvh .lvv{margin-top:8px!important}
+#scaler #screen #pg>.lvh .pfr{margin-top:16px!important}
+#scaler #screen #pg>.lvh .pxsum2{margin-top:12px!important}
+#scaler #screen #pg>.pxlcta{margin-top:16px!important}
 </style>
 <script>
 (()=>{
