@@ -10362,6 +10362,28 @@ setTimeout(go,0);
 #scaler #screen .pxfav>.pxrsc.hi .s1{background:#e5534b!important}#scaler #screen .pxfav>.pxrsc.hi .s2{background:#ee8a3d!important}#scaler #screen .pxfav>.pxrsc.hi .s3{background:#e8c13a!important}#scaler #screen .pxfav>.pxrsc.hi .s4{background:#9bcf4a!important}#scaler #screen .pxfav>.pxrsc.hi .s5{background:#3dbb6e!important}
 #scaler #screen .pxfav>.pxrsc.lo .s1{background:#3dbb6e!important}#scaler #screen .pxfav>.pxrsc.lo .s2{background:#9bcf4a!important}#scaler #screen .pxfav>.pxrsc.lo .s3{background:#e8c13a!important}#scaler #screen .pxfav>.pxrsc.lo .s4{background:#ee8a3d!important}#scaler #screen .pxfav>.pxrsc.lo .s5{background:#e5534b!important}
 #scaler #screen .pxfav>.pxrsc .pxbar u{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #14161a,0 1px 4px rgba(0,0,0,.5)}
+
+/* inline write-a-review + info icon (scale bar under the overall rating retired) */
+#scaler #screen .pxfav>.pxrsc{display:none!important}
+#scaler #screen .pxwr .hd b{display:inline-flex!important;align-items:center;gap:6px}
+#scaler #screen .pxwr .pxwi{display:inline-grid;place-items:center;width:22px;height:22px;padding:0;border:0;background:none;color:rgba(255,255,255,.55)}
+#scaler #screen .pxwr .pxwi svg{width:16px;height:16px}
+#scaler #screen .pxwr .pxwi[aria-expanded="true"]{color:#fff}
+#scaler #screen .pxwr .pxwtip{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.08);font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.8)}
+#scaler #screen .pxwr .pxwin{margin-top:4px;border-radius:12px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);padding:10px 12px 8px}
+#scaler #screen .pxwr .pxwin:focus-within{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+#scaler #screen .pxwr .pxwta{display:block;width:100%;min-height:44px;resize:none;border:0;outline:0;background:none;color:#fff;font:inherit;font-size:14px;line-height:1.45}
+#scaler #screen .pxwr .pxwta::placeholder{color:rgba(255,255,255,.45)}
+#scaler #screen .pxwr .pxwft{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+#scaler #screen .pxwr .pxwcnt{font-size:11.5px;color:rgba(255,255,255,.4)}
+#scaler #screen .pxwr .pxwpost{height:32px;padding:0 16px;border:0;border-radius:5px;background:var(--ctag);color:#141416;font-size:13px;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(0,0,0,.25)}
+#scaler #screen .pxwr .pxwpost:disabled{background:rgba(255,255,255,.12);color:rgba(255,255,255,.4);box-shadow:none}
+#scaler #screen .pxwr .pxwi svg{fill:none!important}
+#scaler #screen .pxwr .pxwi svg *{fill:none!important}
+#scaler #screen .pxrv.pxmine .lav{position:relative;overflow:hidden}
+#scaler #screen .pxrv.pxmine .lav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+#scaler #screen .pxrv.pxmine.pxnew{animation:pxnewrv 1.6s ease}
+@keyframes pxnewrv{0%{background:rgba(255,255,255,.12)}100%{background:transparent}}
 </style>
 <script>
 (()=>{
@@ -10622,7 +10644,7 @@ const _render=window.render;window.render=function(){const r=_render.apply(this,
 (()=>{
 let RS="hi";/* hi: 1 = Bad, 5 = Good · lo: 1 = Good, 5 = Bad · off */
 const ins=()=>{if(document.querySelector('#pxRsc'))return;const row=document.querySelector('.srow');if(!row)return;
- row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Rating scale<small>Scale guide next to the overall rating in Reviews</small></span><div class="seg sm" role="group" aria-label="Rating scale" id="pxRsc"><button data-pxrsc="lo" aria-pressed="false">1 Good · 5 Bad</button><button data-pxrsc="hi" aria-pressed="true">1 Bad · 5 Good</button><button data-pxrsc="off" aria-pressed="false">Off</button></div></div>`)};
+ row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Rating scale<small>Info icon on Write a review explains the 1–5 scale</small></span><div class="seg sm" role="group" aria-label="Rating scale" id="pxRsc"><button data-pxrsc="lo" aria-pressed="false">1 Good · 5 Bad</button><button data-pxrsc="hi" aria-pressed="true">1 Bad · 5 Good</button><button data-pxrsc="off" aria-pressed="false">Off</button></div></div>`)};
 ins();setTimeout(ins,500);addEventListener("load",ins);
 const html=sc=>{const lo=RS==="lo";const pos=Math.max(0,Math.min(1,(sc-1)/4));
  const segs=[1,2,3,4,5].map(n=>`<em class="s${n}"></em>`).join("");
@@ -10639,6 +10661,47 @@ window.addEventListener("click",e=>{const b=e.target.closest("[data-pxrsc]");if(
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== Write a review: rate + write inline (no bottom sheet); rating scale in an info icon ===== */
+(()=>{
+const ST={};const st=()=>ST[S.id]||(ST[S.id]={n:0,t:""});
+const scale=()=>{const b=document.querySelector('[data-pxrsc][aria-pressed="true"]');return b?b.dataset.pxrsc:"hi"};
+const tip=()=>scale()==="lo"?"Rate from 1 to 5: 1 = Good, 5 = Bad":"Rate from 1 to 5: 1 = Bad, 5 = Good";
+const paint=w=>{const s=st();w.querySelectorAll(".pxwst [data-pxwrs]").forEach(x=>x.classList.toggle("on",s.n>0&&+x.dataset.pxwrs<=s.n));
+ const p=w.querySelector(".pxwpost");if(p)p.disabled=!s.n;const c=w.querySelector(".pxwcnt");if(c)c.textContent=s.t.length+"/300"};
+const enhance=()=>{const w=document.querySelector("#screen .pxwr");if(!w)return;
+ const ib=w.querySelector(".pxwi");const sc=scale();
+ if(!w.classList.contains("pxinl")){w.classList.add("pxinl");
+  const tx=w.querySelector(":scope>.tx");if(tx)tx.outerHTML=`<div class="pxwin"><textarea class="pxwta" rows="2" maxlength="300" placeholder="Tell other fans what you think…" aria-label="Your review"></textarea><div class="pxwft"><small class="pxwcnt">0/300</small><button type="button" class="pxwpost" disabled>Post</button></div></div>`;
+  const ta=w.querySelector(".pxwta");if(ta)ta.value=st().t}
+ const hd=w.querySelector(".hd");
+ if(sc==="off"){ib&&ib.remove();w.querySelector(".pxwtip")?.remove()}
+ else if(hd&&!ib){hd.querySelector("b").insertAdjacentHTML("beforeend",`<button type="button" class="pxwi" aria-label="How the rating scale works" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button>`)}
+ const tp=w.querySelector(".pxwtip");if(tp)tp.textContent=tip();
+ paint(w);mine()};
+const mine=()=>{const L=document.querySelector("#screen #body .pxrvs");if(!L)return;const R=((U.rev||{})[S.id]||[]);const k=S.id+"|"+R.length;
+ if(L.dataset.pxmine===k&&L.querySelectorAll(":scope>.pxrv.pxmine").length===R.length)return;L.dataset.pxmine=k;L.querySelectorAll(":scope>.pxrv.pxmine").forEach(x=>x.remove());
+ const nm=(U.name||"You").replace(/[<>&]/g,"");const av=(typeof U==="object"&&U.av!=null&&U.av>=0)?`assets/av${(U.av%8)+1}.jpg`:"assets/av3.jpg";
+ L.insertAdjacentHTML("afterbegin",R.map(r=>`<div class="pxrv pxmine"><span class="lav pxav" aria-hidden="true"><img class="pxavi" src="${av}" alt=""></span><div><div class="h"><b>${nm}</b><span class="imr">★ <b>${r.s}</b>/5</span><small>now</small></div><p>${String(r.t).replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}</p></div></div>`).join(""))};
+const post=w=>{const s=st();if(!s.n)return;const body=s.t.trim();U.myr=U.myr||{};U.myr[S.id]=s.n;
+ if(body.length>=3){U.rev=U.rev||{};(U.rev[S.id]=U.rev[S.id]||[]).unshift({s:s.n,t:body})}
+ try{save()}catch(_){}
+ const n=s.n;ST[S.id]={n:0,t:""};toast(body.length>=3?`Rated ${n}/5 · review posted`:`Rated ${n}/5`);
+ const y=document.querySelector("#screen #pg")?.scrollTop;render();const pg=document.querySelector("#screen #pg");if(pg&&y!=null)pg.scrollTop=y;setTimeout(()=>{enhance();const m=document.querySelector("#screen .pxrv.pxmine");if(m){m.classList.add("pxnew");m.scrollIntoView({block:"center",behavior:"smooth"})}},120)};
+window.addEventListener("click",e=>{const w=e.target.closest("#screen .pxwr");if(!w)return;
+ const sb=e.target.closest("[data-pxwrs]");if(sb){e.stopImmediatePropagation();e.preventDefault();const n=+sb.dataset.pxwrs;if(n>0){st().n=st().n===n?0:n;paint(w)}else w.querySelector(".pxwta")?.focus();return}
+ const ib=e.target.closest(".pxwi");if(ib){e.stopImmediatePropagation();e.preventDefault();let t=w.querySelector(".pxwtip");
+  if(t){t.remove();ib.setAttribute("aria-expanded","false")}else{w.querySelector(".hd").insertAdjacentHTML("afterend",`<p class="pxwtip" role="note">${tip()}</p>`);ib.setAttribute("aria-expanded","true")}return}
+ const pb=e.target.closest(".pxwpost");if(pb){e.stopImmediatePropagation();e.preventDefault();post(w);return}
+ if(e.target.closest(".pxwta,.pxwin"))e.stopImmediatePropagation()},true);
+window.addEventListener("input",e=>{if(!e.target.classList||!e.target.classList.contains("pxwta"))return;st().t=e.target.value;const w=e.target.closest(".pxwr");w&&paint(w)},true);
+window.addEventListener("keydown",e=>{if(e.target.classList&&e.target.classList.contains("pxwta"))e.stopPropagation()},true);
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;enhance()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});enhance()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+window.addEventListener("click",e=>{if(e.target.closest("[data-pxrsc]"))setTimeout(()=>{document.querySelector("#screen .pxwr .pxwi")?.remove();enhance()},50)});
 })();
 </script>
 </body></html>
