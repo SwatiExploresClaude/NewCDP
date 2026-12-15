@@ -10342,6 +10342,16 @@ setTimeout(go,0);
 #scaler #screen #pg .pfr .pxt.pxstar b{font-size:16px!important;font-weight:800!important;color:#fff!important}
 #scaler #screen #pg .pfr .pxt.pxstar small{color:rgba(255,236,180,.8)!important;font-weight:600!important}
 #scaler #screen #pg .pfr .pxt.pxstar img{width:18px!important;height:18px!important}
+
+/* More like this: grid only */
+#scaler #screen.pxmltg #body .pxrl>.pxrr{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px 10px!important;overflow:visible!important;scroll-snap-type:none!important}
+#scaler #screen.pxmltg #body .pxrl:not(.pxhg)>.pxrr{padding-right:18px!important}
+#scaler #screen.pxmltg #body .pxrl:not(.pxhg)>.pxrr.px169r>.pxp.px169,#scaler #screen.pxmltg #body .pxrl>.pxrr>*{flex:none!important;width:auto!important;min-width:0!important;max-width:none!important}
+#scaler #screen.pxmltg #body .pxrl>.pxrr>*{width:auto!important;min-width:0!important;flex:none!important;max-width:none!important}
+#scaler #screen.pxmltg #body .pxrl>.pxrr>* .im,#scaler #screen.pxmltg #body .pxrl>.pxrr>* .th{width:100%!important}
+
+#scaler #screen #body .pxp.px169 .pxlk{top:8px!important;bottom:auto!important;right:8px!important;left:auto!important;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.55);text-shadow:none!important}
+#scaler #screen #body .pxp.px169 .px169l.txt{font-size:12.5px!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:80%}
 </style>
 <script>
 (()=>{
@@ -10582,6 +10592,19 @@ const run=()=>{document.querySelectorAll("#screen #body .pxrr>.pxp[data-go]").fo
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== Option: More like this as grid only (no horizontal rails) ===== */
+(()=>{
+let MG="rails";
+const ins=()=>{if(document.querySelector('#pxMg'))return;const row=document.querySelector('.srow');if(!row)return;
+ row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>More like this layout<small>Horizontal rails, or every section as a grid with no sideways scrolling</small></span><div class="seg sm" role="group" aria-label="More like this layout" id="pxMg"><button data-pxmg="rails" aria-pressed="true">Rails</button><button data-pxmg="grid" aria-pressed="false">Grid only</button></div></div>`)};
+ins();setTimeout(ins,500);addEventListener("load",ins);
+const apply=()=>{const sc=document.querySelector("#screen");sc&&sc.classList.toggle("pxmltg",MG==="grid")};
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxmg]");if(!b)return;MG=b.dataset.pxmg;document.querySelectorAll("[data-pxmg]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ if(T[S.id]&&T[S.id].c==="live"){const c=document.querySelector('#cases [data-c="movie"]');if(c)c.click()}apply()},true);
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};apply();
 })();
 </script>
 </body></html>
