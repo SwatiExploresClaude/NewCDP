@@ -10352,6 +10352,16 @@ setTimeout(go,0);
 
 #scaler #screen #body .pxp.px169 .pxlk{top:8px!important;bottom:auto!important;right:8px!important;left:auto!important;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.55);text-shadow:none!important}
 #scaler #screen #body .pxp.px169 .px169l.txt{font-size:12.5px!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:80%}
+
+/* rating scale indicator */
+#scaler #screen .pxfav>.pxrsc{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 0;font-size:12px;color:rgba(255,255,255,.62)}
+#scaler #screen .pxfav>.pxrsc .e{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap}
+#scaler #screen .pxfav>.pxrsc .e b{font-size:13px;font-weight:700;color:#fff}
+#scaler #screen .pxfav>.pxrsc .pxbar{position:relative;display:flex;gap:3px;width:120px}
+#scaler #screen .pxfav>.pxrsc .pxbar em{flex:1;height:6px;border-radius:3px}
+#scaler #screen .pxfav>.pxrsc.hi .s1{background:#e5534b!important}#scaler #screen .pxfav>.pxrsc.hi .s2{background:#ee8a3d!important}#scaler #screen .pxfav>.pxrsc.hi .s3{background:#e8c13a!important}#scaler #screen .pxfav>.pxrsc.hi .s4{background:#9bcf4a!important}#scaler #screen .pxfav>.pxrsc.hi .s5{background:#3dbb6e!important}
+#scaler #screen .pxfav>.pxrsc.lo .s1{background:#3dbb6e!important}#scaler #screen .pxfav>.pxrsc.lo .s2{background:#9bcf4a!important}#scaler #screen .pxfav>.pxrsc.lo .s3{background:#e8c13a!important}#scaler #screen .pxfav>.pxrsc.lo .s4{background:#ee8a3d!important}#scaler #screen .pxfav>.pxrsc.lo .s5{background:#e5534b!important}
+#scaler #screen .pxfav>.pxrsc .pxbar u{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #14161a,0 1px 4px rgba(0,0,0,.5)}
 </style>
 <script>
 (()=>{
@@ -10605,6 +10615,30 @@ const apply=()=>{const sc=document.querySelector("#screen");sc&&sc.classList.tog
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxmg]");if(!b)return;MG=b.dataset.pxmg;document.querySelectorAll("[data-pxmg]").forEach(x=>x.setAttribute("aria-pressed",x===b));
  if(T[S.id]&&T[S.id].c==="live"){const c=document.querySelector('#cases [data-c="movie"]');if(c)c.click()}apply()},true);
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};apply();
+})();
+</script>
+<script>
+/* ===== Rating scale indicator next to the overall rating (two versions) ===== */
+(()=>{
+let RS="hi";/* hi: 1 = Bad, 5 = Good · lo: 1 = Good, 5 = Bad · off */
+const ins=()=>{if(document.querySelector('#pxRsc'))return;const row=document.querySelector('.srow');if(!row)return;
+ row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Rating scale<small>Scale guide next to the overall rating in Reviews</small></span><div class="seg sm" role="group" aria-label="Rating scale" id="pxRsc"><button data-pxrsc="lo" aria-pressed="false">1 Good · 5 Bad</button><button data-pxrsc="hi" aria-pressed="true">1 Bad · 5 Good</button><button data-pxrsc="off" aria-pressed="false">Off</button></div></div>`)};
+ins();setTimeout(ins,500);addEventListener("load",ins);
+const html=sc=>{const lo=RS==="lo";const pos=Math.max(0,Math.min(1,(sc-1)/4));
+ const segs=[1,2,3,4,5].map(n=>`<em class="s${n}"></em>`).join("");
+ return `<div class="pxrsc ${lo?"lo":"hi"}" role="img" aria-label="Rating scale: 1 is ${lo?"good":"bad"}, 5 is ${lo?"bad":"good"}. This title: ${sc}">
+  <span class="e"><b>1</b>${lo?"Good":"Bad"}</span><span class="pxbar">${segs}<u style="left:${(pos*100).toFixed(1)}%"></u></span><span class="e"><b>5</b>${lo?"Bad":"Good"}</span></div>`};
+const run=()=>{document.querySelectorAll("#screen .pxfav").forEach(f=>{const sc=parseFloat((f.querySelector(".n b")||{}).textContent)||0;const k=RS+"|"+S.id+"|"+sc;
+ const ex=f.querySelector(":scope>.pxrsc");if(RS==="off"){ex&&ex.remove();delete f.dataset.pxrsk;return}
+ if(f.dataset.pxrsk===k&&ex)return;f.dataset.pxrsk=k;ex&&ex.remove();
+ const anchor=f.querySelector(":scope>.pxfrc")||f.querySelector(":scope>.pxfst")||f.querySelector(":scope>.n");anchor.insertAdjacentHTML("afterend",html(sc))})};
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxrsc]");if(!b)return;RS=b.dataset.pxrsc;document.querySelectorAll("[data-pxrsc]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ if(RS!=="off"){const t=T[S.id];if(t&&t.c==="live"){const c=document.querySelector('#cases [data-c="movie"]');if(c)c.click()}
+  setTimeout(()=>{const tb=[...document.querySelectorAll('#screen .tabs > *')].find(x=>/Reviews/.test(x.textContent));if(tb&&!tb.classList.contains("on"))tb.click();setTimeout(()=>{run();document.querySelector("#screen .pxfav")?.scrollIntoView({block:"center",behavior:"smooth"})},300)},200)}
+ run()},true);
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 })();
 </script>
 </body></html>
