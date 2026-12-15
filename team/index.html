@@ -10384,6 +10384,48 @@ setTimeout(go,0);
 #scaler #screen .pxrv.pxmine .lav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
 #scaler #screen .pxrv.pxmine.pxnew{animation:pxnewrv 1.6s ease}
 @keyframes pxnewrv{0%{background:rgba(255,255,255,.12)}100%{background:transparent}}
+
+/* ===== dynamic rating colours ===== */
+#scaler #screen #pg .pfr .pxt.pxstar[style*="--rc"]{background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 26%,transparent),color-mix(in srgb,var(--rc) 12%,transparent))!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc) 55%,transparent)!important}
+#scaler #screen #pg .pfr .pxt.pxstar[style*="--rc"] small{color:color-mix(in srgb,var(--rc) 55%,#fff)!important}
+#scaler #screen .pxfav[style*="--rc"]>.pxfst i.on{color:var(--rc)!important}
+#scaler #screen .pxrv .imr[style*="--rc"]{color:var(--rc)!important;background:color-mix(in srgb,var(--rc) 16%,transparent)!important}
+#scaler #screen .pxrv .imr[style*="--rc"] b{color:var(--rc)!important}
+#scaler #screen .pxwr .pxwst[style*="--rc"] button.on path{fill:var(--rc)!important;stroke:var(--rc)!important}
+
+/* ===== renewal: no strip above the trailer; banner below the CTA ===== */
+#scaler #screen #pg.pxrnv>.mine-rt,#scaler #screen #pg.pxrnv>.mine-rtsep,#scaler #screen #pg.pxrnv>.mine-ssbg,#scaler #screen #pg.pxrnv>.pxrn{display:none!important}
+#scaler #screen #pg>.pxrnb{display:flex;align-items:center;gap:12px;margin:12px 18px 4px;padding:12px 12px 12px 14px;border-radius:14px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+#scaler #screen #pg>.pxrnb .d{display:flex;flex-direction:column;align-items:center;min-width:46px;padding-right:12px;border-right:1px solid rgba(255,255,255,.14)}
+#scaler #screen #pg>.pxrnb .d b{font-size:26px;line-height:28px;font-weight:800;color:#fff}
+#scaler #screen #pg>.pxrnb .d small{font-size:11px;color:rgba(255,255,255,.6);white-space:nowrap}
+#scaler #screen #pg>.pxrnb .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#scaler #screen #pg>.pxrnb .t b{font-size:14px;font-weight:700;color:#fff}
+#scaler #screen #pg>.pxrnb .t small{font-size:12px;color:rgba(255,255,255,.6)}
+#scaler #screen #pg>.pxrnb .go{flex:none;height:34px;padding:0 16px;border:0;border-radius:5px;background:var(--ctag);color:#141416;font-size:13.5px;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(0,0,0,.25)}
+#scaler #screen #pg>.pxrnb.warm{background:linear-gradient(180deg,rgba(255,176,64,.16),rgba(255,176,64,.07));box-shadow:inset 0 0 0 1px rgba(255,190,90,.35)}
+#scaler #screen #pg>.pxrnb.warm .d b,#scaler #screen #pg>.pxrnb.warm .t b{color:#ffcf7a}
+/* post-expiry */
+#scaler #screen #pg.pxrnexp>button.play{background:var(--ctag)!important;color:#141416!important;gap:8px}
+#scaler #screen #pg.pxrnexp>button.play svg{width:18px;height:18px}
+#scaler #screen #pg.pxrnexp>.ctanote{display:none!important}
+#scaler #screen #pg.pxrnexp>.media{filter:grayscale(.85) brightness(.7)}
+#scaler #screen #pg>.media>.pxexpc{position:absolute;left:12px;bottom:12px;z-index:5;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:7px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;filter:none}
+#scaler #screen #pg>.media>.pxexpc svg{width:13px;height:13px}
+#scaler #screen #pg>.pxrnb.x{flex-direction:column;align-items:stretch;gap:12px;padding:14px}
+#scaler #screen #pg>.pxrnb.x .hd{display:flex;gap:12px;align-items:flex-start}
+#scaler #screen #pg>.pxrnb.x .hd img{width:34px;height:34px;flex:none;object-fit:contain}
+#scaler #screen #pg>.pxrnb.x .hd b{display:block;font-size:14.5px;font-weight:700;color:#fff;line-height:1.3}
+#scaler #screen #pg>.pxrnb.x .hd small{display:block;margin-top:3px;font-size:12.5px;color:rgba(255,255,255,.62);line-height:1.35}
+#scaler #screen #pg>.pxrnb.x .pls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#scaler #screen #pg>.pxrnb.x .pl{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:12px;border:0;border-radius:12px;text-align:left;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#fff}
+#scaler #screen #pg>.pxrnb.x .pl.on{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}
+#scaler #screen #pg>.pxrnb.x .pl b{font-size:20px;font-weight:800}
+#scaler #screen #pg>.pxrnb.x .pl small{font-size:11.5px;color:rgba(255,255,255,.6)}
+#scaler #screen #pg>.pxrnb.x .pl span{margin-top:6px;font-size:12px;color:rgba(255,255,255,.82);line-height:1.3}
+#scaler #screen #pg>.pxrnb.x .pl em{position:absolute;top:-9px;right:10px;padding:2px 7px;border-radius:6px;background:#fff;color:#111;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.02em}
+#scaler #screen #pg>.pxrnb.x .keep{display:flex;align-items:center;gap:6px;margin:0;font-size:12px;color:rgba(255,255,255,.6)}
+#scaler #screen #pg>.pxrnb.x .keep svg{width:14px;height:14px;color:#3dbb6e}
 </style>
 <script>
 (()=>{
@@ -10702,6 +10744,52 @@ let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;enhance()}
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});enhance()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 window.addEventListener("click",e=>{if(e.target.closest("[data-pxrsc]"))setTimeout(()=>{document.querySelector("#screen .pxwr .pxwi")?.remove();enhance()},50)});
+})();
+</script>
+<script>
+/* ===== 1. Dynamic rating colours ===== */
+(()=>{
+const RC=r=>r>=4.5?"#3dbb6e":r>=4?"#9bcf4a":r>=3?"#e8b931":r>=2?"#ee8a3d":"#e5534b";
+window.__pxRC=RC;
+const set=(el,r)=>{if(!el||!r)return;const c=RC(r);if(el.style.getPropertyValue("--rc")!==c)el.style.setProperty("--rc",c)};
+const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;
+ sc.querySelectorAll(".pxstar").forEach(e=>set(e,parseFloat((e.querySelector("b")||{}).textContent)));
+ sc.querySelectorAll(".pxfav").forEach(e=>set(e,parseFloat((e.querySelector(".n b")||{}).textContent)));
+ sc.querySelectorAll(".pxrv .imr").forEach(e=>set(e,parseFloat((e.querySelector("b")||{}).textContent)));
+ sc.querySelectorAll(".pxwr .pxwst").forEach(e=>{const n=e.querySelectorAll("button.on").length;if(n)set(e,n);else e.style.removeProperty("--rc")})};
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+/* ===== 2 + 3. Renewal: banner below the CTA (top of page never moves) + post-expiry state ===== */
+(()=>{
+let PLAN="319";
+const CAL='<img src="assets/x3d/calendar.png" alt="">';
+const LOCK='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const CHK='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const mode=()=>{const t=T[S.id];if(!t||t.c==="live")return null;return {rnwcard:"7",rnwtop:"3",rnwline:"3",rnwexp:"x"}[S.sub]||null};
+const run=()=>{const pg=document.querySelector("#screen #pg");if(!pg)return;const m=mode();const t=T[S.id];
+ pg.classList.toggle("pxrnv",!!m);pg.classList.toggle("pxrnexp",m==="x");
+ const ex=pg.querySelector(":scope>.pxrnb");const key=m?S.id+"|"+m+"|"+PLAN:"";
+ if(!m){ex&&ex.remove();pg.querySelector(":scope>.media>.pxexpc")?.remove();return}
+ const play=pg.querySelector(":scope>button.play");if(!play)return;
+ if(m==="x"){if(!play.dataset.pxrnl||play.dataset.pxrnl!==PLAN){play.dataset.pxrnl=PLAN;play.innerHTML=`${LOCK}<span>Renew for ₹${PLAN} to watch</span>`;play.setAttribute("data-pxrnr","");play.removeAttribute("data-act")}
+  const md=pg.querySelector(":scope>.media");if(md&&!md.querySelector(":scope>.pxexpc"))md.insertAdjacentHTML("beforeend",`<span class="pxexpc">${LOCK}Pack expired</span>`)}
+ if(ex&&ex.dataset.k===key)return;ex&&ex.remove();
+ const nm=(t.name||"").replace(/[<>&]/g,"");let h;
+ if(m==="x")h=`<div class="pxrnb x" data-k="${key}">
+   <div class="hd">${CAL}<div><b>Your Xstream Play pack expired on 6 Dec</b><small>Pick a plan to keep watching ${nm} and 23 OTTs</small></div></div>
+   <div class="pls" role="radiogroup" aria-label="Choose a plan">
+    <button type="button" class="pl${PLAN==="319"?" on":""}" role="radio" aria-checked="${PLAN==="319"}" data-pxpl="319"><em>Most popular</em><b>₹319</b><small>30 days</small><span>All 23 OTTs on TV and mobile</span></button>
+    <button type="button" class="pl${PLAN==="149"?" on":""}" role="radio" aria-checked="${PLAN==="149"}" data-pxpl="149"><b>₹149</b><small>30 days</small><span>Mobile only</span></button>
+   </div>
+   <p class="keep">${CHK}Your watchlist and watch progress are saved</p></div>`;
+ else{const warm=m==="3";h=`<div class="pxrnb${warm?" warm":""}" data-k="${key}"><div class="d"><b>${m}</b><small>days left</small></div><div class="t"><b>${warm?"Your pack ends in 3 days":"Pack ends on 16 Dec"}</b><small>Xstream Play · renew from ₹149</small></div><button type="button" class="go" data-pxrnr>Renew</button></div>`}
+ const note=pg.querySelector(":scope>.ctanote");(note&&note.previousElementSibling===play?note:play).insertAdjacentHTML("afterend",h)};
+window.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxpl]");if(!b)return;e.stopImmediatePropagation();PLAN=b.dataset.pxpl;run()},true);
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 })();
 </script>
 </body></html>
