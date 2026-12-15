@@ -10770,7 +10770,14 @@ const CHK='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="curre
 let RNX="";
 window.addEventListener("click",e=>{const b=e.target.closest(".rail [data-minern]");if(b){RNX=b.dataset.minern;return}
  if(e.target.closest(".rail [data-sub],.rail [data-mineup],#titles button,#cases button")&&e.target.closest(".rail [data-sub],.rail [data-mineup]"))RNX=""},true);
-const mode=()=>{const t=T[S.id];if(!t||t.c==="live")return null;return {rnwcard:"7",rnwtop:"3",rnwline:"3",rnwexp:"x"}[S.sub]||RNX||null};
+let RD="new";
+const insRd=()=>{if(document.querySelector('#pxRd'))return;const row=document.querySelector('.srow');if(!row)return;
+ row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Pack renewal design<small>New: banner below Watch now (top of page stays put). Old: strip above the trailer</small></span><div class="seg sm" role="group" aria-label="Pack renewal design" id="pxRd"><button data-pxrd="new" aria-pressed="true">New</button><button data-pxrd="old" aria-pressed="false">Old</button></div></div>`)};
+insRd();setTimeout(insRd,500);addEventListener("load",insRd);
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxrd]");if(!b)return;RD=b.dataset.pxrd;document.querySelectorAll("[data-pxrd]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ const t=T[S.id];if(!S.sub&&!RNX){const r=document.querySelector('.rail [data-sub="rnwtop"]');if(r){r.click();return}}
+ const pg=document.querySelector("#screen #pg");if(pg){pg.querySelector(":scope>button.play")?.removeAttribute("data-pxrnl");delete pg.dataset.mineRt}render()},true);
+const mode=()=>{if(RD==="old")return null;const t=T[S.id];if(!t||t.c==="live")return null;return {rnwcard:"7",rnwtop:"3",rnwline:"3",rnwexp:"x"}[S.sub]||RNX||null};
 const run=()=>{const pg=document.querySelector("#screen #pg");if(!pg)return;const m=mode();const t=T[S.id];
  pg.classList.toggle("pxrnv",!!m);pg.classList.toggle("pxrnexp",m==="x");
  const ex=pg.querySelector(":scope>.pxrnb");const key=m?S.id+"|"+m+"|"+PLAN:"";
