@@ -10767,7 +10767,10 @@ let PLAN="319";
 const CAL='<img src="assets/x3d/calendar.png" alt="">';
 const LOCK='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const CHK='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
-const mode=()=>{const t=T[S.id];if(!t||t.c==="live")return null;return {rnwcard:"7",rnwtop:"3",rnwline:"3",rnwexp:"x"}[S.sub]||null};
+let RNX="";
+window.addEventListener("click",e=>{const b=e.target.closest(".rail [data-minern]");if(b){RNX=b.dataset.minern;return}
+ if(e.target.closest(".rail [data-sub],.rail [data-mineup],#titles button,#cases button")&&e.target.closest(".rail [data-sub],.rail [data-mineup]"))RNX=""},true);
+const mode=()=>{const t=T[S.id];if(!t||t.c==="live")return null;return {rnwcard:"7",rnwtop:"3",rnwline:"3",rnwexp:"x"}[S.sub]||RNX||null};
 const run=()=>{const pg=document.querySelector("#screen #pg");if(!pg)return;const m=mode();const t=T[S.id];
  pg.classList.toggle("pxrnv",!!m);pg.classList.toggle("pxrnexp",m==="x");
  const ex=pg.querySelector(":scope>.pxrnb");const key=m?S.id+"|"+m+"|"+PLAN:"";
