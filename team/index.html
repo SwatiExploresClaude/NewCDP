@@ -10426,6 +10426,15 @@ setTimeout(go,0);
 #scaler #screen #pg>.pxrnb.x .pl em{position:absolute;top:-9px;right:10px;padding:2px 7px;border-radius:6px;background:#fff;color:#111;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.02em}
 #scaler #screen #pg>.pxrnb.x .keep{display:flex;align-items:center;gap:6px;margin:0;font-size:12px;color:rgba(255,255,255,.6)}
 #scaler #screen #pg>.pxrnb.x .keep svg{width:14px;height:14px;color:#3dbb6e}
+
+/* tags row: 2 in view, scroll */
+#scaler #screen.pxtsc-on #pg .pfr.pxr{justify-content:flex-start!important;gap:10px!important;margin-left:18px!important;margin-right:0!important;overflow:visible!important}
+#scaler #screen.pxtsc-on #pg .pfr>.pxstar{flex:none}
+#scaler #screen.pxtsc-on #pg .pfr>.pxtsc{flex:1;min-width:0;display:flex;align-items:center;gap:18px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:2px 24px 2px 6px;scroll-snap-type:x proximity;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 36px),transparent)}
+#scaler #screen.pxtsc-on #pg .pfr>.pxtsc::-webkit-scrollbar{display:none}
+#scaler #screen.pxtsc-on #pg .pfr>.pxtsc>.pxt{flex:none;scroll-snap-align:start}
+#scaler #screen #pg .pfr .pxtx img{width:20px;height:20px;object-fit:contain}
 </style>
 <script>
 (()=>{
@@ -10797,6 +10806,29 @@ const run=()=>{const pg=document.querySelector("#screen #pg");if(!pg)return;cons
  else{const warm=m==="3";h=`<div class="pxrnb${warm?" warm":""}" data-k="${key}"><div class="d"><b>${m}</b><small>days left</small></div><div class="t"><b>${warm?"Your pack ends in 3 days":"Pack ends on 16 Dec"}</b><small>Xstream Play · renew from ₹149</small></div><button type="button" class="go" data-pxrnr>Renew</button></div>`}
  const note=pg.querySelector(":scope>.ctanote");(note&&note.previousElementSibling===play?note:play).insertAdjacentHTML("afterend",h)};
 window.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxpl]");if(!b)return;e.stopImmediatePropagation();PLAN=b.dataset.pxpl;run()},true);
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== Option: tags row with ~2 tags in view, rest scroll ===== */
+(()=>{
+let TS="def";
+const ins=()=>{if(document.querySelector('#pxTs'))return;const row=document.querySelector('.srow');if(!row)return;
+ row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Tags row<small>Fit all tags, or rating + 2 tags in view with the rest scrolling</small></span><div class="seg sm" role="group" aria-label="Tags row" id="pxTs"><button data-pxts="def" aria-pressed="true">Fit</button><button data-pxts="scroll" aria-pressed="false">2 tags, scroll</button></div></div>`)};
+ins();setTimeout(ins,500);addEventListener("load",ins);
+const EXTRA=[["assets/i_tv.png","4K HDR"],["assets/x3d/headphones.png","Dolby Atmos"]];
+const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;const on=TS==="scroll";sc.classList.toggle("pxtsc-on",on);
+ const r=sc.querySelector("#pg .pfr");if(!r)return;let w=r.querySelector(":scope>.pxtsc");
+ if(!on){if(w){[...w.children].forEach(c=>{if(c.classList.contains("pxtx"))c.remove();else r.appendChild(c)});w.remove()}return}
+ const t=T[S.id];if(!t||t.c==="live")return;
+ if(!w){r.insertAdjacentHTML("beforeend",'<span class="pxtsc"></span>');w=r.querySelector(":scope>.pxtsc")}
+ [...r.children].forEach(c=>{if(c!==w&&!c.classList.contains("pxstar"))w.appendChild(c)});
+ const star=r.querySelector(":scope>.pxstar");if(star&&r.firstElementChild!==star)r.prepend(star);
+ if(!w.querySelector(".pxtx"))w.insertAdjacentHTML("beforeend",EXTRA.map(([i,l])=>`<span class="pxt pxtx"><img src="${i}" alt=""><b>${l}</b></span>`).join(""))};
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxts]");if(!b)return;TS=b.dataset.pxts;document.querySelectorAll("[data-pxts]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ if(T[S.id]&&T[S.id].c==="live"){const c=document.querySelector('#cases [data-c="movie"]');if(c)c.click()}run()},true);
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
