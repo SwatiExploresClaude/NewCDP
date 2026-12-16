@@ -10450,6 +10450,12 @@ setTimeout(go,0);
 #scaler #screen #pg>.pxrat.ti b{font-size:18px}
 #scaler #screen #pg>.pxrat.ti em{font-style:normal;font-size:13px;color:rgba(255,255,255,.55)}
 #scaler #screen #pg>.pxrat.ti em::before{content:"·";margin-right:8px;color:rgba(255,255,255,.35)}
+
+/* rating value in yellow */
+#scaler #screen #pg .pfr .pxt.pxstar b,#scaler #screen #pg .pxrat b{color:#F5C33B!important}
+#scaler #screen #pg .pfr .pxt.pxstar small,#scaler #screen #pg .pfr .pxt.pxstar[style*="--rc"] small,#scaler #screen #pg .pxrat small,#scaler #screen #pg .pxrat[style*="--rc"] small{color:rgba(245,195,59,.75)!important}
+/* Hanuman Ansh: bigger title logo */
+#scaler #screen.mine-t-hanuman #pg>.logo img{width:236px!important;height:auto!important;max-width:none!important;max-height:none!important}
 </style>
 <script>
 (()=>{
@@ -10853,6 +10859,17 @@ window.addEventListener("click",e=>{const b=e.target.closest("[data-pxts],[data-
  if(b.dataset.pxts){TS=b.dataset.pxts;document.querySelectorAll("[data-pxts]").forEach(x=>x.setAttribute("aria-pressed",x===b))}
  else{RP=b.dataset.pxrp;document.querySelectorAll("[data-pxrp]").forEach(x=>x.setAttribute("aria-pressed",x===b));TS="two";document.querySelectorAll("[data-pxts]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.pxts==="two"))}
  if(T[S.id]&&T[S.id].c==="live"){const c=document.querySelector('#cases [data-c="movie"]');if(c)c.click()}run()},true);
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== Content tags: no star icons (star is for the rating only) ===== */
+(()=>{
+const MAP=[[/imax|shot on|visual/i,"assets/r/badge_camera.png"],[/true story|biopic|based on/i,"assets/r/badge_reel.png"],[/season|episode|series/i,"assets/i_tv.png"],[/dub|audio|language|song|music/i,"assets/x3d/headphones.png"]];
+const run=()=>{document.querySelectorAll("#screen #pg .pfr .pxt:not(.pxstar) img").forEach(i=>{const src=i.getAttribute("src")||"";if(!/(i3d_star|x3d\/star)\.png$/.test(src))return;
+ const tx=(i.closest(".pxt").textContent||"").trim();const m=MAP.find(([re])=>re.test(tx));i.setAttribute("src",m?m[1]:"assets/x3d/clapper.png");i.classList.add("pxnostar")})};
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
