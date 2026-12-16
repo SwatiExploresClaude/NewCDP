@@ -10460,6 +10460,16 @@ setTimeout(go,0);
 /* rate popover: tighter options, roomier sides */
 #scaler #screen .rate2 .rp.rp2{padding:6px 16px!important;gap:2px!important;width:max-content!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important}
 #scaler #screen .rate2 .rp.rp2>[data-r2]{flex:none!important;width:auto!important;min-width:58px!important;padding:4px 6px!important}
+
+/* 2:3 thumbnails + 3x3 grid with View more / View less */
+#scaler #screen.pxv23 #body .pxhg>.pxrr.pxv23g{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px 10px!important}
+#scaler #screen.pxv23 #body .pxrr>.pxp .im{aspect-ratio:2/3!important;height:auto!important;width:100%!important;background-size:cover!important;background-position:center!important}
+#scaler #screen.pxv23 #body .pxhg>.pxrr.pxv23g>*:nth-child(-n+18){display:block!important}
+#scaler #screen.pxv23 #body .pxrl.pxhg>.pxrr.pxv23g:not(.pxexp)>*:nth-child(n+10){display:none!important}
+#scaler #screen.pxv23 #body .pxhg>.pxrr.pxv23g>*:nth-child(n+19){display:none!important}
+#scaler #screen.pxv23.pxmltg #body .pxrl>.pxrr{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#scaler #screen #body .pxhg>.pxmv{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:44px;margin:16px 0 4px;border:0;border-radius:6px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:#fff;font-size:14px;font-weight:600}
+#scaler #screen #body .pxhg>.pxmv svg{width:16px;height:16px}
 </style>
 <script>
 (()=>{
@@ -10691,7 +10701,9 @@ document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 <script>
 /* ===== More like this: 16:9 cards (title backdrop + logo) ===== */
 (()=>{
-const run=()=>{document.querySelectorAll("#screen #body .pxrr>.pxp[data-go]").forEach(c=>{const t=T[c.dataset.go];if(!t||!t.art)return;const im=c.querySelector(":scope>.im");if(!im)return;
+const run=()=>{const v23=!!document.querySelector("#screen.pxv23");document.querySelectorAll("#screen #body .pxrr>.pxp[data-go]").forEach(c=>{const t=T[c.dataset.go];if(!t||!t.art)return;const im=c.querySelector(":scope>.im");if(!im)return;
+ if(v23){if(c.classList.contains("px169")){c.classList.remove("px169");delete c.dataset.px169;im.querySelector(":scope>.px169l")?.remove();if(c.dataset.pxbg!=null){im.style.backgroundImage=c.dataset.pxbg;im.style.backgroundPosition=""}}return}
+ if(c.dataset.pxbg==null)c.dataset.pxbg=im.style.backgroundImage||"";
  const want=`url("${t.art}")`;if(c.dataset.px169===t.art&&im.style.backgroundImage.includes(t.art))return;c.dataset.px169=t.art;c.classList.add("px169");
  im.style.backgroundImage=`url(${t.art})`;if(t.focus)im.style.backgroundPosition=t.focus;
  im.querySelector(":scope>.px169l")?.remove();
@@ -10873,6 +10885,37 @@ document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 const MAP=[[/imax|shot on|visual/i,"assets/x3d/popcorn.png"],[/true story|biopic|based on/i,"assets/r/badge_reel.png"],[/season|episode|series/i,"assets/i_tv.png"],[/dub|audio|language|song|music/i,"assets/x3d/headphones.png"]];
 const run=()=>{document.querySelectorAll("#screen #pg .pfr .pxt:not(.pxstar) img").forEach(i=>{const src=i.getAttribute("src")||"";if(!/(i3d_star|x3d\/star)\.png$/.test(src))return;
  const tx=(i.closest(".pxt").textContent||"").trim();const m=MAP.find(([re])=>re.test(tx));i.setAttribute("src",m?m[1]:"assets/x3d/clapper.png");i.classList.add("pxnostar")})};
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== Option: 2:3 thumbnails; More like this grid 3x3 → View more (3x6) → View less ===== */
+(()=>{
+let TH="169";const OPEN={};
+const ins=()=>{if(document.querySelector('#pxTh'))return;const row=document.querySelector('.srow');if(!row)return;
+ row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Thumbnails<small>16:9 backdrops, or 2:3 posters with a 3×3 grid that expands to 3×6</small></span><div class="seg sm" role="group" aria-label="Thumbnails" id="pxTh"><button data-pxth="169" aria-pressed="true">16:9</button><button data-pxth="23" aria-pressed="false">2:3</button></div></div>`)};
+ins();setTimeout(ins,500);addEventListener("load",ins);
+const EXTRA=[["Game of Thrones","assets/r/poster_got.jpg","2011 · Fantasy"],["Dune","assets/p_dune.jpg","2021 · Sci-fi"],["The Drama","assets/p_drama.jpg","2026 · Romance"],["The Tale","assets/p_tale.jpg","2018 · Drama"]];
+const esc2=x=>String(x).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+const CHEV=d=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d==="up"?"m18 15-6-6-6 6":"m6 9 6 6 6-6"}"/></svg>`;
+const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;const on=TH==="23";sc.classList.toggle("pxv23",on);
+ const g=sc.querySelector("#body .pxhg>.pxrr");if(!g)return;const wrap=g.parentElement;
+ if(!on){g.querySelectorAll(":scope>.pxgen").forEach(x=>x.remove());g.classList.remove("pxexp","pxv23g");wrap.querySelector(":scope>.pxmv")?.remove();return}
+ g.classList.add("pxv23g");
+ if(g.children.length<18){const have=new Set([...g.querySelectorAll(":scope>[data-go]")].map(x=>x.dataset.go).concat([S.id]));
+  const add=[];Object.keys(T).forEach(k=>{const t=T[k];if(add.length+g.children.length>=18||have.has(k)||!t||t.c==="live"||!t.portrait)return;const m=t.meta||[];
+   add.push(`<button class="pxp pxrp pxnot pxgen" data-go="${k}" aria-label="${esc2(t.name)}"><span class="im" style="background-image:url(${t.portrait})"></span><b>${esc2(t.name)}</b><small>${esc2(m[0]||"")} · ${esc2(String(m[3]||"").split(",")[0])}</small></button>`)});
+  EXTRA.forEach(([n,img,sub])=>{if(add.length+g.children.length>=18)return;add.push(`<button class="pxp pxrp pxnot pxgen pxxtra" aria-label="${n}"><span class="im" style="background-image:url(${img})"></span><b>${n}</b><small>${sub}</small></button>`)});
+  g.insertAdjacentHTML("beforeend",add.join(""))}
+ const open=!!OPEN[S.id];g.classList.toggle("pxexp",open);
+ let b=wrap.querySelector(":scope>.pxmv");if(!b){g.insertAdjacentHTML("afterend",'<button type="button" class="pxmv"></button>');b=wrap.querySelector(":scope>.pxmv")}
+ const lab=open?"View less":"View more";if(b.dataset.l!==lab){b.dataset.l=lab;b.innerHTML=`<span>${lab}</span>${CHEV(open?"up":"down")}`;b.setAttribute("aria-expanded",open)}};
+window.addEventListener("click",e=>{const th=e.target.closest("[data-pxth]");if(th){TH=th.dataset.pxth;document.querySelectorAll("[data-pxth]").forEach(x=>x.setAttribute("aria-pressed",x===th));
+  if(T[S.id]&&T[S.id].c==="live"){const c=document.querySelector('#cases [data-c="movie"]');if(c)c.click()}run();setTimeout(()=>window.dispatchEvent(new Event("resize")),50);return}
+ const vm=e.target.closest("#screen .pxmv");if(vm){e.stopImmediatePropagation();e.preventDefault();OPEN[S.id]=!OPEN[S.id];run();if(!OPEN[S.id]){const g=document.querySelector("#screen #body .pxhg");g&&g.scrollIntoView({block:"start",behavior:"smooth"})}return}
+ const x=e.target.closest("#screen .pxxtra");if(x){e.stopImmediatePropagation();e.preventDefault();toast&&toast(x.getAttribute("aria-label")+" · coming soon");}},true);
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
