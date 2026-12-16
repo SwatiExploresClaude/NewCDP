@@ -10835,10 +10835,9 @@ document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 <script>
 /* ===== Option: tags row with 2 tags; rating placed elsewhere (trailer / under title / meta line) ===== */
 (()=>{
-let TS="def",RP="trailer";
-const ins=()=>{if(document.querySelector('#pxTs'))return;const row=document.querySelector('.srow');if(!row)return;
- row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Tags row<small>Rating + tags, or 2 tags only with the rating placed elsewhere</small></span><div class="seg sm" role="group" aria-label="Tags row" id="pxTs"><button data-pxts="def" aria-pressed="true">Rating + tags</button><button data-pxts="two" aria-pressed="false">2 tags</button></div></div>
- <div class="srow"><span>Rating placement<small>Where the star rating goes when the tags row has 2 tags</small></span><div class="seg sm" role="group" aria-label="Rating placement" id="pxRp"><button data-pxrp="trailer" aria-pressed="true">On trailer</button><button data-pxrp="title" aria-pressed="false">Under title</button><button data-pxrp="meta" aria-pressed="false">Meta line</button></div></div>`)};
+let TS="two",RP="trailer";
+const ins=()=>{if(document.querySelector('#pxRp'))return;const row=document.querySelector('.srow');if(!row)return;
+ row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Rating placement<small>Where the star rating sits (the tags row shows 2 tags)</small></span><div class="seg sm" role="group" aria-label="Rating placement" id="pxRp"><button data-pxrp="trailer" aria-pressed="true">On trailer</button><button data-pxrp="title" aria-pressed="false">Under title</button><button data-pxrp="meta" aria-pressed="false">Meta line</button></div></div>`)};
 ins();setTimeout(ins,500);addEventListener("load",ins);
 const chip=(v,c,cls,extra)=>`<span class="pxrat ${cls}" data-v="${v}" style="--rc:${c}" aria-label="Rated ${v} out of 5"><img src="assets/x3d/star.png" alt=""><b>${v}</b><small>/5</small>${extra||""}</span>`;
 const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;const t=T[S.id];const on=TS==="two"&&t&&t.c!=="live";sc.classList.toggle("pxts2",!!on);
@@ -10867,7 +10866,7 @@ document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 <script>
 /* ===== Content tags: no star icons (star is for the rating only) ===== */
 (()=>{
-const MAP=[[/imax|shot on|visual/i,"assets/r/badge_camera.png"],[/true story|biopic|based on/i,"assets/r/badge_reel.png"],[/season|episode|series/i,"assets/i_tv.png"],[/dub|audio|language|song|music/i,"assets/x3d/headphones.png"]];
+const MAP=[[/imax|shot on|visual/i,"assets/x3d/popcorn.png"],[/true story|biopic|based on/i,"assets/r/badge_reel.png"],[/season|episode|series/i,"assets/i_tv.png"],[/dub|audio|language|song|music/i,"assets/x3d/headphones.png"]];
 const run=()=>{document.querySelectorAll("#screen #pg .pfr .pxt:not(.pxstar) img").forEach(i=>{const src=i.getAttribute("src")||"";if(!/(i3d_star|x3d\/star)\.png$/.test(src))return;
  const tx=(i.closest(".pxt").textContent||"").trim();const m=MAP.find(([re])=>re.test(tx));i.setAttribute("src",m?m[1]:"assets/x3d/clapper.png");i.classList.add("pxnostar")})};
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
