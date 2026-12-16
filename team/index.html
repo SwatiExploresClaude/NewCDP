@@ -10681,7 +10681,7 @@ document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 (()=>{
 const run=()=>{const pg=document.querySelector("#screen #pg");if(!pg)return;const h=pg.querySelector(":scope>.lvh");const cta=pg.querySelector(":scope>.pxlcta");
  let w=pg.querySelector(":scope>.pxupw");
- if(!h||!cta||!h.querySelector(":scope>.lcd")){if(w&&!(h&&w.childElementCount))w.remove();return}
+ if(!h||!cta||!h.querySelector(":scope>.lcd,:scope>.pxsum2")){if(w&&!(h&&w.childElementCount))w.remove();return}
  if(!w){cta.insertAdjacentHTML("afterend",'<div class="pxupw"></div>');w=pg.querySelector(":scope>.pxupw")}
  if(w.previousElementSibling!==cta)cta.after(w);
  [":scope>.lcd",":scope>.lcs",":scope>.pxsum2"].forEach(q=>{const el=h.querySelector(q);if(el){w.querySelector(":scope>"+q.slice(7))?.remove();w.appendChild(el)}})};
@@ -10865,7 +10865,7 @@ const run=()=>{const pg=document.querySelector("#screen #pg");if(!pg)return;cons
    </div>
    <p class="keep">${CHK}Your watchlist and watch progress are saved</p></div>`;
  else{const warm=m==="3";h=`<div class="pxrnb${warm?" warm":""}" data-k="${key}"><div class="d"><b>${m}</b><small>days left</small></div><div class="t"><b>${warm?"Your pack ends in 3 days":"Pack ends on 16 Dec"}</b><small>Xstream Play · renew from ₹149</small></div><button type="button" class="go" data-pxrnr>Renew</button></div>`}
- const note=pg.querySelector(":scope>.ctanote");(note&&note.previousElementSibling===play?note:play).insertAdjacentHTML("afterend",h)};
+ const acts=pg.querySelector(":scope>.acts");const note=pg.querySelector(":scope>.ctanote");(acts||(note&&note.previousElementSibling===play?note:play)).insertAdjacentHTML("afterend",h)};
 window.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxpl]");if(!b)return;e.stopImmediatePropagation();PLAN=b.dataset.pxpl;run()},true);
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
