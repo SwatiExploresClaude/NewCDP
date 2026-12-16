@@ -10912,7 +10912,7 @@ document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 <script>
 /* ===== Content tags: no star icons (star is for the rating only) ===== */
 (()=>{
-const MAP=[[/imax|shot on|visual/i,"assets/x3d/popcorn.png"],[/true story|biopic|based on/i,"assets/r/badge_reel.png"],[/season|episode|series/i,"assets/i_tv.png"],[/dub|audio|language|song|music/i,"assets/x3d/headphones.png"]];
+const MAP=[[/imax|shot on|visual/i,"assets/x3d/popcorn.png"],[/true story|biopic|based on/i,"assets/r/badge_reel.png"],[/season \d+ out|new season|out now/i,"assets/x3d/calendar.png"],[/season|episode|series/i,"assets/i_tv.png"],[/dub|audio|language|song|music/i,"assets/x3d/headphones.png"]];
 const run=()=>{document.querySelectorAll("#screen #pg .pfr .pxt:not(.pxstar) img").forEach(i=>{const src=i.getAttribute("src")||"";if(!/(i3d_star|x3d\/star)\.png$/.test(src))return;
  const tx=(i.closest(".pxt").textContent||"").trim();const m=MAP.find(([re])=>re.test(tx));i.setAttribute("src",m?m[1]:"assets/x3d/clapper.png");i.classList.add("pxnostar")})};
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
