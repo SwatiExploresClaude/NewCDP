@@ -10505,6 +10505,37 @@ setTimeout(go,0);
 /* rating chip: no coloured outline */
 #scaler #screen #pg>.media>.pxrat.tr{box-shadow:0 2px 10px rgba(0,0,0,.35)!important}
 #scaler #screen #pg .pfr .pxt.pxstar,#scaler #screen #pg .pfr .pxt.pxstar[style*="--rc"]{box-shadow:none!important}
+
+/* rating star icon = text size */
+#scaler #screen #pg>.media>.pxrat.tr img{width:14px!important;height:14px!important}
+#scaler #screen #pg .pxmeta>.pxrat.me img{width:1em!important;height:1em!important}
+#scaler #screen #pg>.pxrat.ti img{width:18px!important;height:18px!important}
+/* report */
+#scaler #screen .room.rx .ac .pxrep{margin-left:auto;color:rgba(255,255,255,.45)!important;font-weight:500}
+#scaler #screen .room.rx .pxreported>div>p,#scaler #screen .room.rx .pxreported>div>.ac,#scaler #screen .room.rx .pxreported>.lk,#scaler #screen .room.rx .pxreported>div>.rx-th{display:none!important}
+#scaler #screen .room.rx .pxreported>div>.nm{flex-wrap:wrap!important}
+#scaler #screen .room.rx .pxreported>div>.nm::after{content:"You reported this comment. It's hidden for you.";display:block;flex:0 0 100%;margin-top:4px;font-size:13px;font-style:italic;font-weight:400;color:rgba(255,255,255,.45)}
+#scaler #screen #ldock .ldm>p{position:relative}
+#scaler #screen #ldock .ldm>p>.pxrepl{display:inline-flex;align-items:center;gap:4px;margin-left:8px;height:24px;padding:0 9px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font-size:12px;font-weight:600;vertical-align:middle}
+#scaler #screen #ldock .ldm>p>.pxrepl svg{width:12px;height:12px}
+#scaler #screen #ldock .ldm>p.pxreported{font-size:0!important}
+#scaler #screen #ldock .ldm>p.pxreported>*{display:none!important}
+#scaler #screen #ldock .ldm>p.pxreported::after{content:"You reported this message";font-size:13px;font-style:italic;color:rgba(255,255,255,.42)}
+#scaler #screen .pxrsh{position:absolute;inset:0;z-index:200;pointer-events:none}
+#scaler #screen .pxrsh .bd{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .25s;pointer-events:auto}
+#scaler #screen .pxrsh .cd{position:absolute;left:0;right:0;bottom:0;padding:10px 20px 26px;border-radius:22px 22px 0 0;background:#1c1d21;box-shadow:0 -10px 30px rgba(0,0,0,.45);transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);pointer-events:auto}
+#scaler #screen .pxrsh.show .bd{opacity:1}#scaler #screen .pxrsh.show .cd{transform:none}
+#scaler #screen .pxrsh .gr{display:block;width:36px;height:4px;margin:0 auto 14px;border-radius:2px;background:rgba(255,255,255,.25)}
+#scaler #screen .pxrsh h3{margin:0;font-size:18px;font-weight:700;color:#fff}
+#scaler #screen .pxrsh .cd>p{margin:6px 0 12px;font-size:13px;line-height:1.4;color:rgba(255,255,255,.6)}
+#scaler #screen .pxrsh .rs{display:flex;flex-direction:column}
+#scaler #screen .pxrsh .rs label{display:flex;align-items:center;justify-content:space-between;padding:12px 2px;border-bottom:1px solid rgba(255,255,255,.07);font-size:15px;color:#fff;cursor:pointer}
+#scaler #screen .pxrsh .rs input{position:absolute;opacity:0;pointer-events:none}
+#scaler #screen .pxrsh .rs i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+#scaler #screen .pxrsh .rs input:checked~i{box-shadow:inset 0 0 0 6px #fff}
+#scaler #screen .pxrsh .go{display:block;width:100%;height:48px;margin-top:18px;border:0;border-radius:6px;background:var(--ctag);color:#141416;font-size:15px;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(0,0,0,.25)}
+#scaler #screen .pxrsh .go:disabled{background:rgba(255,255,255,.12);color:rgba(255,255,255,.4);box-shadow:none}
+#scaler #screen .pxrsh .no{display:block;width:100%;height:44px;margin-top:6px;border:0;background:none;color:rgba(255,255,255,.7);font-size:14px;font-weight:600}
 </style>
 <script>
 (()=>{
@@ -10980,6 +11011,41 @@ window.addEventListener("click",e=>{const b=e.target.closest("#screen .pxavi");i
   if(t){t.remove();b.setAttribute("aria-expanded","false")}else{b.closest(".pxfrc").insertAdjacentHTML("afterend",`<div class="pxavt" role="note">This rating is the average of all ratings given by viewers on Xstream.</div>`);b.setAttribute("aria-expanded","true")}return}
  if(!e.target.closest("#screen .pxavt")){const t=document.querySelector("#screen .pxavt");if(t){t.remove();document.querySelector("#screen .pxavi")?.setAttribute("aria-expanded","false")}}
  if(e.target.closest("[data-pxrsc]"))setTimeout(run,60)},true);
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== Report: Discuss comments + live chat messages ===== */
+(()=>{
+const DONE=new Set();
+const FLAG='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4"/><path d="M4 4h12l-2 4 2 4H4"/></svg>';
+const R=["Spam or ads","Hate speech or harassment","Spoilers","Sexual or violent content","False information","Something else"];
+const keyOf=el=>{const p=el.querySelector(":scope>div>p,:scope>p")||el;const n=el.querySelector(".nm b,b");return S.id+"|"+((n&&n.textContent)||"")+"|"+((el.matches(".ldm p")?el.textContent:(p&&p.textContent))||"").trim().slice(0,80)};
+const mine=el=>el.classList.contains("me")||!!el.querySelector(".nm .tag")||!!el.closest(".me");
+const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;
+ sc.querySelectorAll(".room.rx .rx-c, .room.rx .rx-r").forEach(c=>{const ac=c.querySelector(":scope>div>.ac,:scope .ac");if(!ac||ac.closest(".rx-c,.rx-r")!==c)return;
+  if(DONE.has(keyOf(c))){c.classList.add("pxreported")}
+  if(mine(c)||ac.querySelector(".pxrep"))return;ac.insertAdjacentHTML("beforeend",'<button type="button" class="pxrep" data-pxrep="c">Report</button>')});
+ sc.querySelectorAll("#ldock .ldm>p").forEach(m=>{if(DONE.has(keyOf(m)))m.classList.add("pxreported")})};
+const sheet=(kind,target)=>{const sc=document.querySelector("#screen");sc.querySelector(".pxrsh")?.remove();
+ const w=kind==="c"?"comment":"message";
+ sc.insertAdjacentHTML("beforeend",`<div class="pxrsh" role="dialog" aria-label="Report ${w}"><div class="bd" data-pxrx></div><form class="cd"><span class="gr"></span><h3>Report ${w}</h3><p>Why are you reporting this ${w}? The person won't know who reported it.</p>
+  <div class="rs" role="radiogroup">${R.map((r,i)=>`<label><input type="radio" name="pxrr" value="${i}"><span>${r}</span><i></i></label>`).join("")}</div>
+  <button type="submit" class="go" disabled>Report</button><button type="button" class="no" data-pxrx>Cancel</button></form></div>`);
+ const sh=sc.querySelector(".pxrsh");sh.__t=target;requestAnimationFrame(()=>sh.classList.add("show"))};
+const close=()=>{const sh=document.querySelector("#screen .pxrsh");if(!sh)return;sh.classList.remove("show");setTimeout(()=>sh.remove(),250)};
+window.addEventListener("click",e=>{
+ const rb=e.target.closest("#screen .pxrep");if(rb){e.stopImmediatePropagation();e.preventDefault();const t=rb.closest(".rx-c,.rx-r")||rb.closest(".ldm>p");sheet(rb.dataset.pxrep,t);return}
+ if(e.target.closest("#screen [data-pxrx]")){e.stopImmediatePropagation();e.preventDefault();close();return}
+ if(e.target.closest("#screen .pxrsh"))return;
+ const lm=e.target.closest("#screen #ldock .ldm>p");if(lm&&!lm.classList.contains("pxreported")&&!lm.classList.contains("me")){const ex=lm.querySelector(":scope>.pxrep");document.querySelectorAll("#screen #ldock .ldm>p>.pxrep").forEach(x=>x!==ex&&x.remove());
+  if(ex)ex.remove();else lm.insertAdjacentHTML("beforeend",`<button type="button" class="pxrep pxrepl" data-pxrep="m">${FLAG}Report</button>`);return}
+ if(!e.target.closest("#screen .pxrepl"))document.querySelectorAll("#screen #ldock .ldm>p>.pxrep").forEach(x=>x.remove())},true);
+window.addEventListener("change",e=>{if(e.target.name==="pxrr"){const g=e.target.closest(".pxrsh");g.querySelector(".go").disabled=false}},true);
+window.addEventListener("submit",e=>{const f=e.target.closest("#screen .pxrsh form");if(!f)return;e.preventDefault();e.stopImmediatePropagation();const sh=f.closest(".pxrsh");const t=sh.__t;
+ if(t){t.querySelector(":scope>.pxrep")?.remove();DONE.add(keyOf(t));t.classList.add("pxreported")}close();try{toast("Thanks for reporting. We'll review it soon.")}catch(_){}},true);
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
