@@ -2393,8 +2393,8 @@ function metaHTML(t){if(t.c!=="live"&&S.o===1&&S.sub==="flip")return `<div class
 function actsHTML(id,t){const v=vote(id);const live=t.c==="live";if(live&&[1,11,2].includes(S.o))return "";
  return `<div class="acts">
   ${live?`<button data-act="ldopen">${IC.chat}<span>Chat</span></button>`:`<button data-act="list" aria-pressed="${v.list}">${v.list?IC.check:IC.plus}<span>Watchlist</span></button>`}
-  <span class="rate2"><div class="rp rp2" role="group" aria-label="Rate"><button data-r2="-1" aria-pressed="${v.v===-1}"><span class="ri">${IC.down}</span>Dislike</button><button data-r2="1" aria-pressed="${v.v===1}"><span class="ri">${IC.up}</span>Like</button><button data-r2="2" aria-pressed="${v.v===2}"><span class="ri">${rateIcon(2,v.v===2)}</span>Superlike</button></div>
-  <button data-act="rate2" aria-pressed="${!!v.v}"><span class="rt2">${rateIcon(v.v,true)}</span><span>${v.v===-1?"Disliked":v.v===2?"Superliked":v.v===1?"Liked":"Rate"}</span></button></span>
+  <span class="rate2"><div class="rp rp2" role="group" aria-label="Rate"><button data-r2="-1" aria-pressed="${v.v===-1}"><span class="ri">${IC.down}</span>Not for Me</button><button data-r2="1" aria-pressed="${v.v===1}"><span class="ri">${IC.up}</span>Like</button><button data-r2="2" aria-pressed="${v.v===2}"><span class="ri">${rateIcon(2,v.v===2)}</span>Superlike</button></div>
+  <button data-act="rate2" aria-pressed="${!!v.v}"><span class="rt2">${rateIcon(v.v,true)}</span><span>${v.v===-1?"Not for Me":v.v===2?"Superliked":v.v===1?"Liked":"Rate"}</span></button></span>
   ${live?`<button data-act="hl">${IC.film}<span>Highlights</span></button>`:""}<button data-act="share">${IC.share}<span>Share</span></button>
   ${live?"":`<button data-act="dl">${IC.dl}<span>Download</span></button>`}</div>`}
 function awLine(cards){const c=(cards||[]).slice(0,3);if(!c.length)return "";const n=c.map(x=>x[1]);const txt=n.length>1?n.slice(0,-1).join(", ")+" and "+n[n.length-1]:n[0];
@@ -2589,7 +2589,7 @@ var rvVal=0,rvS=4;
 function rvStar(n){rvS=n;$$("#rvStars [data-rvs]").forEach(b=>b.classList.toggle("on",+b.dataset.rvs<=n))}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-rvs]");if(b){e.stopPropagation();rvStar(+b.dataset.rvs)}},true);
 function openRev(v){const t=T[S.id];if(!v||!t||t.c==="live")return;const sh=$("#rvsh");if(!sh)return;rvVal=v;
- const M={2:["You superliked","Tell others what worked for you.","What made it a favourite?"],1:["You liked","Tell others what worked for you.","What did you enjoy?"],"-1":["You disliked","Help other fans decide.","What didn't work for you?"]}[v];
+ const M={2:["You superliked","Tell others what worked for you.","What made it a favourite?"],1:["You liked","Tell others what worked for you.","What did you enjoy?"],"-1":["Not for you:","Help other fans decide.","What didn't work for you?"]}[v];
  $("#rvIc").innerHTML=rateIcon(v,true);rvStar(0);$("#rvT").textContent=M[0]+" "+t.name;$("#rvP").textContent=M[1];const tx=$("#rvTx");tx.value="";tx.placeholder=M[2];$("#rvCnt").textContent="0/300";$("#rvOk").disabled=true;
  $("#rvNote").textContent=U.name?`Your review and @${U.name} will be visible to everyone in the Discuss section.`:"Your review will be visible to everyone in the Discuss section.";
  setTimeout(()=>sh.classList.add("show"),380)}
@@ -2809,11 +2809,11 @@ function wfScreen(){const id=S.id,t=T[id],w=WF[id]||{tag:t.c==="tv"?"NEW EPISODE
    ${(()=>{const f=t.syn||t.need||"";const cut=f.length>88?f.slice(0,f.lastIndexOf(" ",84))+"…":"";return `<p class="wsyn" id="wsyn">${cut?`<span class="s">${esc(cut)}</span><span class="f">${esc(f)}</span> <button class="wmore" data-act="more">more</button>`:esc(f)}</p>`})()}
    ${cast?`<p class="wcast"><span class="nm"><b>Cast:</b> ${esc(cast)}</span>${more}</p>`:""}
    <div class="wacts" id="wacts"><div class="rp" id="rp" role="group" aria-label="Rate">
-     <button data-r="-1" aria-pressed="${v.v===-1}"><span class="ri">${IC.down}</span>Dislike</button>
+     <button data-r="-1" aria-pressed="${v.v===-1}"><span class="ri">${IC.down}</span>Not for Me</button>
      <button data-r="1" aria-pressed="${v.v===1}"><span class="ri">${IC.up}</span>Like</button>
      <button data-r="2" aria-pressed="${v.v===2}"><span class="ri">${rateIcon(2,v.v===2)}</span>Superlike</button></div>
     <button class="wact" data-act="list" aria-pressed="${v.list}"><span class="t">${v.list?IC.check:IC.plus}</span>${live?"Alerts":"Watchlist"}</button>
-    ${S.o===8?`<div class="wvote" role="group" aria-label="Vote"><button data-vt="1" aria-pressed="${v.v>0}" aria-label="Upvote">${v.v>0?IC.aupf:IC.aup}</button><b>${fmt(Math.max(1,Math.round((t.likes-t.dislikes)/1000))+(v.v>0?1:v.v<0?-1:0))}</b><button data-vt="-1" aria-pressed="${v.v<0}" aria-label="Downvote">${v.v<0?IC.adownf:IC.adown}</button></div>`:`<button class="wact" data-act="rate" aria-pressed="${!!v.v}"><span class="t">${rateIcon(v.v)}</span>${v.v===-1?"Disliked":v.v===2?"Superliked":v.v===1?"Liked":"Rate"}</button>`}
+    ${S.o===8?`<div class="wvote" role="group" aria-label="Vote"><button data-vt="1" aria-pressed="${v.v>0}" aria-label="Upvote">${v.v>0?IC.aupf:IC.aup}</button><b>${fmt(Math.max(1,Math.round((t.likes-t.dislikes)/1000))+(v.v>0?1:v.v<0?-1:0))}</b><button data-vt="-1" aria-pressed="${v.v<0}" aria-label="Downvote">${v.v<0?IC.adownf:IC.adown}</button></div>`:`<button class="wact" data-act="rate" aria-pressed="${!!v.v}"><span class="t">${rateIcon(v.v)}</span>${v.v===-1?"Not for Me":v.v===2?"Superliked":v.v===1?"Liked":"Rate"}</button>`}
     <button class="wact" data-act="${live?"cast":"dl"}"><span class="t">${live?IC.cast:IC.dl}</span>${live?"Cast":"Download"}</button>
     <button class="wact" data-act="seen" aria-pressed="${!!v.seen}"><span class="t">${S.o===8?IC.ccheck:`<svg aria-hidden="true" class="lu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg>`}</span>Watched</button></div>
   </article>
@@ -6787,7 +6787,7 @@ window.rvStar=function(n){if(!AMB()||!$("#rvsh.pxrs"))return _rvStar(n);rvS=n;co
  const po=$("#rvPo");if(po&&n){po.classList.remove("hop","hop5");void po.offsetWidth;po.classList.add(n===5?"hop5":"hop")}
  if(Math.sign(n-3)!==Math.sign(rvPrev-3)||!rvPrev||!n)rvChips(n);rvPrev=n};
 const _openRev=window.openRev;
-window.openRev=function(v){rvPrev=0;_openRev(v);if(!AMB())return;const t=T[S.id];const h=$("#rvT");if(h&&t)h.textContent="How was "+t.name+"?";const sp=$("#rvP");if(sp)sp.textContent=v===-1?"You disliked it":v===2?"You superliked it":"You liked it";rvChips(0);const w=$("#rvWord");if(w){w.textContent=RWORD[0];w.classList.remove("set")}$$("#rvStars [data-rvs]").forEach(b=>b.classList.remove("pre","pop","hit"))};
+window.openRev=function(v){rvPrev=0;_openRev(v);if(!AMB())return;const t=T[S.id];const h=$("#rvT");if(h&&t)h.textContent="How was "+t.name+"?";const sp=$("#rvP");if(sp)sp.textContent=v===-1?"Not for you":v===2?"You superliked it":"You liked it";rvChips(0);const w=$("#rvWord");if(w){w.textContent=RWORD[0];w.classList.remove("set")}$$("#rvStars [data-rvs]").forEach(b=>b.classList.remove("pre","pop","hit"))};
 /* hover previews the fill; leaving restores the chosen rating */
 document.addEventListener("pointerover",e=>{const b=e.target.closest("#rvsh.pxrs [data-rvs]");if(!b)return;const n=+b.dataset.rvs;$$("#rvStars [data-rvs]").forEach(x=>x.classList.toggle("pre",+x.dataset.rvs<=n))});
 document.addEventListener("pointerout",e=>{if(!e.target.closest("#rvsh.pxrs #rvStars"))return;if(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest("#rvStars"))return;$$("#rvStars [data-rvs]").forEach(x=>x.classList.remove("pre"))});
@@ -6941,7 +6941,7 @@ window.rvStar=function(n){if(!$("#rvsh.pxim"))return _rvStar2(n);rvS=n;const bs=
  const band=x=>x>=4?2:x===3?1:x>0?0:-1;if(band(n)!==band(rvP10))rvChips10(n);
  const po=$("#rvPo");if(po&&n){po.classList.remove("hop","hop5");void po.offsetWidth;po.classList.add(n===5?"hop5":"hop")}rvP10=n};
 const _openRev2=window.openRev;
-window.openRev=function(v){if(v===2&&AMB()&&!openRev._held){openRev._held=1;setTimeout(()=>{openRev._held=0;window.openRev(v)},650);return}rvP10=0;_openRev2(v);if(!$("#rvsh.pxim"))return;const t=T[S.id];$("#rvT").textContent="How would you rate "+t.name+"?";$("#rvP").textContent=v===-1?"You disliked it":v===2?"You superliked it":"You liked it";
+window.openRev=function(v){if(v===2&&AMB()&&!openRev._held){openRev._held=1;setTimeout(()=>{openRev._held=0;window.openRev(v)},650);return}rvP10=0;_openRev2(v);if(!$("#rvsh.pxim"))return;const t=T[S.id];$("#rvT").textContent="How would you rate "+t.name+"?";$("#rvP").textContent=v===-1?"Not for you":v===2?"You superliked it":"You liked it";
  rvChips10(0);const n=$("#rvNum");if(n){n.textContent="";n.classList.remove("in")}$("#rvOk").disabled=true;$("#rvTx").placeholder="Add a review (optional)"};
 document.addEventListener("input",e=>{if(e.target.id==="rvTx"&&$("#rvsh.pxim")){const ok=$("#rvOk");if(ok)ok.disabled=!(rvS>0)}});
 /* chips only mark what stood out; they never type into the review */
@@ -8899,7 +8899,7 @@ window.addEventListener("click",e=>{const b=e.target.closest("[data-pxsio]");if(
 /* ===== Round 235: option — rating sheet after Like / Dislike / Superlike (default on) ===== */
 (()=>{
 const row=document.querySelector('#pxTg')?.closest(".srow");
-if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Rating sheet<small>After Like / Dislike / Superlike, open the rating sheet or not</small></span><div class="seg sm" role="group" aria-label="Rating sheet" id="pxRs"><button data-pxrso="sheet" aria-pressed="true">Open sheet</button><button data-pxrso="none" aria-pressed="false">No sheet</button></div></div>`);
+if(row)row.insertAdjacentHTML("afterend",`<div class="srow"><span>Rating sheet<small>After Like / Not for Me / Superlike, open the rating sheet or not</small></span><div class="seg sm" role="group" aria-label="Rating sheet" id="pxRs"><button data-pxrso="sheet" aria-pressed="true">Open sheet</button><button data-pxrso="none" aria-pressed="false">No sheet</button></div></div>`);
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxrso]");if(!b)return;window.__pxRS=b.dataset.pxrso;document.querySelectorAll("[data-pxrso]").forEach(x=>x.setAttribute("aria-pressed",x===b))},true);
 })();
 </script>
