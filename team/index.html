@@ -10917,9 +10917,9 @@ document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 <script>
 /* ===== Option: 2:3 thumbnails; More like this grid 3x3 → View more (3x6) → View less ===== */
 (()=>{
-let TH="169";const OPEN={};
+let TH="23";const OPEN={};
 const ins=()=>{if(document.querySelector('#pxTh'))return;const row=document.querySelector('.srow');if(!row)return;
- row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Thumbnails<small>16:9 backdrops, or 2:3 posters with a 3×3 grid that expands to 3×6</small></span><div class="seg sm" role="group" aria-label="Thumbnails" id="pxTh"><button data-pxth="169" aria-pressed="true">16:9</button><button data-pxth="23" aria-pressed="false">2:3</button></div></div>`)};
+ row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Thumbnails<small>16:9 backdrops, or 2:3 posters with a 3×3 grid that expands to 3×6</small></span><div class="seg sm" role="group" aria-label="Thumbnails" id="pxTh"><button data-pxth="169" aria-pressed="false">16:9</button><button data-pxth="23" aria-pressed="true">2:3</button></div></div>`)};
 ins();setTimeout(ins,500);addEventListener("load",ins);
 const EXTRA=[["Game of Thrones","assets/r/poster_got.jpg","2011 · Fantasy"],["Dune","assets/p_dune.jpg","2021 · Sci-fi"],["The Drama","assets/p_drama.jpg","2026 · Romance"],["The Tale","assets/p_tale.jpg","2018 · Drama"]];
 const esc2=x=>String(x).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
