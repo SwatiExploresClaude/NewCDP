@@ -10468,8 +10468,18 @@ setTimeout(go,0);
 #scaler #screen.pxv23 #body .pxrl.pxhg>.pxrr.pxv23g:not(.pxexp)>*:nth-child(n+10){display:none!important}
 #scaler #screen.pxv23 #body .pxhg>.pxrr.pxv23g>*:nth-child(n+19){display:none!important}
 #scaler #screen.pxv23.pxmltg #body .pxrl>.pxrr{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-#scaler #screen #body .pxhg>.pxmv{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:44px;margin:16px 0 4px;border:0;border-radius:6px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:#fff;font-size:14px;font-weight:600}
-#scaler #screen #body .pxhg>.pxmv svg{width:16px;height:16px}
+#scaler #screen #body .pxhg>.pxmv{display:flex;align-items:center;gap:6px;width:auto;height:36px;margin:16px auto 8px;padding:0 14px 0 18px;border:0;border-radius:18px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:14px;font-weight:600;color:#fff}
+#scaler #screen #body .pxhg>.pxmv svg{width:16px;height:16px;opacity:.85}
+
+/* 2:3: title logos inside posters + "x% liked" on a few */
+#scaler #screen.pxv23 #body .pxp .pxlk{display:none!important}
+#scaler #screen.pxv23 #body .pxp .im{position:relative;overflow:hidden}
+#scaler #screen.pxv23 #body .pxp .im:has(.px23l)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.75));pointer-events:none;top:auto!important}
+#scaler #screen.pxv23 #body .px23l{position:absolute;left:8%;right:8%;bottom:9px;z-index:2;display:flex;justify-content:center}
+#scaler #screen.pxv23 #body .px23l img{display:block;max-width:100%;max-height:34px;object-fit:contain;filter:drop-shadow(0 1px 4px rgba(0,0,0,.7))}
+#scaler #screen.pxv23 #body .px23l.txt{font-size:12px;font-weight:800;line-height:1.15;text-align:center;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.8);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#scaler #screen.pxv23 #body .px23k{position:absolute;top:7px;right:7px;z-index:3;padding:3px 7px;border-radius:6px;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-size:10.5px;font-weight:500;color:rgba(255,255,255,.88);white-space:nowrap}
+#scaler #screen.pxv23 #body .px23k b{font-size:11.5px;font-weight:800;color:#fff}
 </style>
 <script>
 (()=>{
@@ -10899,10 +10909,17 @@ const ins=()=>{if(document.querySelector('#pxTh'))return;const row=document.quer
 ins();setTimeout(ins,500);addEventListener("load",ins);
 const EXTRA=[["Game of Thrones","assets/r/poster_got.jpg","2011 · Fantasy"],["Dune","assets/p_dune.jpg","2021 · Sci-fi"],["The Drama","assets/p_drama.jpg","2026 · Romance"],["The Tale","assets/p_tale.jpg","2018 · Drama"]];
 const esc2=x=>String(x).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
-const CHEV=d=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d==="up"?"m18 15-6-6-6 6":"m6 9 6 6 6-6"}"/></svg>`;
+const CHEV=d=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d==="up"?"m18 15-6-6-6 6":"m6 9 6 6 6-6"}"/></svg>`;
+const BAKED=new Set(["ramayana","ramtv","farzi","tlou"]);
+const pctOf=c=>{const l=c.querySelector(".pxlk b");if(l)return parseInt(l.textContent)||0;const k=c.dataset.go||c.getAttribute("aria-label")||"";let h=0;for(const ch of k)h=(h*31+ch.charCodeAt(0))>>>0;return 80+h%17};
+const deco=sc=>{sc.querySelectorAll("#body .pxrr").forEach(r=>{const cards=[...r.querySelectorAll(":scope>.pxp")].filter(c=>c.querySelector(":scope>.im"));if(!cards.length)return;
+  cards.forEach(c=>{const im=c.querySelector(":scope>.im");const id=c.dataset.go;const t=id&&T[id];
+   if(t&&!BAKED.has(id)&&!im.querySelector(":scope>.px23l")){const lg=t.logo&&t.logo.img;im.insertAdjacentHTML("beforeend",lg?`<span class="px23l"><img src="${lg}" alt=""></span>`:`<span class="px23l txt">${esc2(t.name)}</span>`)}});
+  const ranked=cards.map(c=>[c,pctOf(c)]).sort((x,y)=>y[1]-x[1]).slice(0,3).filter(x=>x[1]>=85);const keep=new Set(ranked.map(x=>x[0]));
+  cards.forEach(c=>{const im=c.querySelector(":scope>.im");const ex=im.querySelector(":scope>.px23k");if(keep.has(c)){const v=pctOf(c);if(!ex||ex.dataset.v!=v){ex&&ex.remove();im.insertAdjacentHTML("beforeend",`<span class="px23k" data-v="${v}"><b>${v}%</b> liked</span>`)}}else ex&&ex.remove()})})};
 const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;const on=TH==="23";sc.classList.toggle("pxv23",on);
  const g=sc.querySelector("#body .pxhg>.pxrr");if(!g)return;const wrap=g.parentElement;
- if(!on){g.querySelectorAll(":scope>.pxgen").forEach(x=>x.remove());g.classList.remove("pxexp","pxv23g");wrap.querySelector(":scope>.pxmv")?.remove();return}
+ if(!on){sc.querySelectorAll("#body .px23l,#body .px23k").forEach(x=>x.remove());g.querySelectorAll(":scope>.pxgen").forEach(x=>x.remove());g.classList.remove("pxexp","pxv23g");wrap.querySelector(":scope>.pxmv")?.remove();return}
  g.classList.add("pxv23g");
  if(g.children.length<18){const have=new Set([...g.querySelectorAll(":scope>[data-go]")].map(x=>x.dataset.go).concat([S.id]));
   const add=[];Object.keys(T).forEach(k=>{const t=T[k];if(add.length+g.children.length>=18||have.has(k)||!t||t.c==="live"||!t.portrait)return;const m=t.meta||[];
@@ -10911,7 +10928,8 @@ const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;const on
   g.insertAdjacentHTML("beforeend",add.join(""))}
  const open=!!OPEN[S.id];g.classList.toggle("pxexp",open);
  let b=wrap.querySelector(":scope>.pxmv");if(!b){g.insertAdjacentHTML("afterend",'<button type="button" class="pxmv"></button>');b=wrap.querySelector(":scope>.pxmv")}
- const lab=open?"View less":"View more";if(b.dataset.l!==lab){b.dataset.l=lab;b.innerHTML=`<span>${lab}</span>${CHEV(open?"up":"down")}`;b.setAttribute("aria-expanded",open)}};
+ deco(sc);
+ const lab=open?"View less":"View more";if(b.dataset.l!==lab){b.dataset.l=lab;b.innerHTML=`${lab}${CHEV(open?"up":"down")}`;b.setAttribute("aria-expanded",open)}};
 window.addEventListener("click",e=>{const th=e.target.closest("[data-pxth]");if(th){TH=th.dataset.pxth;document.querySelectorAll("[data-pxth]").forEach(x=>x.setAttribute("aria-pressed",x===th));
   if(T[S.id]&&T[S.id].c==="live"){const c=document.querySelector('#cases [data-c="movie"]');if(c)c.click()}run();setTimeout(()=>window.dispatchEvent(new Event("resize")),50);return}
  const vm=e.target.closest("#screen .pxmv");if(vm){e.stopImmediatePropagation();e.preventDefault();OPEN[S.id]=!OPEN[S.id];run();if(!OPEN[S.id]){const g=document.querySelector("#screen #body .pxhg");g&&g.scrollIntoView({block:"start",behavior:"smooth"})}return}
