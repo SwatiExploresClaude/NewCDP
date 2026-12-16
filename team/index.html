@@ -10433,6 +10433,23 @@ setTimeout(go,0);
 #scaler #screen #pg .pxmeta>.pxmrt img{width:16px;height:16px;object-fit:contain}
 #scaler #screen #pg .pxmeta>.pxmrt b{font-size:inherit;font-weight:800;color:var(--rc)}
 #scaler #screen #pg .pxmeta>.pxmrt small{margin-left:-3px;font-size:.85em;font-weight:600;color:color-mix(in srgb,var(--rc) 60%,#fff);opacity:.85}
+
+/* rating placements */
+#scaler #screen #pg .pxmeta>.pxmrt{display:none!important}
+#scaler #screen #pg .pxrat img{width:16px;height:16px;object-fit:contain}
+#scaler #screen #pg .pxrat b{font-weight:800;color:var(--rc)}
+#scaler #screen #pg .pxrat small{margin-left:-3px;font-weight:600;color:color-mix(in srgb,var(--rc) 60%,#fff);opacity:.85}
+#scaler #screen #pg .pxmeta>.pxrat.me{display:inline-flex!important;align-items:center;gap:4px}
+#scaler #screen #pg>.media>.pxrat.tr{position:absolute;left:12px;bottom:12px;z-index:5;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px 0 8px;border-radius:8px;
+ background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc) 55%,transparent);font-size:14px}
+#scaler #screen #pg>.media>.pxrat.tr img{position:static!important;inset:auto!important;width:17px!important;height:17px!important;flex:none;transform:none!important;opacity:1!important;filter:none!important;object-fit:contain!important}
+#scaler #screen #pg.pxrnexp>.media>.pxrat.tr{display:none}
+#scaler #screen #pg>.pxrat.ti{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 16px 0;font-size:16px}
+#scaler #screen #pg>.pxrat.ti .in{display:inline-flex;align-items:center;gap:5px}
+#scaler #screen #pg>.pxrat.ti img{width:19px;height:19px}
+#scaler #screen #pg>.pxrat.ti b{font-size:18px}
+#scaler #screen #pg>.pxrat.ti em{font-style:normal;font-size:13px;color:rgba(255,255,255,.55)}
+#scaler #screen #pg>.pxrat.ti em::before{content:"·";margin-right:8px;color:rgba(255,255,255,.35)}
 </style>
 <script>
 (()=>{
@@ -10810,21 +10827,31 @@ document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 })();
 </script>
 <script>
-/* ===== Option: tags row with 2 tags; rating moves to the meta line ===== */
+/* ===== Option: tags row with 2 tags; rating placed elsewhere (trailer / under title / meta line) ===== */
 (()=>{
-let TS="def";
+let TS="def",RP="trailer";
 const ins=()=>{if(document.querySelector('#pxTs'))return;const row=document.querySelector('.srow');if(!row)return;
- row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Tags row<small>Rating + tags, or 2 tags only with the rating moved into the meta line</small></span><div class="seg sm" role="group" aria-label="Tags row" id="pxTs"><button data-pxts="def" aria-pressed="true">Rating + tags</button><button data-pxts="two" aria-pressed="false">2 tags</button></div></div>`)};
+ row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Tags row<small>Rating + tags, or 2 tags only with the rating placed elsewhere</small></span><div class="seg sm" role="group" aria-label="Tags row" id="pxTs"><button data-pxts="def" aria-pressed="true">Rating + tags</button><button data-pxts="two" aria-pressed="false">2 tags</button></div></div>
+ <div class="srow"><span>Rating placement<small>Where the star rating goes when the tags row has 2 tags</small></span><div class="seg sm" role="group" aria-label="Rating placement" id="pxRp"><button data-pxrp="trailer" aria-pressed="true">On trailer</button><button data-pxrp="title" aria-pressed="false">Under title</button><button data-pxrp="meta" aria-pressed="false">Meta line</button></div></div>`)};
 ins();setTimeout(ins,500);addEventListener("load",ins);
+const chip=(v,c,cls,extra)=>`<span class="pxrat ${cls}" data-v="${v}" style="--rc:${c}" aria-label="Rated ${v} out of 5"><img src="assets/x3d/star.png" alt=""><b>${v}</b><small>/5</small>${extra||""}</span>`;
 const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;const t=T[S.id];const on=TS==="two"&&t&&t.c!=="live";sc.classList.toggle("pxts2",!!on);
- const pg=sc.querySelector("#pg");if(!pg)return;const meta=pg.querySelector(".pxmeta");const ex=meta&&meta.querySelector(":scope>.pxmrt");
- if(!on){ex&&ex.remove();return}
+ const pg=sc.querySelector("#pg");if(!pg)return;
+ const want=on?RP:"";const all=pg.querySelectorAll(".pxrat");
+ if(!on){all.forEach(x=>x.remove());return}
  const r=pg.querySelector(".pfr");if(r){[...r.querySelectorAll(":scope>.pxt:not(.pxstar)")].forEach((c,i)=>c.classList.toggle("pxts-x",i>1))}
- const st=pg.querySelector(".pfr .pxstar b");const v=st?parseFloat(st.textContent):(typeof revScore==="function"?revScore(t):0);
- if(!meta||!v)return;const k=String(v);if(ex&&ex.dataset.v===k)return;ex&&ex.remove();
+ const st=pg.querySelector(".pfr .pxstar b");const v=st?parseFloat(st.textContent):(typeof revScore==="function"?revScore(t):0);if(!v)return;
+ const k=want+"|"+v;const cur=pg.querySelector(".pxrat");if(cur&&cur.dataset.k===k&&pg.querySelectorAll(".pxrat").length===1)return;all.forEach(x=>x.remove());
  const c=window.__pxRC?window.__pxRC(v):"#3dbb6e";
- meta.insertAdjacentHTML("afterbegin",`<span class="pxmrt" data-v="${k}" style="--rc:${c}" aria-label="Rated ${v} out of 5"><img src="assets/x3d/star.png" alt=""><b>${v}</b><small>/5</small></span>`)};
-window.addEventListener("click",e=>{const b=e.target.closest("[data-pxts]");if(!b)return;TS=b.dataset.pxts;document.querySelectorAll("[data-pxts]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ const cnt=((t.say&&t.say.n)||"").match(/([\d.,]+\s*[KLCr]*)\s*ratings/i);const cn=cnt?cnt[1].replace(/\s+/g,"")+" ratings":"";
+ let html,host,where;
+ if(want==="trailer"){host=pg.querySelector(":scope>.media");where="beforeend";html=chip(v,c,"tr")}
+ else if(want==="title"){host=pg.querySelector(":scope>.logo")||pg.querySelector(":scope>.pfr");where="afterend";html=`<div class="pxrat ti" data-v="${v}" style="--rc:${c}"><span class="in"><img src="assets/x3d/star.png" alt=""><b>${v}</b><small>/5</small></span>${cn?`<em>${cn}</em>`:""}</div>`}
+ else{host=pg.querySelector(".pxmeta");where="afterbegin";html=chip(v,c,"me")}
+ if(!host)return;host.insertAdjacentHTML(where,html);const n=pg.querySelector(".pxrat");if(n)n.dataset.k=k};
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxts],[data-pxrp]");if(!b)return;
+ if(b.dataset.pxts){TS=b.dataset.pxts;document.querySelectorAll("[data-pxts]").forEach(x=>x.setAttribute("aria-pressed",x===b))}
+ else{RP=b.dataset.pxrp;document.querySelectorAll("[data-pxrp]").forEach(x=>x.setAttribute("aria-pressed",x===b));TS="two";document.querySelectorAll("[data-pxts]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.pxts==="two"))}
  if(T[S.id]&&T[S.id].c==="live"){const c=document.querySelector('#cases [data-c="movie"]');if(c)c.click()}run()},true);
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
