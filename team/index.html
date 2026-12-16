@@ -10427,14 +10427,12 @@ setTimeout(go,0);
 #scaler #screen #pg>.pxrnb.x .keep{display:flex;align-items:center;gap:6px;margin:0;font-size:12px;color:rgba(255,255,255,.6)}
 #scaler #screen #pg>.pxrnb.x .keep svg{width:14px;height:14px;color:#3dbb6e}
 
-/* tags row: 2 in view, scroll */
-#scaler #screen.pxtsc-on #pg .pfr.pxr{justify-content:flex-start!important;gap:10px!important;margin-left:18px!important;margin-right:0!important;overflow:visible!important}
-#scaler #screen.pxtsc-on #pg .pfr>.pxstar{flex:none}
-#scaler #screen.pxtsc-on #pg .pfr>.pxtsc{flex:1;min-width:0;display:flex;align-items:center;gap:18px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:2px 24px 2px 6px;scroll-snap-type:x proximity;
- -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 36px),transparent)}
-#scaler #screen.pxtsc-on #pg .pfr>.pxtsc::-webkit-scrollbar{display:none}
-#scaler #screen.pxtsc-on #pg .pfr>.pxtsc>.pxt{flex:none;scroll-snap-align:start}
-#scaler #screen #pg .pfr .pxtx img{width:20px;height:20px;object-fit:contain}
+/* tags row: 2 tags, rating in the meta line */
+#scaler #screen.pxts2 #pg .pfr>.pxstar,#scaler #screen.pxts2 #pg .pfr>.pxts-x{display:none!important}
+#scaler #screen #pg .pxmeta>.pxmrt{display:inline-flex!important;align-items:center;gap:4px;color:var(--rc)!important;font-weight:700}
+#scaler #screen #pg .pxmeta>.pxmrt img{width:16px;height:16px;object-fit:contain}
+#scaler #screen #pg .pxmeta>.pxmrt b{font-size:inherit;font-weight:800;color:var(--rc)}
+#scaler #screen #pg .pxmeta>.pxmrt small{margin-left:-3px;font-size:.85em;font-weight:600;color:color-mix(in srgb,var(--rc) 60%,#fff);opacity:.85}
 </style>
 <script>
 (()=>{
@@ -10812,21 +10810,20 @@ document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 })();
 </script>
 <script>
-/* ===== Option: tags row with ~2 tags in view, rest scroll ===== */
+/* ===== Option: tags row with 2 tags; rating moves to the meta line ===== */
 (()=>{
 let TS="def";
 const ins=()=>{if(document.querySelector('#pxTs'))return;const row=document.querySelector('.srow');if(!row)return;
- row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Tags row<small>Fit all tags, or rating + 2 tags in view with the rest scrolling</small></span><div class="seg sm" role="group" aria-label="Tags row" id="pxTs"><button data-pxts="def" aria-pressed="true">Fit</button><button data-pxts="scroll" aria-pressed="false">2 tags, scroll</button></div></div>`)};
+ row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Tags row<small>Rating + tags, or 2 tags only with the rating moved into the meta line</small></span><div class="seg sm" role="group" aria-label="Tags row" id="pxTs"><button data-pxts="def" aria-pressed="true">Rating + tags</button><button data-pxts="two" aria-pressed="false">2 tags</button></div></div>`)};
 ins();setTimeout(ins,500);addEventListener("load",ins);
-const EXTRA=[["assets/i_tv.png","4K HDR"],["assets/x3d/headphones.png","Dolby Atmos"]];
-const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;const on=TS==="scroll";sc.classList.toggle("pxtsc-on",on);
- const r=sc.querySelector("#pg .pfr");if(!r)return;let w=r.querySelector(":scope>.pxtsc");
- if(!on){if(w){[...w.children].forEach(c=>{if(c.classList.contains("pxtx"))c.remove();else r.appendChild(c)});w.remove()}return}
- const t=T[S.id];if(!t||t.c==="live")return;
- if(!w){r.insertAdjacentHTML("beforeend",'<span class="pxtsc"></span>');w=r.querySelector(":scope>.pxtsc")}
- [...r.children].forEach(c=>{if(c!==w&&!c.classList.contains("pxstar"))w.appendChild(c)});
- const star=r.querySelector(":scope>.pxstar");if(star&&r.firstElementChild!==star)r.prepend(star);
- if(!w.querySelector(".pxtx"))w.insertAdjacentHTML("beforeend",EXTRA.map(([i,l])=>`<span class="pxt pxtx"><img src="${i}" alt=""><b>${l}</b></span>`).join(""))};
+const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;const t=T[S.id];const on=TS==="two"&&t&&t.c!=="live";sc.classList.toggle("pxts2",!!on);
+ const pg=sc.querySelector("#pg");if(!pg)return;const meta=pg.querySelector(".pxmeta");const ex=meta&&meta.querySelector(":scope>.pxmrt");
+ if(!on){ex&&ex.remove();return}
+ const r=pg.querySelector(".pfr");if(r){[...r.querySelectorAll(":scope>.pxt:not(.pxstar)")].forEach((c,i)=>c.classList.toggle("pxts-x",i>1))}
+ const st=pg.querySelector(".pfr .pxstar b");const v=st?parseFloat(st.textContent):(typeof revScore==="function"?revScore(t):0);
+ if(!meta||!v)return;const k=String(v);if(ex&&ex.dataset.v===k)return;ex&&ex.remove();
+ const c=window.__pxRC?window.__pxRC(v):"#3dbb6e";
+ meta.insertAdjacentHTML("afterbegin",`<span class="pxmrt" data-v="${k}" style="--rc:${c}" aria-label="Rated ${v} out of 5"><img src="assets/x3d/star.png" alt=""><b>${v}</b><small>/5</small></span>`)};
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxts]");if(!b)return;TS=b.dataset.pxts;document.querySelectorAll("[data-pxts]").forEach(x=>x.setAttribute("aria-pressed",x===b));
  if(T[S.id]&&T[S.id].c==="live"){const c=document.querySelector('#cases [data-c="movie"]');if(c)c.click()}run()},true);
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
