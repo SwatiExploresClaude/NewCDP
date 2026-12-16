@@ -10494,6 +10494,12 @@ setTimeout(go,0);
 #scaler #screen .pxwr .pxwst{margin-bottom:4px!important}
 #scaler #screen .pxwr .pxwsl{display:flex;justify-content:space-between;width:272px;margin:0 auto 12px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.5)}
 #scaler #screen .pxwr .pxwsl span{width:48px;text-align:center}
+
+/* live player: play/pause dead centre, rewind sits a fixed step to its left */
+#scaler #screen .pxlvc .md{display:grid!important;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr)!important;align-items:center!important;column-gap:28px!important;gap:0 28px!important;left:0!important;right:0!important;width:100%!important;justify-content:stretch!important;transform:none!important}
+#scaler #screen .pxlvc .md>.rw{grid-column:1!important;justify-self:end!important;margin:0!important}
+#scaler #screen .pxlvc .md>.pp{grid-column:2!important;justify-self:center!important;margin:0!important}
+#scaler #screen .pxlvc .md>*:not(.rw):not(.pp){grid-column:3;justify-self:start}
 </style>
 <script>
 (()=>{
