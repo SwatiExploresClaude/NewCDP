@@ -10481,6 +10481,19 @@ setTimeout(go,0);
 #scaler #screen.pxv23 #body .px23l.txt{font-size:12px;font-weight:800;line-height:1.15;text-align:center;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.8);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #scaler #screen.pxv23 #body .px23k{font-size:11px;font-weight:500;line-height:1.2;color:rgba(255,255,255,.88);white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.8)}
 #scaler #screen.pxv23 #body .px23k b{font-size:12.5px;font-weight:800;color:#fff}
+
+/* info icon moves from Write a review to the average rating */
+#scaler #screen .pxwr .pxwi,#scaler #screen .pxwr .pxwtip{display:none!important}
+#scaler #screen .pxfav>.pxfrc{display:flex!important;align-items:center;justify-content:center;gap:6px}
+#scaler #screen .pxfav .pxavi{display:inline-grid;place-items:center;width:22px;height:22px;padding:0;border:0;background:none;color:rgba(255,255,255,.55)}
+#scaler #screen .pxfav .pxavi svg{width:16px;height:16px;fill:none!important}
+#scaler #screen .pxfav .pxavi svg *{fill:none!important}
+#scaler #screen .pxfav .pxavi[aria-expanded="true"]{color:#fff}
+#scaler #screen .pxfav>.pxavt{max-width:270px;margin:10px auto 0;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:12.5px;line-height:1.4;text-align:center;color:rgba(255,255,255,.85)}
+/* Bad / Good under the first and last star */
+#scaler #screen .pxwr .pxwst{margin-bottom:4px!important}
+#scaler #screen .pxwr .pxwsl{display:flex;justify-content:space-between;width:272px;margin:0 auto 12px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.5)}
+#scaler #screen .pxwr .pxwsl span{width:48px;text-align:center}
 </style>
 <script>
 (()=>{
@@ -10813,7 +10826,7 @@ const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;
  sc.querySelectorAll(".pxstar").forEach(e=>set(e,parseFloat((e.querySelector("b")||{}).textContent)));
  sc.querySelectorAll(".pxfav").forEach(e=>set(e,parseFloat((e.querySelector(".n b")||{}).textContent)));
  sc.querySelectorAll(".pxrv .imr").forEach(e=>set(e,parseFloat((e.querySelector("b")||{}).textContent)));
- sc.querySelectorAll(".pxwr .pxwst").forEach(e=>{const n=e.querySelectorAll("button.on").length;if(n)set(e,n);else e.style.removeProperty("--rc")})};
+ const SC=["","#e5534b","#ee6f3d","#ee8a3d","#f3a93a","#F5C33B"];sc.querySelectorAll(".pxwr .pxwst").forEach(e=>{const n=e.querySelectorAll("button.on").length;if(n){if(e.style.getPropertyValue("--rc")!==SC[n])e.style.setProperty("--rc",SC[n])}else e.style.removeProperty("--rc")})};
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});run()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
@@ -10938,6 +10951,24 @@ window.addEventListener("click",e=>{const th=e.target.closest("[data-pxth]");if(
   if(T[S.id]&&T[S.id].c==="live"){const c=document.querySelector('#cases [data-c="movie"]');if(c)c.click()}run();setTimeout(()=>window.dispatchEvent(new Event("resize")),50);return}
  const vm=e.target.closest("#screen .pxmv");if(vm){e.stopImmediatePropagation();e.preventDefault();OPEN[S.id]=!OPEN[S.id];run();if(!OPEN[S.id]){const g=document.querySelector("#screen #body .pxhg");g&&g.scrollIntoView({block:"start",behavior:"smooth"})}return}
  const x=e.target.closest("#screen .pxxtra");if(x){e.stopImmediatePropagation();e.preventDefault();toast&&toast(x.getAttribute("aria-label")+" · coming soon");}},true);
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== Average rating info tooltip; Bad/Good labels under the review stars ===== */
+(()=>{
+const scale=()=>{const b=document.querySelector('[data-pxrsc][aria-pressed="true"]');return b?b.dataset.pxrsc:"hi"};
+const IC='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
+const run=()=>{const f=document.querySelector("#screen .pxfav");
+ if(f){const c=f.querySelector(":scope>.pxfrc");if(c&&!c.querySelector(".pxavi"))c.insertAdjacentHTML("beforeend",`<button type="button" class="pxavi" aria-label="How this rating is calculated" aria-expanded="false">${IC}</button>`)}
+ const w=document.querySelector("#screen .pxwr .pxwst");if(w){const lo=scale()==="lo";const k=lo?"lo":"hi";let l=w.parentElement.querySelector(":scope>.pxwsl");
+  if(scale()==="off"){l&&l.remove()}else if(!l||l.dataset.k!==k){l&&l.remove();w.insertAdjacentHTML("afterend",`<div class="pxwsl" data-k="${k}" aria-hidden="true"><span>${lo?"Good":"Bad"}</span><span>${lo?"Bad":"Good"}</span></div>`)}}};
+window.addEventListener("click",e=>{const b=e.target.closest("#screen .pxavi");if(b){e.stopImmediatePropagation();e.preventDefault();const f=b.closest(".pxfav");let t=f.querySelector(":scope>.pxavt");
+  if(t){t.remove();b.setAttribute("aria-expanded","false")}else{b.closest(".pxfrc").insertAdjacentHTML("afterend",`<div class="pxavt" role="note">This rating is the average of all ratings given by viewers on Xstream.</div>`);b.setAttribute("aria-expanded","true")}return}
+ if(!e.target.closest("#screen .pxavt")){const t=document.querySelector("#screen .pxavt");if(t){t.remove();document.querySelector("#screen .pxavi")?.setAttribute("aria-expanded","false")}}
+ if(e.target.closest("[data-pxrsc]"))setTimeout(run,60)},true);
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
