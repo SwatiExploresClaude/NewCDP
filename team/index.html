@@ -6644,6 +6644,7 @@ function moreHTML(t){const same=ALL().filter(k=>k!==S.id&&T[k].c===t.c),other=AL
  const tagOf=x=>{const c=(x.cards||[])[1];return c?[tagKind(c[1]),c[1]]:null};
  return `<div class="pxmore">${same.concat(other).slice(0,12).map(k=>{const x=T[k];const L=x.logo||{};const tg=tagOf(x);
   return `<button class="pxp" data-go="${k}" aria-label="${esc(x.name)}, ${esc(sub(k))}"><span class="im" style="background-image:url(${x.art});background-position:${x.focus||"center"}">${L.img?`<img class="lg" src="${L.img}" alt="">`:`<b class="lt">${esc(x.name)}</b>`}</span></button>`}).join("")}</div>`}
+window.__pxRevMore=function(t,from,n){const L=comments(t).slice(from,from+n);return L.map((c,i)=>`<div class="pxrv">${lav(c[0])}<div><div class="h"><b>${esc(c[0])}</b><span class="imr">★ <b>${5-(hsh(c[0])%3===0?1:0)}</b>/5</span><small>${["1d","2d","3d","4d","5d","1w"][i%6]}</small></div><p>${esc(LONGREV[(from+i)%LONGREV.length])}</p></div></div>`).join("")};
 function revTab(t){const L=comments(t).slice(0,2);
  const cards=L.map((c,i)=>`<div class="pxrv">${lav(c[0])}<div><div class="h"><b>${esc(c[0])}</b><span class="imr">★ <b>${5-(hsh(c[0])%3===0?1:0)}</b>/5</span><small>${["2h","5h"][i]}</small></div><p>${esc(LONGREV[i])}</p></div></div>`).join("");
  return _body(S.id,t,true).replace(/<button class="vs-talk"[\s\S]*?<\/button>/,"").replace(/<p class="vs-sub"><svg[\s\S]*?<\/svg>Summarised from /,'<p class="vs-sub">From ')+`<div class="pxrvs">${cards}</div><button class="pxallrev" data-pxrev><span>See all ${esc(revCount(t))} reviews</span>${I.caret}</button>`}
@@ -6764,7 +6765,7 @@ function roomX(t){const mine=(U.mine[S.id]||[]).slice().reverse();const me=myNam
    <section data-rxp="d">${pollHTML(t)}
     <div class="rx-sort"><b>Comments</b></div>
     <div class="rx-list" id="rxl">${mine.map(m=>cHTML(me?"@"+me:"You",m.text,"now",0,{me:1})).join("")}${list.map((c,i)=>cHTML(c[0],c[1],TIMES[i%TIMES.length],c[2]).replace('<div class="rx-c ','<div style="--i:'+i+'" class="rx-c st ')).join("")}</div></section>
-   <section data-rxp="r" hidden>${sayHTML2(t)}<div class="rvsec">Ratings</div>${imdbSummary(t)}<div data-cp="rev">${longReviews(rightRating(imdbStars(lavReviews(reviewsHTML(t).replace(/👍 /g,"")))))}</div></section>
+   <section data-rxp="r" hidden><div class="body pxfade pxrvd">${(()=>{const ri=t.tabs.indexOf("Reviews");if(ri<0)return "";const o=S.tab;S.tab=ri;let h="";try{h=window.bodyHTML(S.id,t,true)}finally{S.tab=o}return h})()}</div></section>
   </div></div>
   <button class="rx-newp" id="rxNew" hidden></button><div class="rx-typing" id="rxTyp" aria-live="polite"></div>
   <form class="rx-comp" id="rxc"><div class="rx-rep" id="rxRep" hidden>Replying to <b></b><button type="button" data-pxrepx aria-label="Cancel reply">${svg('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>')}</button></div><div class="rx-tray" id="rxTray" aria-hidden="true">${["🔥","😂","❤️","👏","😮","💯"].map(e=>`<button type="button" data-pxrx="${e}" aria-label="React ${e}">${e}</button>`).join("")}</div>
@@ -10930,6 +10931,10 @@ setTimeout(go,0);
 /* RATINGS-COUNT everywhere */
 .srow:has(#pxRcr){display:none!important}
 #scaler #screen.pxrcroff .pxrat em,#scaler #screen.pxrcroff .pxfav>.pxfrc,#scaler #screen.pxrcroff .room.rx .pxs5 .l>small,#scaler #screen.pxrcroff .rvbig small,#scaler #screen.pxrcroff .vsay .vs-sub{display:none!important}
+/* DISCUSS-REVIEWS = Reviews tab */
+#scaler #screen .room.rx .pxrvd{padding:4px 0 24px!important;margin:0!important;background:none!important}
+#scaler #screen .room.rx .pxrvd .pxallrev.open svg{transform:rotate(180deg)}
+#scaler #screen .room.rx[data-p="r"] .rx-comp,#scaler #screen .room.rx[data-p="r"] .rx-tray,#scaler #screen .room.rx[data-p="r"] .rx-newp,#scaler #screen .room.rx[data-p="r"] .rx-typing{display:none!important}
 </style>
 <script>
 (()=>{
@@ -11231,7 +11236,7 @@ const mineD=()=>{return;const L=document.querySelector("#screen .room.rx #rvl");
  if(L.dataset.pxmine===k&&L.querySelectorAll(":scope>.rv.pxmine").length===R.length)return;L.dataset.pxmine=k;L.querySelectorAll(":scope>.rv.pxmine").forEach(x=>x.remove());
  const nm=(U.name||"You").replace(/[<>&]/g,"");const E=t=>String(t).replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]));
  L.insertAdjacentHTML("afterbegin",R.map(r=>`<div class="rv pxmine"><div class="rvh"><span class="lav pxav pxmineav" aria-hidden="true"><img class="pxavi" src="assets/av3.jpg" alt=""></span><div><b>${nm}</b><small>now</small></div><span class="rbd pxt pxstar mine-rvstar"><img src="assets/x3d/star.png" alt=""><b>${r.s}</b><small>/5</small></span></div><p>${E(r.t)}</p></div>`).join(""))};
-const mine=()=>{mineD();const L=document.querySelector("#screen #body .pxrvs");if(!L)return;const R=((U.rev||{})[S.id]||[]);const k=S.id+"|"+R.length;
+const mine=()=>{mineD();document.querySelectorAll("#screen #body .pxrvs, #screen .pxrvd .pxrvs").forEach(mine1)};const mine1=L=>{const R=((U.rev||{})[S.id]||[]);const k=S.id+"|"+R.length;
  if(L.dataset.pxmine===k&&L.querySelectorAll(":scope>.pxrv.pxmine").length===R.length)return;L.dataset.pxmine=k;L.querySelectorAll(":scope>.pxrv.pxmine").forEach(x=>x.remove());
  const nm=(U.name||"You").replace(/[<>&]/g,"");const av=(typeof U==="object"&&U.av!=null&&U.av>=0)?`assets/av${(U.av%8)+1}.jpg`:"assets/av3.jpg";
  L.insertAdjacentHTML("afterbegin",R.map(r=>`<div class="pxrv pxmine"><span class="lav pxav" aria-hidden="true"><img class="pxavi" src="${av}" alt=""></span><div><div class="h"><b>${nm}</b><span class="imr">★ <b>${r.s}</b>/5</span><small>now</small></div><p>${String(r.t).replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}</p></div></div>`).join(""))};
@@ -11698,6 +11703,24 @@ const apply=()=>{};
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxrcr]");if(!b)return;V=b.dataset.pxrcr;document.querySelectorAll("[data-pxrcr]").forEach(x=>x.setAttribute("aria-pressed",x===b));apply();
  if(V==="off"){const t=T[S.id];if(t&&t.c==="live")document.querySelector('#cases [data-c="movie"]')?.click();setTimeout(()=>{const tb=[...document.querySelectorAll('#screen .tabs > *')].find(x=>/Reviews/.test(x.textContent));tb&&tb.click();setTimeout(()=>document.querySelector("#screen .pxfav")?.scrollIntoView({block:"center",behavior:"smooth"}),300)},200)}},true);
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};apply();
+})();
+</script>
+<script>
+/* ===== Discuss › Reviews mirrors the Reviews tab: write box after the score, See all expands in place ===== */
+(()=>{
+const run=()=>{document.querySelectorAll("#screen .room.rx .pxrvd").forEach(b=>{
+ b.querySelectorAll(":scope>.pxpollc").forEach(x=>x.remove());
+ if(!b.querySelector(":scope>.pxwr")){const src=document.querySelector("#screen #body>.pxwr");let h;
+  const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c.4 0 .8.2 1 .6l2.3 4.7 5.2.8c.9.1 1.3 1.3.6 1.9l-3.8 3.7.9 5.2c.2.9-.8 1.6-1.6 1.2L12 18.4l-4.6 2.5c-.8.4-1.8-.3-1.6-1.2l.9-5.2-3.8-3.7c-.7-.6-.3-1.8.6-1.9l5.2-.8L11 3.4c.2-.4.6-.6 1-.6Z"/></svg>';
+  h=`<div class="pxwr"><div class="hd"><b>Write a review</b></div><div class="pxwst" role="radiogroup" aria-label="Rate out of 5">${[1,2,3,4,5].map(n=>`<button type="button" data-pxwrs="${n}" aria-label="${n} out of 5">${STAR}</button>`).join("")}</div><button type="button" class="tx" data-pxwrs="0">Tell other fans what you think…</button></div>`;
+  const fav=b.querySelector(":scope>.pxfav");if(fav)fav.insertAdjacentHTML("afterend",h);else b.insertAdjacentHTML("afterbegin",h)}})};
+window.addEventListener("click",e=>{const a=e.target.closest("#screen .pxrvd .pxallrev");if(!a)return;e.stopImmediatePropagation();e.preventDefault();
+ const L=a.parentElement.querySelector(".pxrvs");if(!L)return;const n=L.querySelectorAll(".pxrv:not(.pxmine)").length;
+ if(a.dataset.open==="1"){L.querySelectorAll(".pxrv.pxx").forEach(x=>x.remove());a.dataset.open="";a.querySelector("span").textContent=a.dataset.lbl;a.classList.remove("open");L.scrollIntoView({block:"start",behavior:"smooth"});return}
+ a.dataset.lbl=a.querySelector("span").textContent;L.insertAdjacentHTML("beforeend",(window.__pxRevMore?window.__pxRevMore(T[S.id],n,6):"").replace(/class="pxrv"/g,'class="pxrv pxx"'));a.dataset.open="1";a.querySelector("span").textContent="Show fewer reviews";a.classList.add("open")},true);
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 })();
 </script>
 </body></html>
