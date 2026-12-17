@@ -10953,6 +10953,9 @@ setTimeout(go,0);
 #scaler #screen #pg>.pxrnb.v3x .keep svg{width:14px;height:14px;flex:none;color:#3dbb6e}
 #scaler #screen .room.rx .nm>.pxrepi{width:18px!important;height:26px!important;margin-right:-12px!important;border-radius:4px!important;color:rgba(255,255,255,.5)!important}
 #scaler #screen .room.rx .nm>.pxrepi svg{width:18px!important;height:18px!important;stroke-width:1.8!important}
+#scaler #screen .room.rx .rx-c .ac [data-pxreply],#scaler #screen .room.rx .rx-r .ac [data-pxreply]{font-size:13px!important;font-weight:600!important}
+#scaler #screen .room.rx .ac>.pxrepa{display:inline-flex!important;align-items:center;justify-content:center;width:22px;height:22px;margin-left:-4px!important;padding:0!important;border:0;background:none;color:rgba(232,232,240,.42)}
+#scaler #screen .room.rx .ac>.pxrepa svg{width:16px!important;height:16px!important;stroke-width:1.8!important;fill:none!important}
 </style>
 <script>
 (()=>{
@@ -11440,7 +11443,7 @@ const mine=el=>el.classList.contains("me")||!!el.querySelector(".nm .tag")||!!el
 const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;
  sc.querySelectorAll(".room.rx .rx-c, .room.rx .rx-r").forEach(c=>{const ac=c.querySelector(":scope>div>.ac,:scope .ac");if(!ac||ac.closest(".rx-c,.rx-r")!==c)return;
   if(DONE.has(keyOf(c))){c.classList.add("pxreported")}
-  if(mine(c))return;ac.querySelector(".pxrep")?.remove();const nm=c.querySelector(":scope>div>.nm");if(nm&&!nm.querySelector(".pxrep"))nm.insertAdjacentHTML("beforeend",'<button type="button" class="pxrep pxrepi" data-pxrep="c" aria-label="Report comment" title="Report">'+FLAG+'</button>')});
+  if(mine(c))return;c.querySelector(":scope>div>.nm>.pxrep")?.remove();let rp=ac.querySelector(":scope>.pxrep");if(!rp){ac.insertAdjacentHTML("beforeend",'<button type="button" class="pxrep pxrepa" data-pxrep="c" aria-label="Report comment" title="Report">'+FLAG+'</button>');rp=ac.querySelector(":scope>.pxrep")}else if(rp.nextElementSibling){ac.appendChild(rp)}});
  sc.querySelectorAll("#ldock .ldm>p").forEach(m=>{if(DONE.has(keyOf(m)))m.classList.add("pxreported")})};
 const sheet=(kind,target)=>{const sc=document.querySelector("#screen");sc.querySelector(".pxrsh")?.remove();
  const w=kind==="c"?"comment":"message";
