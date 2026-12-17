@@ -10927,6 +10927,9 @@ setTimeout(go,0);
 #scaler #screen #ldock .ldm>p>.pxrepl{position:absolute!important;right:0;top:50%;transform:translateY(-50%);margin:0!important;width:30px!important;height:30px!important;padding:0!important;justify-content:center;border-radius:50%!important;background:rgba(40,40,44,.92)!important;box-shadow:0 2px 10px rgba(0,0,0,.4)}
 #scaler #screen #ldock .ldm>p>.pxrepl svg{width:14px!important;height:14px!important;fill:none!important}
 #scaler #screen .av1up{display:none!important}
+/* RATINGS-COUNT everywhere */
+.srow:has(#pxRcr){display:none!important}
+#scaler #screen.pxrcroff .pxrat em,#scaler #screen.pxrcroff .pxfav>.pxfrc,#scaler #screen.pxrcroff .room.rx .pxs5 .l>small,#scaler #screen.pxrcroff .rvbig small,#scaler #screen.pxrcroff .vsay .vs-sub{display:none!important}
 </style>
 <script>
 (()=>{
@@ -11636,9 +11639,11 @@ window.addEventListener("click",e=>{
 (()=>{
 let RC="off";
 const ins=()=>{if(document.querySelector('#pxRcn'))return;const rp=document.querySelector('#pxRp');const row=rp?rp.closest(".srow"):document.querySelector('.srow');if(!row)return;
- row.insertAdjacentHTML(rp?"afterend":"beforebegin",`<div class="srow"><span>Ratings count<small>Show "1.6L ratings" next to the rating under the title</small></span><div class="seg sm" role="group" aria-label="Ratings count" id="pxRcn"><button data-pxrcn="off" aria-pressed="true">Hidden</button><button data-pxrcn="on" aria-pressed="false">Shown</button></div></div>`)};
+ row.insertAdjacentHTML(rp?"afterend":"beforebegin",`<div class="srow"><span>Ratings count<small>Show "1.6L ratings" everywhere: rating tag, Reviews, Discuss</small></span><div class="seg sm" role="group" aria-label="Ratings count" id="pxRcn"><button data-pxrcn="off" aria-pressed="true">Hidden</button><button data-pxrcn="on" aria-pressed="false">Shown</button></div></div>`)};
 ins();setTimeout(ins,600);addEventListener("load",ins);
-const apply=()=>{const sc=document.querySelector("#screen");sc&&sc.classList.toggle("pxrcnon",RC==="on")};
+const apply=()=>{const sc=document.querySelector("#screen");if(!sc)return;sc.classList.toggle("pxrcnon",RC==="on");sc.classList.toggle("pxrcroff",RC!=="on");
+ sc.querySelectorAll(".pxallrev span").forEach(sp=>{if(sp.dataset.pxo==null)sp.dataset.pxo=sp.textContent;const t=RC==="on"?sp.dataset.pxo:sp.dataset.pxo.replace(/\s*[\d.,]+\s*(L|K|Cr|M)?\+?\s*(?=reviews)/i," ");if(sp.textContent!==t)sp.textContent=t})};
+let q0=0;new MutationObserver(()=>{if(q0)return;q0=requestAnimationFrame(()=>{q0=0;apply()})}).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxrcn]");if(!b)return;RC=b.dataset.pxrcn;document.querySelectorAll("[data-pxrcn]").forEach(x=>x.setAttribute("aria-pressed",x===b));
  const t=document.querySelector('[data-pxrp="title"]');if(t&&t.getAttribute("aria-pressed")!=="true")t.click();apply()},true);
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};apply();
@@ -11689,7 +11694,7 @@ let V="on";
 const ins=()=>{if(document.querySelector('#pxRcr'))return;const rp=document.querySelector('#pxRcn');const row=rp?rp.closest(".srow"):document.querySelector('.srow');if(!row)return;
  row.insertAdjacentHTML(rp?"afterend":"beforebegin",`<div class="srow"><span>Ratings count in Reviews<small>"1.6L ratings" under the overall score in Reviews</small></span><div class="seg sm" role="group" aria-label="Ratings count in Reviews" id="pxRcr"><button data-pxrcr="on" aria-pressed="true">Shown</button><button data-pxrcr="off" aria-pressed="false">Hidden</button></div></div>`)};
 ins();setTimeout(ins,800);addEventListener("load",ins);
-const apply=()=>{const sc=document.querySelector("#screen");sc&&sc.classList.toggle("pxrcroff",V==="off")};
+const apply=()=>{};
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxrcr]");if(!b)return;V=b.dataset.pxrcr;document.querySelectorAll("[data-pxrcr]").forEach(x=>x.setAttribute("aria-pressed",x===b));apply();
  if(V==="off"){const t=T[S.id];if(t&&t.c==="live")document.querySelector('#cases [data-c="movie"]')?.click();setTimeout(()=>{const tb=[...document.querySelectorAll('#screen .tabs > *')].find(x=>/Reviews/.test(x.textContent));tb&&tb.click();setTimeout(()=>document.querySelector("#screen .pxfav")?.scrollIntoView({block:"center",behavior:"smooth"}),300)},200)}},true);
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};apply();
