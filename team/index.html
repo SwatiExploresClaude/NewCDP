@@ -11647,7 +11647,7 @@ window.addEventListener("focusout",e=>{const ta=e.target;if(!(ta.classList&&ta.c
 <script>
 /* ===== Demo low scores so the average-rating colours can be seen ===== */
 (()=>{
-const DEMO={rrr:1.8,stranger:3.4};
+const DEMO={rrr:1.8,wuthering:2.6,stranger:3.2,barbie:3.8};
 const _rs=window.revScore;if(typeof _rs==="function"){window.revScore=function(t){for(const k in DEMO)if(T[k]===t)return DEMO[k];return _rs.apply(this,arguments)}}
 for(const k in DEMO){const t=T[k];if(t&&t.cards&&t.cards[0]){t.cards[0][2]=String(t.cards[0][2]).replace(/★\s*[\d.]+/,"★ "+DEMO[k])}}
 /* average rating text: red < 2, orange < 4, white from 4 */
