@@ -10579,6 +10579,12 @@ setTimeout(go,0);
 
 /* settings removed: Cast placement, Polls folded, Poll style plain, 3 poll options (defaults kept) */
 .srow:has(#pxCast),.srow:has(#pxPo),.srow:has(#pxPs),.srow:has(#pxPq){display:none!important}
+
+/* episode thumbnails: red progress, flush to the bottom edge */
+#scaler #screen .th{overflow:hidden}
+#scaler #screen .th>.bar{z-index:5!important;opacity:1!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;height:3px!important;margin:0!important;border-radius:0!important;background:rgba(255,255,255,.25)!important}
+#scaler #screen .th>.bar>i{display:block;height:100%!important;border-radius:0!important;background:#E8322B!important}
+#scaler #screen .th>.bar>i::after,#scaler #screen .th>.bar>i::before{display:none!important;content:none!important}
 </style>
 <script>
 (()=>{
