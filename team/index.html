@@ -10614,6 +10614,29 @@ setTimeout(go,0);
 #scaler #screen #pg .pxrat .pxsi svg{position:static!important;width:14px!important;height:14px!important;fill:none!important}
 #scaler #screen #pg .pxrat .pxsi svg *{fill:none!important}
 #scaler #screen #pg .pxrat.tr .pxsi{display:none!important}
+
+/* profile sheet: one simple step */
+#scaler #screen #sheet.pxav1 .av1h{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
+#scaler #screen #sheet.pxav1 .av1h .avbig{flex:none;width:64px!important;height:64px!important;margin:0!important;border-radius:50%;overflow:hidden;position:relative}
+#scaler #screen #sheet.pxav1 .av1h .avbig img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+#scaler #screen #sheet.pxav1 .av1h h3{margin:0;font-size:18px;font-weight:700;color:#fff}
+#scaler #screen #sheet.pxav1 .av1h p{margin:4px 0 0;font-size:13px;line-height:1.35;color:rgba(255,255,255,.6)}
+#scaler #screen #sheet.pxav1 .av1row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 12px;margin:0 -2px}
+#scaler #screen #sheet.pxav1 .av1row::-webkit-scrollbar{display:none}
+#scaler #screen #sheet.pxav1 .av1row>[data-avp]{flex:none;position:relative;width:48px;height:48px;padding:0;border:0;border-radius:50%;overflow:hidden;background:var(--avc);box-shadow:0 0 0 2px transparent;transition:box-shadow .15s}
+#scaler #screen #sheet.pxav1 .av1row>[data-avp] img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+#scaler #screen #sheet.pxav1 .av1row>[data-avp][aria-checked="true"]{box-shadow:0 0 0 2px #1c1d21,0 0 0 4px #fff}
+#scaler #screen #sheet.pxav1 .av1up{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);color:#fff;cursor:pointer}
+#scaler #screen #sheet.pxav1 .av1up .ic svg{width:18px;height:18px;display:block}
+#scaler #screen #sheet.pxav1 .av1up small{font-size:9px;font-weight:600;line-height:1}
+#scaler #screen #sheet.pxav1 .av1up.on{box-shadow:0 0 0 2px #1c1d21,0 0 0 4px #fff}
+#scaler #screen #sheet.pxav1 .nsc{display:none!important}
+/* uploaded photo by the composers */
+#scaler #screen .ldf .ldav,#scaler #screen #rxc .rx-dock>.pxcav{position:relative}
+#scaler #screen img.pxupi{position:absolute;inset:0;z-index:6;width:100%!important;height:100%!important;object-fit:cover;border-radius:50%;visibility:visible!important}
+/* settings removed: genre pills */
+.srow:has(#pxGp){display:none!important}
+#scaler #screen .room.rx .lav:has(>img.pxupi){position:relative;overflow:hidden}
 </style>
 <script>
 (()=>{
@@ -10643,29 +10666,26 @@ window.ldavHTML=function(){if(mine()&&(S.prof||U.name))return `<span class="ldav
 /* ---------- profile set-up: step 1 avatar, step 2 name ---------- */
 let SEL=0;
 window.sheetHTML=function(){const t=T[S.id];const w=(t?t.name.split(/[^A-Za-z0-9]/)[0]:"fan").toLowerCase().slice(0,10);const sug=[`${w}_fan`,"couch_critic","binge_baba","popcorn_pro"];const cur=mine()?U.av:0;
- return `<div class="sheet ns pxavf" id="sheet" role="dialog" aria-label="Set up your profile"><form class="card" id="nameForm" novalidate><span class="grab"></span>
- <section class="avst" data-avst="1">
-  <div class="avh"><small>Step 1 of 2</small><h3>Choose your avatar</h3><p>Fans see it next to your comments.</p></div>
-  <div class="avbig" id="avBig" style="--avc:${COL[cur]}">${img(cur)}</div>
-  <div class="avgrid" role="radiogroup" aria-label="Avatars">${Array.from({length:N},(_,i)=>`<button type="button" role="radio" data-avp="${i}" aria-checked="${i===cur}" aria-label="Avatar ${i+1}" style="--avc:${COL[i]}">${img(i)}</button>`).join("")}<button type="button" class="avrnd" data-avrnd aria-label="Surprise me">${SHUF}</button></div>
-  <button type="button" class="nsok avnext" data-avnext>Next</button>
-  <button type="button" class="nsno" data-avno>Not now</button>
- </section>
- <section class="avst" data-avst="2" hidden>
-  <div class="nsh"><button type="button" class="avsm" data-avback aria-label="Change avatar" style="--avc:${COL[cur]}">${img(cur)}<i>${PEN}</i></button><div><small class="avstep">Step 2 of 2</small><h3>Pick a name to post</h3><p>This is how other fans see you. You can change it later.</p></div></div>
-  <div class="nsc"><small>YOUR COMMENT, READY TO GO</small><span id="nsPrev"></span></div>
+ const up=U.avImg?`<img class="pxavi" src="${U.avImg}" alt="">`:"";const big=U.avImg?up:img(cur);
+ return `<div class="sheet ns pxavf pxav1" id="sheet" role="dialog" aria-label="Set up your profile"><form class="card" id="nameForm" novalidate><span class="grab"></span>
+  <div class="av1h"><div class="avbig" id="avBig" style="--avc:${COL[cur]}">${big}</div><div><h3>Set up your profile</h3><p>Pick a photo and a name. This is how other fans see you.</p></div></div>
+  <div class="av1row" role="radiogroup" aria-label="Choose an avatar">
+   <label class="av1up" aria-label="Upload a photo from your device"><input type="file" accept="image/*" data-avup hidden><span class="ic">${UPIC}</span><small>Upload</small></label>
+   ${Array.from({length:N},(_,i)=>`<button type="button" role="radio" data-avp="${i}" aria-checked="${!U.avImg&&i===cur}" aria-label="Avatar ${i+1}" style="--avc:${COL[i]}">${img(i)}</button>`).join("")}
+  </div>
   <label class="nsi"><span>@</span><input id="nameIn" maxlength="16" autocomplete="off" placeholder="yourname" aria-label="Your name"></label>
   <div class="err nsh2" id="nameErr">3 to 16 characters</div>
   <div class="nss">${sug.map(x=>`<button type="button" data-sug="${x}">@${x}</button>`).join("")}</div>
   <button class="ok nsok" id="nsOk" disabled>Save and post</button><button type="button" class="no nsno" id="nameNo">Not now</button>
- </section></form></div>`};
+ </form></div>`};
+const UPIC='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>';
 const sheet=()=>document.querySelector("#screen #sheet.pxavf");
-function step(n){const sh=sheet();if(!sh)return;sh.querySelectorAll("[data-avst]").forEach(s=>s.hidden=s.dataset.avst!==String(n));if(n===2)setTimeout(()=>sh.querySelector("#nameIn")?.focus(),80)}
-function pick(i){SEL=i;const sh=sheet();if(!sh)return;sh.querySelectorAll("[data-avp]").forEach(b=>b.setAttribute("aria-checked",+b.dataset.avp===i));
+function step(n){const sh=sheet();if(!sh)return;setTimeout(()=>sh.querySelector("#nameIn")?.focus(),120)}
+function pick(i){SEL=i;if(U.avImg&&!pick.keep){delete U.avImg;try{save()}catch(x){}}const sh=sheet();if(!sh)return;sh.querySelector(".av1up")?.classList.remove("on");sh.querySelectorAll("[data-avp]").forEach(b=>b.setAttribute("aria-checked",+b.dataset.avp===i));
  const big=sh.querySelector("#avBig");if(big){big.style.setProperty("--avc",COL[i]);big.innerHTML=img(i)}
  const sm=sh.querySelector("[data-avback]");if(sm){sm.style.setProperty("--avc",COL[i]);sm.querySelector(".pxavi")?.remove();sm.insertAdjacentHTML("afterbegin",img(i))}}
 const _ask=window.askName;
-window.askName=function(text,fn){_ask(text,fn);const sh=sheet();if(sh&&sh.classList.contains("show")){pick(mine()?U.av:hh(Date.now())%N);step(1)}};
+window.askName=function(text,fn){_ask(text,fn);const sh=sheet();if(sh&&sh.classList.contains("show")){if(U.avImg){const b=sh.querySelector("#avBig");if(b)b.innerHTML=`<img class="pxavi" src="${U.avImg}" alt="">`;sh.querySelector(".av1up")?.classList.add("on")}else pick(mine()?U.av:hh(Date.now())%N);step(1)}};
 document.addEventListener("click",e=>{const sh=sheet();if(!sh||!sh.contains(e.target))return;
  const p=e.target.closest("[data-avp]");if(p){e.stopPropagation();pick(+p.dataset.avp);return}
  if(e.target.closest("[data-avrnd]")){e.stopPropagation();let n;do{n=Math.floor(Math.random()*N)}while(n===SEL&&N>1);pick(n);return}
@@ -11157,6 +11177,22 @@ window.addEventListener("click",e=>{const b=e.target.closest("#screen .pxavi2");
  if(!e.target.closest("#screen .pxavt2")){document.querySelectorAll("#screen .pxavt2").forEach(t=>t.remove());document.querySelectorAll("#screen .pxavi2").forEach(x=>x.setAttribute("aria-expanded","false"))}},true);
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== Profile sheet: upload a photo; save avatar with the name; show the photo by the composers ===== */
+(()=>{
+const sh=()=>document.querySelector("#screen #sheet.pxav1");
+window.addEventListener("change",e=>{const f=e.target.closest&&e.target.closest("[data-avup]");if(!f||!f.files||!f.files[0])return;const file=f.files[0];if(!/^image\//.test(file.type))return;
+ const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");const z=160;c.width=c.height=z;const k=Math.max(z/im.width,z/im.height);const w=im.width*k,h=im.height*k;c.getContext("2d").drawImage(im,(z-w)/2,(z-h)/2,w,h);
+  U.avImg=c.toDataURL("image/jpeg",.85);try{save()}catch(_){}const s=sh();if(s){const b=s.querySelector("#avBig");if(b)b.innerHTML=`<img class="pxavi" src="${U.avImg}" alt="">`;s.querySelectorAll("[data-avp]").forEach(x=>x.setAttribute("aria-checked","false"));s.querySelector(".av1up")?.classList.add("on")}paint()};im.src=r.result};r.readAsDataURL(file)},true);
+document.addEventListener("submit",e=>{if(e.target.id!=="nameForm")return;const s=sh();if(!s)return;const c=s.querySelector('[data-avp][aria-checked="true"]');if(c&&!U.avImg){U.av=+c.dataset.avp;try{save()}catch(_){}}},true);
+const paint=()=>{const sc=document.querySelector("#screen");if(!sc)return;const src=U&&U.avImg;
+ const own=[...sc.querySelectorAll(".room.rx .rx-c, .room.rx .rx-r")].filter(c=>c.querySelector(":scope .nm .tag")).map(c=>c.querySelector(":scope>.lav, :scope>span.lav")).filter(Boolean);
+ [...sc.querySelectorAll(".ldf .ldav, #rxc .rx-dock>.pxcav"),...own].forEach(a=>{let i=a.querySelector(":scope>img.pxupi");if(!src){i&&i.remove();return}if(!i){a.insertAdjacentHTML("beforeend",`<img class="pxupi" src="${src}" alt="">`)}else if(i.getAttribute("src")!==src)i.src=src})};
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;paint()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});paint()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 })();
 </script>
