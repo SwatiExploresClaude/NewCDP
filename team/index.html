@@ -8912,7 +8912,7 @@ window.addEventListener("click",e=>{const b=e.target.closest("[data-pxdi]");if(!
 /* ===== Round 230: ⓘ on the star rating tag ===== */
 (()=>{
 const INFO='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
-let SI="on";function deco(){document.querySelectorAll("#screen .pfr .pxstar").forEach(t=>{if(SI!=="on"){t.querySelector("[data-pxsi]")?.remove();return}if(t.querySelector("[data-pxsi]"))return;t.insertAdjacentHTML("beforeend",`<button type="button" class="pxsi" data-pxsi aria-label="How this rating is calculated">${INFO}</button>`)})}
+let SI="on";function deco(){document.querySelectorAll("#screen .pfr .pxstar, #screen #pg .pxrat.tr, #screen #pg .pxrat.ti .in").forEach(t=>{if(SI!=="on"){t.querySelector("[data-pxsi]")?.remove();return}if(t.querySelector("[data-pxsi]"))return;t.insertAdjacentHTML("beforeend",`<button type="button" class="pxsi" data-pxsi aria-label="How this rating is calculated">${INFO}</button>`)})}
 function close(){document.querySelectorAll("#screen .pxrit.pxsit").forEach(x=>x.remove())}
 function open(b){close();const scr=document.querySelector("#screen");
  scr.insertAdjacentHTML("beforeend",`<div class="pxrit pxsit" role="tooltip"><p>This score is based on the average rating from viewers.</p></div>`);
@@ -9836,7 +9836,7 @@ function langs(){document.querySelectorAll("#screen .pxml2").forEach(el=>{if(el.
  if(!name)return;el.innerHTML=`<u class="mine-lang">${esc(name)}${n?` +${n}`:""}</u>`})}
 
 /* ---------- rating ⓘ off by default (the dashboard option still brings it back) ---------- */
-let siDone=false;function infoOff(){if(siDone)return;const b=document.querySelector('[data-pxsio="off"]');if(!b)return;siDone=true;b.click()}
+let siDone=true;function infoOff(){if(siDone)return;const b=document.querySelector('[data-pxsio="off"]');if(!b)return;siDone=true;b.click()}
 
 /* ---------- Discuss room ---------- */
 function room(){const r=document.querySelector("#screen .room.rx");if(!r)return;const t=T[S.id];if(!t)return;
@@ -10578,7 +10578,7 @@ setTimeout(go,0);
 #optOther,#otherSub{display:none!important}
 
 /* settings removed: Cast placement, Polls folded, Poll style plain, 3 poll options (defaults kept) */
-.srow:has(#pxCast),.srow:has(#pxPo),.srow:has(#pxPs),.srow:has(#pxPq),.srow:has(#pxTg){display:none!important}
+.srow:has(#pxCast),.srow:has(#pxPo),.srow:has(#pxPs),.srow:has(#pxPq),.srow:has(#pxTg),.srow:has(#pxSi),.srow:has(#pxDi){display:none!important}
 
 /* episode thumbnails: red progress, flush to the bottom edge */
 #scaler #screen .th{overflow:hidden}
@@ -10608,6 +10608,11 @@ setTimeout(go,0);
 #scaler #screen .room.rx .pxs5 .l>.st .pxavi2 svg *{fill:none!important}
 #scaler #screen .room.rx .pxs5 .l>.st .pxavi2[aria-expanded="true"]{color:#fff}
 #scaler #screen .room.rx .pxs5 .l>.pxavt2{max-width:260px;margin:8px auto 4px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:12.5px;line-height:1.4;text-align:center;color:rgba(255,255,255,.85)}
+
+/* ⓘ inside the rating chip */
+#scaler #screen #pg .pxrat .pxsi{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:2px;padding:0;border:0;background:none;color:rgba(255,255,255,.7)}
+#scaler #screen #pg .pxrat .pxsi svg{position:static!important;width:14px!important;height:14px!important;fill:none!important}
+#scaler #screen #pg .pxrat .pxsi svg *{fill:none!important}
 </style>
 <script>
 (()=>{
