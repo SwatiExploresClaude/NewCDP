@@ -10837,7 +10837,7 @@ const _render=window.render;window.render=function(){const r=_render.apply(this,
 /* ===== Rating scale indicator next to the overall rating (two versions) ===== */
 (()=>{
 let RS="hi";/* hi: 1 = Bad, 5 = Good · lo: 1 = Good, 5 = Bad · off */
-const ins=()=>{if(document.querySelector('#pxRsc'))return;const row=document.querySelector('.srow');if(!row)return;
+const ins=()=>{return;if(document.querySelector('#pxRsc'))return;const row=document.querySelector('.srow');if(!row)return;
  row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Rating scale<small>Info icon on Write a review explains the 1–5 scale</small></span><div class="seg sm" role="group" aria-label="Rating scale" id="pxRsc"><button data-pxrsc="lo" aria-pressed="false">1 Good · 5 Bad</button><button data-pxrsc="hi" aria-pressed="true">1 Bad · 5 Good</button><button data-pxrsc="off" aria-pressed="false">Off</button></div></div>`)};
 ins();setTimeout(ins,500);addEventListener("load",ins);
 const html=sc=>{const lo=RS==="lo";const pos=Math.max(0,Math.min(1,(sc-1)/4));
@@ -10923,7 +10923,7 @@ let RNX="";
 window.addEventListener("click",e=>{const b=e.target.closest(".rail [data-minern]");if(b){RNX=b.dataset.minern;return}
  if(e.target.closest(".rail [data-sub],.rail [data-mineup],#titles button,#cases button")&&e.target.closest(".rail [data-sub],.rail [data-mineup]"))RNX=""},true);
 let RD="new";
-const insRd=()=>{if(document.querySelector('#pxRd'))return;const row=document.querySelector('.srow');if(!row)return;
+const insRd=()=>{return;if(document.querySelector('#pxRd'))return;const row=document.querySelector('.srow');if(!row)return;
  row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Pack renewal design<small>New: banner below Watch now (top of page stays put). Old: strip above the trailer</small></span><div class="seg sm" role="group" aria-label="Pack renewal design" id="pxRd"><button data-pxrd="new" aria-pressed="true">New</button><button data-pxrd="old" aria-pressed="false">Old</button></div></div>`)};
 insRd();setTimeout(insRd,500);addEventListener("load",insRd);
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxrd]");if(!b)return;RD=b.dataset.pxrd;document.querySelectorAll("[data-pxrd]").forEach(x=>x.setAttribute("aria-pressed",x===b));
@@ -10959,7 +10959,7 @@ document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 (()=>{
 let TS="two",RP="trailer";
 const ins=()=>{if(document.querySelector('#pxRp'))return;const row=document.querySelector('.srow');if(!row)return;
- row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Rating placement<small>Where the star rating sits (the tags row shows 2 tags)</small></span><div class="seg sm" role="group" aria-label="Rating placement" id="pxRp"><button data-pxrp="trailer" aria-pressed="true">On trailer</button><button data-pxrp="title" aria-pressed="false">Under title</button><button data-pxrp="meta" aria-pressed="false">Meta line</button></div></div>`)};
+ row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Rating placement<small>Where the star rating sits (the tags row shows 2 tags)</small></span><div class="seg sm" role="group" aria-label="Rating placement" id="pxRp"><button data-pxrp="trailer" aria-pressed="true">On trailer</button><button data-pxrp="title" aria-pressed="false">Under title</button></div></div>`)};
 ins();setTimeout(ins,500);addEventListener("load",ins);
 const chip=(v,c,cls,extra)=>`<span class="pxrat ${cls}" data-v="${v}" style="--rc:${c}" aria-label="Rated ${v} out of 5"><img src="assets/x3d/star.png" alt=""><b>${v}</b><small>/5</small>${extra||""}</span>`;
 const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;const t=T[S.id];const on=TS==="two"&&t&&t.c!=="live";sc.classList.toggle("pxts2",!!on);
