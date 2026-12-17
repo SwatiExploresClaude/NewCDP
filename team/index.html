@@ -10872,6 +10872,26 @@ setTimeout(go,0);
 /* under-title rating: no info icon; ratings count only when switched on */
 #scaler #screen #pg>.pxrat.ti .pxsi{display:none!important}
 #scaler #screen:not(.pxrcnon) #pg>.pxrat.ti>em{display:none!important}
+
+/* 1. under-title rating as a tag */
+#scaler #screen #pg>.pxrat.ti{display:flex;justify-content:center;background:none!important}
+#scaler #screen #pg>.pxrat.ti{width:max-content;margin:12px auto 0!important;gap:6px;padding:5px 12px 5px 9px;border-radius:9px;background:linear-gradient(180deg,rgba(245,195,59,.2),rgba(245,195,59,.09))!important;box-shadow:inset 0 0 0 1px rgba(245,195,59,.28);font-size:15px!important}
+#scaler #screen #pg>.pxrat.ti img{width:16px!important;height:16px!important}
+#scaler #screen #pg>.pxrat.ti b{font-size:16px!important}
+#scaler #screen #pg>.pxrat.ti em{font-size:12.5px!important;color:rgba(255,255,255,.65)!important}
+/* 2. smaller Write a review box */
+#scaler #screen .pxwr{padding:12px 14px!important;border-radius:14px!important;margin-top:14px!important}
+#scaler #screen .pxwr .hd b{font-size:14.5px!important}
+#scaler #screen .pxwr .pxwst{margin:8px 0 2px!important;gap:4px!important}
+#scaler #screen .pxwr .pxwst button{width:38px!important;height:38px!important}
+#scaler #screen .pxwr .pxwst svg{width:30px!important;height:30px!important}
+#scaler #screen .pxwr .pxwsl{width:206px!important;margin-bottom:8px!important;font-size:10.5px!important}
+#scaler #screen .pxwr .pxwsl span{width:38px!important}
+#scaler #screen .pxwr .pxwin{padding:8px 10px 6px!important;border-radius:10px!important}
+#scaler #screen .pxwr .pxwta{min-height:34px!important;font-size:13px!important}
+#scaler #screen .pxwr .pxwpost{height:28px!important;padding:0 14px!important;font-size:12.5px!important}
+/* 3. overall rating coloured by score (variant) */
+#scaler #screen.pxocon .pxfav .n b[style*="--oc"],#scaler #screen.pxocon .room.rx .pxs5 .lau b[style*="--oc"]{color:var(--oc)!important;text-shadow:0 0 28px color-mix(in srgb,var(--oc) 35%,transparent)}
 </style>
 <script>
 (()=>{
@@ -11591,6 +11611,23 @@ const apply=()=>{const sc=document.querySelector("#screen");sc&&sc.classList.tog
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxrcn]");if(!b)return;RC=b.dataset.pxrcn;document.querySelectorAll("[data-pxrcn]").forEach(x=>x.setAttribute("aria-pressed",x===b));
  const t=document.querySelector('[data-pxrp="title"]');if(t&&t.getAttribute("aria-pressed")!=="true")t.click();apply()},true);
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};apply();
+})();
+</script>
+<script>
+/* ===== Option: overall rating number coloured by score (red bad → green good) ===== */
+(()=>{
+let OC="plain";
+const ins=()=>{if(document.querySelector('#pxOc'))return;const rp=document.querySelector('#pxRcn');const row=rp?rp.closest(".srow"):document.querySelector('.srow');if(!row)return;
+ row.insertAdjacentHTML(rp?"afterend":"beforebegin",`<div class="srow"><span>Overall rating colour<small>Big score in Reviews: plain, or coloured from red (bad) to green (good)</small></span><div class="seg sm" role="group" aria-label="Overall rating colour" id="pxOc"><button data-pxoc="plain" aria-pressed="true">Plain</button><button data-pxoc="score" aria-pressed="false">By score</button></div></div>`)};
+ins();setTimeout(ins,700);addEventListener("load",ins);
+const col=v=>`hsl(${Math.round(Math.max(0,Math.min(1,(v-1)/4))*125)} 72% 58%)`;
+const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;sc.classList.toggle("pxocon",OC==="score");
+ sc.querySelectorAll(".pxfav .n b, .room.rx .pxs5 .lau b").forEach(b=>{const v=parseFloat(b.textContent)||0;if(v)b.style.setProperty("--oc",col(v))})};
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxoc]");if(!b)return;OC=b.dataset.pxoc;document.querySelectorAll("[data-pxoc]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ if(OC==="score"){const t=T[S.id];if(t&&t.c==="live")document.querySelector('#cases [data-c="movie"]')?.click();setTimeout(()=>{const tb=[...document.querySelectorAll('#screen .tabs > *')].find(x=>/Reviews/.test(x.textContent));if(tb)tb.click();setTimeout(()=>{run();document.querySelector("#screen .pxfav")?.scrollIntoView({block:"center",behavior:"smooth"})},300)},200)}run()},true);
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 })();
 </script>
 </body></html>
