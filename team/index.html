@@ -10918,6 +10918,14 @@ setTimeout(go,0);
 #scaler #screen #pg>.body{padding-top:8px!important}
 #scaler #screen #pg .pxrl{margin-top:34px!important}
 #scaler #screen #pg .pxrh{margin-bottom:14px!important}
+/* REPORT-ICON */
+#scaler #screen .room.rx .rx-c>div>.nm,#scaler #screen .room.rx .rx-r>div>.nm{display:flex!important;align-items:center!important}
+#scaler #screen .room.rx .nm>.pxrepi{margin-left:auto!important;flex:0 0 auto;width:26px;height:26px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;color:rgba(255,255,255,.4)}
+#scaler #screen .room.rx .nm>.pxrepi svg{width:14px;height:14px;fill:none!important}
+#scaler #screen .room.rx .nm>.pxrepi:active{background:rgba(255,255,255,.1);color:#fff}
+#scaler #screen #ldock .ldm>p{position:relative}
+#scaler #screen #ldock .ldm>p>.pxrepl{position:absolute!important;right:0;top:50%;transform:translateY(-50%);margin:0!important;width:30px!important;height:30px!important;padding:0!important;justify-content:center;border-radius:50%!important;background:rgba(40,40,44,.92)!important;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+#scaler #screen #ldock .ldm>p>.pxrepl svg{width:14px!important;height:14px!important;fill:none!important}
 </style>
 <script>
 (()=>{
@@ -11407,7 +11415,7 @@ const mine=el=>el.classList.contains("me")||!!el.querySelector(".nm .tag")||!!el
 const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;
  sc.querySelectorAll(".room.rx .rx-c, .room.rx .rx-r").forEach(c=>{const ac=c.querySelector(":scope>div>.ac,:scope .ac");if(!ac||ac.closest(".rx-c,.rx-r")!==c)return;
   if(DONE.has(keyOf(c))){c.classList.add("pxreported")}
-  if(mine(c))return;let rp=ac.querySelector(".pxrep");const rb=ac.querySelector("[data-pxreply],button");if(!rp){(rb?rb:ac).insertAdjacentHTML(rb?"afterend":"beforeend",'<button type="button" class="pxrep" data-pxrep="c">Report</button>');rp=ac.querySelector(".pxrep")}else if(rb&&rp.previousElementSibling!==rb&&rp!==rb){rb.after(rp)}});
+  if(mine(c))return;ac.querySelector(".pxrep")?.remove();const nm=c.querySelector(":scope>div>.nm");if(nm&&!nm.querySelector(".pxrep"))nm.insertAdjacentHTML("beforeend",'<button type="button" class="pxrep pxrepi" data-pxrep="c" aria-label="Report comment" title="Report">'+FLAG+'</button>')});
  sc.querySelectorAll("#ldock .ldm>p").forEach(m=>{if(DONE.has(keyOf(m)))m.classList.add("pxreported")})};
 const sheet=(kind,target)=>{const sc=document.querySelector("#screen");sc.querySelector(".pxrsh")?.remove();
  const w=kind==="c"?"comment":"message";
@@ -11421,7 +11429,7 @@ window.addEventListener("click",e=>{
  if(e.target.closest("#screen [data-pxrx]")){e.stopImmediatePropagation();e.preventDefault();close();return}
  if(e.target.closest("#screen .pxrsh"))return;
  const lm=e.target.closest("#screen #ldock .ldm>p");if(lm&&!lm.classList.contains("pxreported")&&!lm.classList.contains("me")){const ex=lm.querySelector(":scope>.pxrep");document.querySelectorAll("#screen #ldock .ldm>p>.pxrep").forEach(x=>x!==ex&&x.remove());
-  if(ex)ex.remove();else lm.insertAdjacentHTML("beforeend",`<button type="button" class="pxrep pxrepl" data-pxrep="m">${FLAG}Report</button>`);return}
+  if(ex)ex.remove();else lm.insertAdjacentHTML("beforeend",`<button type="button" class="pxrep pxrepl" data-pxrep="m" aria-label="Report message" title="Report">${FLAG}</button>`);return}
  if(!e.target.closest("#screen .pxrepl"))document.querySelectorAll("#screen #ldock .ldm>p>.pxrep").forEach(x=>x.remove())},true);
 window.addEventListener("change",e=>{if(e.target.name==="pxrr"){const g=e.target.closest(".pxrsh");g.querySelector(".go").disabled=false}},true);
 window.addEventListener("submit",e=>{const f=e.target.closest("#screen .pxrsh form");if(!f)return;e.preventDefault();e.stopImmediatePropagation();const sh=f.closest(".pxrsh");const t=sh.__t;
