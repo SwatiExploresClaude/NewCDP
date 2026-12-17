@@ -10585,6 +10585,14 @@ setTimeout(go,0);
 #scaler #screen .th>.bar{z-index:5!important;opacity:1!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;height:3px!important;margin:0!important;border-radius:0!important;background:rgba(255,255,255,.25)!important}
 #scaler #screen .th>.bar>i{display:block;height:100%!important;border-radius:0!important;background:#E8322B!important}
 #scaler #screen .th>.bar>i::after,#scaler #screen .th>.bar>i::before{display:none!important;content:none!important}
+
+/* Discuss › Reviews: inline box replaces the CTA + form */
+#scaler #screen .room.rx .wrev,#scaler #screen .room.rx #rvform{display:none!important}
+#scaler #screen .room.rx .pxwr.pxwrd{margin:14px 0 18px}
+#scaler #screen .room.rx .rv.pxmine .pxmineav{position:relative;overflow:hidden}
+#scaler #screen .room.rx .rv.pxmine .pxmineav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+/* no rating sheet: setting removed */
+.srow:has([data-pxrso]){display:none!important}
 </style>
 <script>
 (()=>{
@@ -10874,7 +10882,8 @@ const scale=()=>{const b=document.querySelector('[data-pxrsc][aria-pressed="true
 const tip=()=>scale()==="lo"?"Rate from 1 to 5: 1 = Good, 5 = Bad":"Rate from 1 to 5: 1 = Bad, 5 = Good";
 const paint=w=>{const s=st();w.querySelectorAll(".pxwst [data-pxwrs]").forEach(x=>x.classList.toggle("on",s.n>0&&+x.dataset.pxwrs<=s.n));
  const p=w.querySelector(".pxwpost");if(p)p.disabled=!s.n;const c=w.querySelector(".pxwcnt");if(c)c.textContent=s.t.length+"/300"};
-const enhance=()=>{const w=document.querySelector("#screen .pxwr");if(!w)return;
+const enhance=()=>{document.querySelectorAll("#screen .pxwr").forEach(en);mine()};
+const en=w=>{
  const ib=w.querySelector(".pxwi");const sc=scale();
  if(!w.classList.contains("pxinl")){w.classList.add("pxinl");
   const tx=w.querySelector(":scope>.tx");if(tx)tx.outerHTML=`<div class="pxwin"><textarea class="pxwta" rows="2" maxlength="300" placeholder="Tell other fans what you think…" aria-label="Your review"></textarea><div class="pxwft"><small class="pxwcnt">0/300</small><button type="button" class="pxwpost" disabled>Post</button></div></div>`;
@@ -10883,8 +10892,12 @@ const enhance=()=>{const w=document.querySelector("#screen .pxwr");if(!w)return;
  if(sc==="off"){ib&&ib.remove();w.querySelector(".pxwtip")?.remove()}
  else if(hd&&!ib){hd.querySelector("b").insertAdjacentHTML("beforeend",`<button type="button" class="pxwi" aria-label="How the rating scale works" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button>`)}
  const tp=w.querySelector(".pxwtip");if(tp)tp.textContent=tip();
- paint(w);mine()};
-const mine=()=>{const L=document.querySelector("#screen #body .pxrvs");if(!L)return;const R=((U.rev||{})[S.id]||[]);const k=S.id+"|"+R.length;
+ paint(w)};
+const mineD=()=>{return;const L=document.querySelector("#screen .room.rx #rvl");if(!L)return;const R=((U.rev||{})[S.id]||[]);const k=S.id+"|"+R.length;
+ if(L.dataset.pxmine===k&&L.querySelectorAll(":scope>.rv.pxmine").length===R.length)return;L.dataset.pxmine=k;L.querySelectorAll(":scope>.rv.pxmine").forEach(x=>x.remove());
+ const nm=(U.name||"You").replace(/[<>&]/g,"");const E=t=>String(t).replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]));
+ L.insertAdjacentHTML("afterbegin",R.map(r=>`<div class="rv pxmine"><div class="rvh"><span class="lav pxav pxmineav" aria-hidden="true"><img class="pxavi" src="assets/av3.jpg" alt=""></span><div><b>${nm}</b><small>now</small></div><span class="rbd pxt pxstar mine-rvstar"><img src="assets/x3d/star.png" alt=""><b>${r.s}</b><small>/5</small></span></div><p>${E(r.t)}</p></div>`).join(""))};
+const mine=()=>{mineD();const L=document.querySelector("#screen #body .pxrvs");if(!L)return;const R=((U.rev||{})[S.id]||[]);const k=S.id+"|"+R.length;
  if(L.dataset.pxmine===k&&L.querySelectorAll(":scope>.pxrv.pxmine").length===R.length)return;L.dataset.pxmine=k;L.querySelectorAll(":scope>.pxrv.pxmine").forEach(x=>x.remove());
  const nm=(U.name||"You").replace(/[<>&]/g,"");const av=(typeof U==="object"&&U.av!=null&&U.av>=0)?`assets/av${(U.av%8)+1}.jpg`:"assets/av3.jpg";
  L.insertAdjacentHTML("afterbegin",R.map(r=>`<div class="pxrv pxmine"><span class="lav pxav" aria-hidden="true"><img class="pxavi" src="${av}" alt=""></span><div><div class="h"><b>${nm}</b><span class="imr">★ <b>${r.s}</b>/5</span><small>now</small></div><p>${String(r.t).replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}</p></div></div>`).join(""))};
@@ -10892,7 +10905,7 @@ const post=w=>{const s=st();if(!s.n)return;const body=s.t.trim();U.myr=U.myr||{}
  if(body.length>=3){U.rev=U.rev||{};(U.rev[S.id]=U.rev[S.id]||[]).unshift({s:s.n,t:body})}
  try{save()}catch(_){}
  const n=s.n;ST[S.id]={n:0,t:""};toast(body.length>=3?`Rated ${n}/5 · review posted`:`Rated ${n}/5`);
- const y=document.querySelector("#screen #pg")?.scrollTop;render();const pg=document.querySelector("#screen #pg");if(pg&&y!=null)pg.scrollTop=y;setTimeout(()=>{enhance();const m=document.querySelector("#screen .pxrv.pxmine");if(m){m.classList.add("pxnew");m.scrollIntoView({block:"center",behavior:"smooth"})}},120)};
+ const inD=!!w.closest(".room.rx");const y=document.querySelector("#screen #pg")?.scrollTop;render();if(inD){setTimeout(()=>{document.querySelector('#screen .room.rx [data-rx="r"]')?.click();setTimeout(()=>{enhance();const m=document.querySelector("#screen .room.rx #rvl .rv");m&&m.scrollIntoView({block:"center",behavior:"smooth"})},200)},60);return}const pg=document.querySelector("#screen #pg");if(pg&&y!=null)pg.scrollTop=y;setTimeout(()=>{enhance();const m=document.querySelector("#screen .pxrv.pxmine");if(m){m.classList.add("pxnew");m.scrollIntoView({block:"center",behavior:"smooth"})}},120)};
 window.addEventListener("click",e=>{const w=e.target.closest("#screen .pxwr");if(!w)return;
  const sb=e.target.closest("[data-pxwrs]");if(sb){e.stopImmediatePropagation();e.preventDefault();const n=+sb.dataset.pxwrs;if(n>0){st().n=st().n===n?0:n;paint(w)}else w.querySelector(".pxwta")?.focus();return}
  const ib=e.target.closest(".pxwi");if(ib){e.stopImmediatePropagation();e.preventDefault();let t=w.querySelector(".pxwtip");
@@ -11095,6 +11108,17 @@ window.addEventListener("click",e=>{
 window.addEventListener("change",e=>{if(e.target.name==="pxrr"){const g=e.target.closest(".pxrsh");g.querySelector(".go").disabled=false}},true);
 window.addEventListener("submit",e=>{const f=e.target.closest("#screen .pxrsh form");if(!f)return;e.preventDefault();e.stopImmediatePropagation();const sh=f.closest(".pxrsh");const t=sh.__t;
  if(t){t.querySelector(":scope>.pxrep")?.remove();DONE.add(keyOf(t));t.classList.add("pxreported")}close();try{toast("Thanks for reporting. We'll review it soon.")}catch(_){}},true);
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== Discuss › Reviews: same inline Write a review box (no CTA, no sheet) ===== */
+(()=>{
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c.4 0 .8.2 1 .6l2.3 4.7 5.2.8c.9.1 1.3 1.3.6 1.9l-3.8 3.7.9 5.2c.2.9-.8 1.6-1.6 1.2L12 18.4l-4.6 2.5c-.8.4-1.8-.3-1.6-1.2l.9-5.2-3.8-3.7c-.7-.6-.3-1.8.6-1.9l5.2-.8L11 3.4c.2-.4.6-.6 1-.6Z"/></svg>';
+const box=()=>`<div class="pxwr pxwrd"><div class="hd"><b>Write a review</b></div><div class="pxwst" role="radiogroup" aria-label="Rate out of 5">${[1,2,3,4,5].map(n=>`<button type="button" data-pxwrs="${n}" aria-label="${n} out of 5">${STAR}</button>`).join("")}</div><button type="button" class="tx" data-pxwrs="0">Tell other fans what you think…</button></div>`;
+const run=()=>{const w=document.querySelector("#screen .room.rx .wrev");if(!w)return;const host=w.parentElement;if(host.querySelector(":scope>.pxwrd"))return;w.insertAdjacentHTML("beforebegin",box())};
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
