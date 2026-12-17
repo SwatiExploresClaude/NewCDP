@@ -10699,6 +10699,74 @@ setTimeout(go,0);
 /* end screen: pills under "How was it?"; bright selected state */
 #scaler #screen .pxfull>.pxend .e2{flex-direction:column!important;align-items:flex-start!important;gap:8px!important}
 #scaler #screen .pxfull>.pxend .rt button[aria-pressed="true"]{background:#fff!important;color:#141416!important;box-shadow:0 0 0 1px #fff,0 4px 14px rgba(255,255,255,.18)!important}
+
+/* ===== player: brightness icon centred over its slider ===== */
+#scaler #screen .pxfull .fsl .fsi{display:grid!important;place-items:center!important}
+/* ===== Home (Xstream-style) ===== */
+#scaler #screen .pxhome{padding-top:0!important;background:#0b0c0f!important}
+#scaler #screen .pxhome .xh{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:54px;color:#fff}
+#scaler #screen .pxhome .xtop{display:flex;align-items:center;gap:4px;padding:6px 14px 8px 18px}
+#scaler #screen .pxhome .xlogo{font-size:24px;font-weight:800;letter-spacing:-.03em;color:#fff}
+#scaler #screen .pxhome .xlogo::after{content:"";display:inline-block;width:7px;height:7px;margin-left:2px;border-radius:50%;background:#E8322B}
+#scaler #screen .pxhome .xsp{flex:1}
+#scaler #screen .pxhome .xtop button{display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;background:none;color:#fff}
+#scaler #screen .pxhome .xtop svg{width:22px;height:22px}
+#scaler #screen .pxhome .xtop .xme{width:32px;height:32px;margin-left:4px;border-radius:50%;background:rgba(255,255,255,.14)}
+#scaler #screen .pxhome .xtop .xme svg{width:18px;height:18px}
+#scaler #screen .pxhome .xchips{display:flex;gap:8px;padding:4px 18px 12px;overflow-x:auto;scrollbar-width:none}
+#scaler #screen .pxhome .xchips button{flex:none;height:32px;padding:0 14px;border:0;border-radius:16px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);font-size:13px;font-weight:600}
+#scaler #screen .pxhome .xchips button.on{background:#fff;color:#111}
+#scaler #screen .pxhome .xscroll{flex:1;overflow-y:auto;scrollbar-width:none;padding-bottom:90px}
+#scaler #screen .pxhome .xscroll::-webkit-scrollbar{display:none}
+#scaler #screen .pxhome .xhero{position:relative;display:block;width:calc(100% - 36px);margin:4px 18px 0;aspect-ratio:4/5;max-height:420px;padding:0;border:0;border-radius:16px;overflow:hidden;background:#222;text-align:left}
+#scaler #screen .pxhome .xhero .im{position:absolute;inset:0;background-size:cover;background-position:center 30%}
+#scaler #screen .pxhome .xhero .gr{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.85))}
+#scaler #screen .pxhome .xhero .tx{position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+#scaler #screen .pxhome .xhero .tx img{max-width:70%;max-height:64px;object-fit:contain}
+#scaler #screen .pxhome .xhero .tx b{font-size:24px;font-weight:800}
+#scaler #screen .pxhome .xhero .tx small{font-size:12.5px;color:rgba(255,255,255,.75)}
+#scaler #screen .pxhome .xhero .cta{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 22px;border-radius:6px;background:var(--ctag,#fff);color:#141416;font-size:14px;font-weight:700}
+#scaler #screen .pxhome .xhero .cta svg{width:14px;height:14px;fill:currentColor!important}
+#scaler #screen .pxhome .xlab{margin:22px 18px 10px;font-size:17px;font-weight:700}
+#scaler #screen .pxhome .xrail{display:flex;gap:10px;padding:0 18px;overflow-x:auto;scrollbar-width:none}
+#scaler #screen .pxhome .xrail::-webkit-scrollbar{display:none}
+#scaler #screen .pxhome .xcard{flex:none;width:210px;transition:opacity .25s,transform .25s}
+#scaler #screen .pxhome .xcard.out{opacity:0;transform:scale(.92)}
+#scaler #screen .pxhome .xcard .th{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:10px;overflow:hidden;background:#222}
+#scaler #screen .pxhome .xcard .th .im{position:absolute;inset:0;background-size:cover;background-position:center}
+#scaler #screen .pxhome .xcard .pb{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25)}
+#scaler #screen .pxhome .xcard .pb i{display:block;height:100%;background:#E8322B}
+#scaler #screen .pxhome .xcard .xmt{display:flex;align-items:flex-start;gap:4px;margin-top:8px}
+#scaler #screen .pxhome .xcard .xmt>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#scaler #screen .pxhome .xcard .xmt b{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#scaler #screen .pxhome .xcard .xmt small{font-size:12px;color:rgba(255,255,255,.55)}
+#scaler #screen .pxhome .xcard .mo{flex:none;display:grid;place-items:center;width:28px;height:28px;margin:-4px -6px 0 0;padding:0;border:0;background:none;color:rgba(255,255,255,.8)}
+#scaler #screen .pxhome .xcard .mo svg{width:20px;height:20px;fill:currentColor!important}
+#scaler #screen .pxhome .xpo button{flex:none;width:112px;aspect-ratio:2/3;padding:0;border:0;border-radius:10px;overflow:hidden;background:#222}
+#scaler #screen .pxhome .xpo span,#scaler #screen .pxhome .xli span{display:block;width:100%;height:100%;background-size:cover;background-position:center}
+#scaler #screen .pxhome .xli button{position:relative;flex:none;width:240px;aspect-ratio:16/9;padding:0;border:0;border-radius:10px;overflow:hidden;background:#222}
+#scaler #screen .pxhome .xli i{position:absolute;left:8px;top:8px;padding:2px 7px;border-radius:5px;background:#E8322B;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.04em}
+#scaler #screen .pxhome .xnav{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:8px 6px 26px;background:linear-gradient(180deg,rgba(11,12,15,0),rgba(11,12,15,.96) 35%)}
+#scaler #screen .pxhome .xnav button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:rgba(255,255,255,.55);font-size:10.5px;font-weight:600}
+#scaler #screen .pxhome .xnav button.on{color:#fff}
+#scaler #screen .pxhome .xnav svg{width:22px;height:22px}
+/* options sheet */
+#scaler #screen .pxhome .xsh{position:absolute;inset:0;z-index:20}
+#scaler #screen .pxhome .xsh .bd{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:opacity .25s}
+#scaler #screen .pxhome .xsh .cd{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 30px;border-radius:22px 22px 0 0;background:#2a2a2c;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+#scaler #screen .pxhome .xsh.show .bd{opacity:1}#scaler #screen .pxhome .xsh.show .cd{transform:none}
+#scaler #screen .pxhome .xsh .hd{display:flex;align-items:center;justify-content:space-between;padding:0 12px 10px 12px}
+#scaler #screen .pxhome .xsh .hd b{font-size:20px;font-weight:800}
+#scaler #screen .pxhome .xsh .cl{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.22);color:#fff}
+#scaler #screen .pxhome .xsh .cl svg{width:20px;height:20px}
+#scaler #screen .pxhome .xsh .cd>button{display:flex;align-items:center;gap:22px;width:100%;height:52px;padding:0 12px;border:0;border-radius:10px;background:none;color:#fff;font-size:16px;text-align:left}
+#scaler #screen .pxhome .xsh .cd>button svg{width:24px;height:24px;flex:none}
+#scaler #screen .pxhome .xsh .cd>button[aria-pressed="true"]{background:rgba(255,255,255,.1)}
+#scaler #screen .pxhome .xsh .cd>button[aria-pressed="true"] span::after{content:" ✓";color:rgba(255,255,255,.7)}
+#scaler #screen .pxhome svg,#scaler #screen .pxhome svg *{fill:none}
+#scaler #screen .pxhome .xcard .xmt{position:static!important}
+#scaler #screen .pxhome .xhero .cta svg polygon{fill:currentColor!important}
+#scaler #screen .pxhome .xcard .mo svg circle{fill:currentColor!important}
 </style>
 <script>
 (()=>{
@@ -11297,6 +11365,61 @@ window.addEventListener("click",e=>{
  const g=e.target.closest("[data-pxego]");if(g){const k=g.dataset.pxego;setPS("play");run();document.querySelector('[data-pxor="port"]')?.click();setTimeout(()=>{const c=T[k].c;document.querySelector(`#cases [data-c="${c}"]`)?.click();setTimeout(()=>{document.querySelector(`#titles [data-id="${k}"]`)?.click()||(S.id=k,render())},250)},300);return}},true);
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== Home (Xstream-style): back from the CDP reveals it; Continue watching ⋮ opens an options sheet ===== */
+(()=>{
+const E=x=>String(x).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+const I=(d,w)=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||2}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const IC={search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ more:'<circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/>',play:'<polygon points="7 4 20 12 7 20 7 4"/>',info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+ dl:'<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>',down:'<path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/>',
+ up:'<path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',tv:'<rect x="2" y="7" width="20" height="13" rx="2"/><path d="m17 2-5 5-5-5"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'};
+const CW=[["tlou","S3 E4 · 32m left",.62],["panchayat","S5 E3 · 18m left",.4],["oppen","1h 12m left",.58],["stranger","S5 E2 · 41m left",.25],["hanuman","48m left",.68]];
+let REMOVED=new Set();
+const cw=()=>CW.filter(([k])=>T[k]&&!REMOVED.has(k));
+const html=()=>{const t=T[S.id]||T.oppen;const pop=Object.keys(T).filter(k=>T[k].c!=="live"&&T[k].portrait).slice(0,8);const live=Object.keys(T).filter(k=>T[k].c==="live");
+ return `<div class="xh">
+  <div class="xtop"><b class="xlogo">xstream</b><span class="xsp"></span><button type="button" aria-label="Search">${I(IC.search)}</button><button type="button" aria-label="Notifications">${I(IC.bell)}</button><button type="button" class="xme" aria-label="Profile">${I(IC.user)}</button></div>
+  <div class="xchips">${["For you","Movies","Shows","Live","Free"].map((c,i)=>`<button type="button" class="${i===0?"on":""}">${c}</button>`).join("")}</div>
+  <div class="xscroll">
+   <button type="button" class="xhero" data-pxopen="${S.id}"><span class="im" style="background-image:url(${t.art})"></span><span class="gr"></span><span class="tx">${t.logo&&t.logo.img?`<img src="${t.logo.img}" alt="${E(t.name)}">`:`<b>${E(t.name)}</b>`}<small>${E((t.meta||[]).filter(Boolean).slice(0,2).join(" · "))}</small><span class="cta">${I(IC.play)}Watch now</span></span></button>
+   <div class="xlab">Continue watching</div>
+   <div class="xrail xcw">${cw().map(([k,l,f])=>`<div class="xcard" data-k="${k}"><button type="button" class="th" data-pxopen="${k}" aria-label="${E(T[k].name)}"><span class="im" style="background-image:url(${T[k].art})"></span><span class="pb"><i style="width:${Math.round(f*100)}%"></i></span></button><div class="xmt"><span><b>${E(T[k].name)}</b><small>${E(l)}</small></span><button type="button" class="mo" data-xcw="${k}" aria-label="More options for ${E(T[k].name)}">${I(IC.more,2.4)}</button></div></div>`).join("")}</div>
+   <div class="xlab">Popular in India</div>
+   <div class="xrail xpo">${pop.map(k=>`<button type="button" data-pxopen="${k}" aria-label="${E(T[k].name)}"><span style="background-image:url(${T[k].portrait})"></span></button>`).join("")}</div>
+   <div class="xlab">Live and upcoming</div>
+   <div class="xrail xli">${live.map(k=>`<button type="button" data-pxopen="${k}" aria-label="${E(T[k].name)}"><span style="background-image:url(${T[k].art})"></span><i>LIVE</i></button>`).join("")}</div>
+  </div>
+  <nav class="xnav"><button type="button" class="on">${I(IC.home)}<small>Home</small></button><button type="button">${I(IC.tv)}<small>Live TV</small></button><button type="button">${I(IC.grid)}<small>Explore</small></button><button type="button">${I(IC.user)}<small>My account</small></button></nav>
+ </div>`};
+const paint=()=>{const h=document.querySelector("#screen .pxhome");if(!h)return;const key=S.id+"|"+[...REMOVED].join(",");if(h.dataset.xs===key&&h.querySelector(".xh"))return;h.dataset.xs=key;h.innerHTML=html()};
+const sheet=k=>{const t=T[k];const tv=t.c==="tv";let v=0;try{v=vote(k).v}catch(_){}
+ const h=document.querySelector("#screen .pxhome");h.querySelector(".xsh")?.remove();
+ h.insertAdjacentHTML("beforeend",`<div class="xsh" role="dialog" aria-label="${E(t.name)} options"><div class="bd" data-xshx></div><div class="cd"><div class="hd"><b>${E(t.name)}</b><button type="button" class="cl" data-xshx aria-label="Close">${I(IC.x)}</button></div>
+  <button type="button" data-xa="info" data-k="${k}">${I(IC.info)}<span>${tv?"Episodes &amp; Info":"Details &amp; Info"}</span></button>
+  <button type="button" data-xa="dl" data-k="${k}">${I(IC.dl)}<span>${tv?"Download Episode":"Download"}</span></button>
+  <button type="button" data-xa="r" data-v="-1" data-k="${k}" aria-pressed="${v===-1}">${I(IC.down)}<span>Not For Me</span></button>
+  <button type="button" data-xa="r" data-v="1" data-k="${k}" aria-pressed="${v===1}">${I(IC.up)}<span>I Like it</span></button>
+  <button type="button" data-xa="r" data-v="2" data-k="${k}" aria-pressed="${v===2}">${I(IC.up+'<path d="M20 2v4"/><path d="M22 4h-4"/>')}<span>Love this</span></button>
+  <button type="button" data-xa="rm" data-k="${k}">${I(IC.x)}<span>Remove from row</span></button></div></div>`);
+ requestAnimationFrame(()=>h.querySelector(".xsh").classList.add("show"))};
+const close=()=>{const s=document.querySelector("#screen .pxhome .xsh");if(!s)return;s.classList.remove("show");setTimeout(()=>s.remove(),260)};
+window.addEventListener("click",e=>{
+ const bk=e.target.closest('#screen #pg [data-act="back"]');if(bk){e.stopImmediatePropagation();e.preventDefault();const sc=document.querySelector("#screen"),sh=sc.querySelector(".pxsh");paint();if(sh){sh.classList.add("anim");setTimeout(()=>sh.classList.remove("anim"),480)}sc.classList.add("pxgone");sc.querySelector(".pxhome")?.setAttribute("aria-hidden","false");sc.querySelectorAll(".pxsh video").forEach(v=>{try{v.pause()}catch(_){}});return}
+ if(!e.target.closest("#screen .pxhome"))return;
+ const mo=e.target.closest("[data-xcw]");if(mo){e.stopImmediatePropagation();e.preventDefault();sheet(mo.dataset.xcw);return}
+ if(e.target.closest("[data-xshx]")){e.stopImmediatePropagation();close();return}
+ const a=e.target.closest("[data-xa]");if(a){e.stopImmediatePropagation();e.preventDefault();const k=a.dataset.k,t=T[k];
+  if(a.dataset.xa==="info"){close();setTimeout(()=>{const o=document.createElement("button");o.dataset.pxopen=k;o.hidden=true;document.querySelector("#screen .pxhome").appendChild(o);o.click();o.remove()},200);return}
+  if(a.dataset.xa==="dl"){close();try{toast(`Downloading ${t.name}`)}catch(_){}return}
+  if(a.dataset.xa==="r"){const val=+a.dataset.v;try{const v=vote(k);v.v=v.v===val?0:val;save()}catch(_){}let now=0;try{now=vote(k).v}catch(_){}a.closest(".cd").querySelectorAll('[data-xa="r"]').forEach(x=>x.setAttribute("aria-pressed",+x.dataset.v===now));try{toast(now===2?"Loved it":now===1?"Liked":now===-1?"We'll show fewer like this":"Rating removed")}catch(_){}return}
+  if(a.dataset.xa==="rm"){close();const card=document.querySelector(`#screen .pxhome .xcard[data-k="${k}"]`);if(card){card.classList.add("out");setTimeout(()=>{REMOVED.add(k);paint()},260)}try{toast("Removed from Continue watching")}catch(_){}return}}
+ const chip=e.target.closest(".xchips button");if(chip){chip.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===chip));return}},true);
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;paint()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:false});paint();setInterval(()=>{const h=document.querySelector("#screen .pxhome");if(h&&!h.querySelector(".xh"))paint()},600)};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 })();
 </script>
