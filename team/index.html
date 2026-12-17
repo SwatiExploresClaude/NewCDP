@@ -10543,7 +10543,7 @@ setTimeout(go,0);
 #scaler #screen #pg .pxmeta>.pxrat.me img{width:1em!important;height:1em!important}
 #scaler #screen #pg>.pxrat.ti img{width:18px!important;height:18px!important}
 /* report */
-#scaler #screen .room.rx .ac .pxrep{margin-left:auto;color:rgba(255,255,255,.45)!important;font-weight:500}
+#scaler #screen .room.rx .ac .pxrep{margin-left:0!important}
 #scaler #screen .room.rx .pxreported>div>p,#scaler #screen .room.rx .pxreported>div>.ac,#scaler #screen .room.rx .pxreported>.lk,#scaler #screen .room.rx .pxreported>div>.rx-th{display:none!important}
 #scaler #screen .room.rx .pxreported>div>.nm{flex-wrap:wrap!important}
 #scaler #screen .room.rx .pxreported>div>.nm::after{content:"You reported this comment. It's hidden for you.";display:block;flex:0 0 100%;margin-top:4px;font-size:13px;font-style:italic;font-weight:400;color:rgba(255,255,255,.45)}
@@ -11149,7 +11149,7 @@ const mine=el=>el.classList.contains("me")||!!el.querySelector(".nm .tag")||!!el
 const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;
  sc.querySelectorAll(".room.rx .rx-c, .room.rx .rx-r").forEach(c=>{const ac=c.querySelector(":scope>div>.ac,:scope .ac");if(!ac||ac.closest(".rx-c,.rx-r")!==c)return;
   if(DONE.has(keyOf(c))){c.classList.add("pxreported")}
-  if(mine(c)||ac.querySelector(".pxrep"))return;ac.insertAdjacentHTML("beforeend",'<button type="button" class="pxrep" data-pxrep="c">Report</button>')});
+  if(mine(c))return;let rp=ac.querySelector(".pxrep");const rb=ac.querySelector("[data-pxreply],button");if(!rp){(rb?rb:ac).insertAdjacentHTML(rb?"afterend":"beforeend",'<button type="button" class="pxrep" data-pxrep="c">Report</button>');rp=ac.querySelector(".pxrep")}else if(rb&&rp.previousElementSibling!==rb&&rp!==rb){rb.after(rp)}});
  sc.querySelectorAll("#ldock .ldm>p").forEach(m=>{if(DONE.has(keyOf(m)))m.classList.add("pxreported")})};
 const sheet=(kind,target)=>{const sc=document.querySelector("#screen");sc.querySelector(".pxrsh")?.remove();
  const w=kind==="c"?"comment":"message";
