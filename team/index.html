@@ -2152,7 +2152,7 @@ img{display:block;max-width:100%}
       <div class="seg lst" id="lstate" role="group" aria-label="Match state" hidden><button data-ls="up" aria-pressed="false">Upcoming</button><button data-ls="live" aria-pressed="true">Live</button><button data-ls="end" aria-pressed="false">Ended</button></div>
     </section>
     <section class="stp">
-      <div class="sth"><span class="sn">2</span><div><b>Pick a design</b><small>Ambient is the main design</small></div></div>
+      <div class="sth"><span class="sn">2</span><div><b>Pick a design</b><small>Ambient</small></div></div>
       <div class="opts" id="opts">
         <button class="opt" data-o="1" aria-pressed="true"><span class="n">A</span><span><b>Ambient</b><span>Main design. Framed trailer, page tinted by the poster</span></span></button>
         <button class="optg" id="optOther" aria-pressed="false"><span class="n">+</span><span><b>Other layouts</b><span>Wireframes, Immersive, Desktop web and more</span></span></button>
@@ -10541,6 +10541,9 @@ setTimeout(go,0);
 #scaler #screen.pxv23 #body .pxp .im::after{display:none!important}
 #scaler #screen.pxv23 #body .pxp .im:has(.px23b)::after{display:block!important;height:42%!important;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.62))!important}
 #scaler #screen.pxv23 #body .px23b{bottom:14px!important}
+
+/* only the Ambient design is offered */
+#optOther,#otherSub{display:none!important}
 </style>
 <script>
 (()=>{
