@@ -10899,6 +10899,10 @@ setTimeout(go,0);
 #scaler #screen .pxfav .n b.pxtone,#scaler #screen .room.rx .pxs5 .lau b.pxtone{text-shadow:none!important}
 /* player end panel: no blur, just a dark fade under the content */
 #scaler #screen .pxfull>.pxend{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border-radius:0!important;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.55) 30%,rgba(0,0,0,.82) 100%)!important}
+
+#scaler #screen.pxrcroff .pxfav>.pxfrc,#scaler #screen.pxrcroff .room.rx .pxs5 .l>small{display:none!important}
+/* live chat: no Vote button on the pinned poll */
+#scaler #screen #ldock .rx-mini .go{display:none!important}
 </style>
 <script>
 (()=>{
@@ -11260,16 +11264,12 @@ const run=()=>{const pg=document.querySelector("#screen #pg");if(!pg)return;cons
  const ex=pg.querySelector(":scope>.pxrnb");const key=m?S.id+"|"+m+"|"+PLAN:"";
  if(!m){ex&&ex.remove();pg.querySelector(":scope>.media>.pxexpc")?.remove();return}
  const play=pg.querySelector(":scope>button.play");if(!play)return;
- if(m==="x"){if(!play.dataset.pxrnl||play.dataset.pxrnl!==PLAN){play.dataset.pxrnl=PLAN;play.innerHTML=`${LOCK}<span>Renew for ₹${PLAN} to watch</span>`;play.setAttribute("data-pxrnr","");play.removeAttribute("data-act")}
+ if(m==="x"){if(play.dataset.pxrnl!=="x"){play.dataset.pxrnl="x";play.innerHTML=`${LOCK}<span>Renew to watch</span>`;play.setAttribute("data-pxrnr","");play.removeAttribute("data-act")}
   const md=pg.querySelector(":scope>.media");if(md&&!md.querySelector(":scope>.pxexpc"))md.insertAdjacentHTML("beforeend",`<span class="pxexpc">${LOCK}Pack expired</span>`)}
  if(ex&&ex.dataset.k===key)return;ex&&ex.remove();
  const nm=(t.name||"").replace(/[<>&]/g,"");let h;
  if(m==="x")h=`<div class="pxrnb x" data-k="${key}">
-   <div class="hd">${CAL}<div><b>Your Xstream Play pack expired on 6 Dec</b><small>Pick a plan to keep watching ${nm} and 23 OTTs</small></div></div>
-   <div class="pls" role="radiogroup" aria-label="Choose a plan">
-    <button type="button" class="pl${PLAN==="319"?" on":""}" role="radio" aria-checked="${PLAN==="319"}" data-pxpl="319"><em>Most popular</em><b>₹319</b><small>30 days</small><span>All 23 OTTs on TV and mobile</span></button>
-    <button type="button" class="pl${PLAN==="149"?" on":""}" role="radio" aria-checked="${PLAN==="149"}" data-pxpl="149"><b>₹149</b><small>30 days</small><span>Mobile only</span></button>
-   </div>
+   <div class="hd">${CAL}<div><b>Your Xstream Play pack expired on 6 Dec</b><small>Renew to keep watching ${nm} and 23 OTTs</small></div></div>
    <p class="keep">${CHK}Your watchlist and watch progress are saved</p></div>`;
  else{const warm=m==="3";const dd=+m,C=2*Math.PI*19,frac=Math.max(.04,Math.min(1,dd/30));h=`<div class="pxrnb v2${warm?" warm":""}" data-k="${key}"><div class="rg" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="tr"/><circle cx="22" cy="22" r="19" class="fg" stroke-dasharray="${(C*frac).toFixed(1)} ${C.toFixed(1)}"/></svg><span><b>${m}</b><small>days</small></span></div><div class="t"><b>${warm?"Your pack ends in 3 days":"Your pack ends on 16 Dec"}</b><small>Renew Xstream Play from ₹149 to keep watching</small></div><button type="button" class="go" data-pxrnr>Renew</button></div>`}
  const acts=pg.querySelector(":scope>.acts");const note=pg.querySelector(":scope>.ctanote");(acts||(note&&note.previousElementSibling===play?note:play)).insertAdjacentHTML("afterend",h)};
@@ -11656,6 +11656,19 @@ const run=()=>{document.querySelectorAll("#screen .pxfav .n b, #screen .room.rx 
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== Option: ratings count under the Reviews score (shown by default) ===== */
+(()=>{
+let V="on";
+const ins=()=>{if(document.querySelector('#pxRcr'))return;const rp=document.querySelector('#pxRcn');const row=rp?rp.closest(".srow"):document.querySelector('.srow');if(!row)return;
+ row.insertAdjacentHTML(rp?"afterend":"beforebegin",`<div class="srow"><span>Ratings count in Reviews<small>"1.6L ratings" under the overall score in Reviews</small></span><div class="seg sm" role="group" aria-label="Ratings count in Reviews" id="pxRcr"><button data-pxrcr="on" aria-pressed="true">Shown</button><button data-pxrcr="off" aria-pressed="false">Hidden</button></div></div>`)};
+ins();setTimeout(ins,800);addEventListener("load",ins);
+const apply=()=>{const sc=document.querySelector("#screen");sc&&sc.classList.toggle("pxrcroff",V==="off")};
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxrcr]");if(!b)return;V=b.dataset.pxrcr;document.querySelectorAll("[data-pxrcr]").forEach(x=>x.setAttribute("aria-pressed",x===b));apply();
+ if(V==="off"){const t=T[S.id];if(t&&t.c==="live")document.querySelector('#cases [data-c="movie"]')?.click();setTimeout(()=>{const tb=[...document.querySelectorAll('#screen .tabs > *')].find(x=>/Reviews/.test(x.textContent));tb&&tb.click();setTimeout(()=>document.querySelector("#screen .pxfav")?.scrollIntoView({block:"center",behavior:"smooth"}),300)},200)}},true);
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};apply();
 })();
 </script>
 </body></html>
