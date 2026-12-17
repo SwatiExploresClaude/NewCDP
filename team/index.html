@@ -10935,6 +10935,22 @@ setTimeout(go,0);
 #scaler #screen .room.rx .pxrvd{padding:4px 0 24px!important;margin:0!important;background:none!important}
 #scaler #screen .room.rx .pxrvd .pxallrev.open svg{transform:rotate(180deg)}
 #scaler #screen .room.rx[data-p="r"] .rx-comp,#scaler #screen .room.rx[data-p="r"] .rx-tray,#scaler #screen .room.rx[data-p="r"] .rx-newp,#scaler #screen .room.rx[data-p="r"] .rx-typing{display:none!important}
+/* RENEWAL v3: no box, countdown bar */
+#scaler #screen #pg>.pxrnb.v3,#scaler #screen #pg>.pxrnb.v3x{display:block!important;margin:22px 22px 0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+#scaler #screen #pg>.pxrnb.v3 .r1{display:flex;align-items:center;gap:14px}
+#scaler #screen #pg>.pxrnb.v3 .t,#scaler #screen #pg>.pxrnb.v3x .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+#scaler #screen #pg>.pxrnb.v3 .t b,#scaler #screen #pg>.pxrnb.v3x .t b{font-size:15px!important;font-weight:600!important;color:#fff!important;letter-spacing:-.005em}
+#scaler #screen #pg>.pxrnb.v3 .t b i{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
+#scaler #screen #pg>.pxrnb.v3.warm .t b i{color:#ffb547}
+#scaler #screen #pg>.pxrnb.v3 .t small,#scaler #screen #pg>.pxrnb.v3x .t small{font-size:12.5px!important;line-height:1.4;color:rgba(255,255,255,.58)!important}
+#scaler #screen #pg>.pxrnb.v3 .go{flex:none;height:34px;padding:0 16px;border:0!important;border-radius:6px!important;background:rgba(255,255,255,.12)!important;color:#fff!important;font-size:13.5px;font-weight:700;box-shadow:none!important}
+#scaler #screen #pg>.pxrnb.v3.warm .go{background:#ffb547!important;color:#1a1206!important}
+#scaler #screen #pg>.pxrnb.v3 .bar{position:relative;height:3px;margin-top:12px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+#scaler #screen #pg>.pxrnb.v3 .bar u{position:absolute;inset:0 auto 0 0;width:var(--f);border-radius:2px;background:rgba(255,255,255,.85);text-decoration:none}
+#scaler #screen #pg>.pxrnb.v3.warm .bar u{background:linear-gradient(90deg,#ff7a3d,#ffb547)}
+#scaler #screen #pg>.pxrnb.v3x{margin-top:22px!important}
+#scaler #screen #pg>.pxrnb.v3x .keep{display:flex;align-items:center;gap:6px;margin:10px 0 0!important;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:rgba(255,255,255,.55)}
+#scaler #screen #pg>.pxrnb.v3x .keep svg{width:14px;height:14px;flex:none;color:#3dbb6e}
 </style>
 <script>
 (()=>{
@@ -11300,10 +11316,8 @@ const run=()=>{const pg=document.querySelector("#screen #pg");if(!pg)return;cons
   const md=pg.querySelector(":scope>.media");if(md&&!md.querySelector(":scope>.pxexpc"))md.insertAdjacentHTML("beforeend",`<span class="pxexpc">${LOCK}Pack expired</span>`)}
  if(ex&&ex.dataset.k===key)return;ex&&ex.remove();
  const nm=(t.name||"").replace(/[<>&]/g,"");let h;
- if(m==="x")h=`<div class="pxrnb x" data-k="${key}">
-   <div class="hd">${CAL}<div><b>Your Xstream Play pack expired on 6 Dec</b><small>Renew to keep watching ${nm} and 23 OTTs</small></div></div>
-   <p class="keep">${CHK}Your watchlist and watch progress are saved</p></div>`;
- else{const warm=m==="3";const dd=+m,C=2*Math.PI*19,frac=Math.max(.04,Math.min(1,dd/30));h=`<div class="pxrnb v2${warm?" warm":""}" data-k="${key}"><div class="rg" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="tr"/><circle cx="22" cy="22" r="19" class="fg" stroke-dasharray="${(C*frac).toFixed(1)} ${C.toFixed(1)}"/></svg><span><b>${m}</b><small>days</small></span></div><div class="t"><b>${warm?"Your pack ends in 3 days":"Your pack ends on 16 Dec"}</b><small>Renew Xstream Play from ₹149 to keep watching</small></div><button type="button" class="go" data-pxrnr>Renew</button></div>`}
+ if(m==="x")h=`<div class="pxrnb x v3x" data-k="${key}"><div class="t"><b>Your pack expired on 6 Dec</b><small>Renew Xstream Play to keep watching ${nm} and 23 OTTs</small></div><p class="keep">${CHK}Your watchlist and watch progress are saved</p></div>`;
+ else{const warm=m==="3";const dd=+m,C=2*Math.PI*19,frac=Math.max(.04,Math.min(1,dd/30));h=`<div class="pxrnb v3${warm?" warm":""}" data-k="${key}"><div class="r1"><div class="t"><b><i>${m}</i> ${dd===1?"day":"days"} left on your pack</b><small>Ends ${warm?"9 Dec":"16 Dec"} · renew from ₹149</small></div><button type="button" class="go" data-pxrnr>Renew</button></div><div class="bar" role="progressbar" aria-label="${m} of 30 days left" aria-valuemin="0" aria-valuemax="30" aria-valuenow="${dd}"><u style="--f:${(frac*100).toFixed(1)}%"></u></div></div>`}
  const acts=pg.querySelector(":scope>.acts");const note=pg.querySelector(":scope>.ctanote");(acts||(note&&note.previousElementSibling===play?note:play)).insertAdjacentHTML("afterend",h)};
 window.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxpl]");if(!b)return;e.stopImmediatePropagation();PLAN=b.dataset.pxpl;run()},true);
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
