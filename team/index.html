@@ -10668,7 +10668,7 @@ let SEL=0;
 window.sheetHTML=function(){const t=T[S.id];const w=(t?t.name.split(/[^A-Za-z0-9]/)[0]:"fan").toLowerCase().slice(0,10);const sug=[`${w}_fan`,"couch_critic","binge_baba","popcorn_pro"];const cur=mine()?U.av:0;
  const up=U.avImg?`<img class="pxavi" src="${U.avImg}" alt="">`:"";const big=U.avImg?up:img(cur);
  return `<div class="sheet ns pxavf pxav1" id="sheet" role="dialog" aria-label="Set up your profile"><form class="card" id="nameForm" novalidate><span class="grab"></span>
-  <div class="av1h"><div class="avbig" id="avBig" style="--avc:${COL[cur]}">${big}</div><div><h3>Set up your profile</h3><p>Pick a photo and a name. This is how other fans see you.</p></div></div>
+  <div class="av1h"><div class="avbig" id="avBig" style="--avc:${COL[cur]}">${big}</div><div><h3>Set up your profile</h3><p>Pick a photo and a name.</p></div></div>
   <div class="av1row" role="radiogroup" aria-label="Choose an avatar">
    <label class="av1up" aria-label="Upload a photo from your device"><input type="file" accept="image/*" data-avup hidden><span class="ic">${UPIC}</span><small>Upload</small></label>
    ${Array.from({length:N},(_,i)=>`<button type="button" role="radio" data-avp="${i}" aria-checked="${!U.avImg&&i===cur}" aria-label="Avatar ${i+1}" style="--avc:${COL[i]}">${img(i)}</button>`).join("")}
