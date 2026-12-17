@@ -10656,6 +10656,33 @@ setTimeout(go,0);
 #scaler #screen #pg>.pxrnb.v2.warm .t b{color:#ffcf7a!important}
 #scaler #screen #pg>.pxrnb.v2 .t small{font-size:12px;line-height:1.35;color:rgba(255,255,255,.62)}
 #scaler #screen #pg>.pxrnb.x{background:linear-gradient(180deg,rgba(232,80,60,.14),rgba(255,255,255,.04) 60%)!important}
+
+/* ===== player end state ===== */
+#scaler #screen .pxfull>.pxend{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;gap:14px;padding:22px 56px 18px 44px;background:#18191d;color:#fff;animation:pxendIn .35s ease}
+@keyframes pxendIn{from{opacity:0}to{opacity:1}}
+#scaler #screen .pxend .e1{display:flex;align-items:flex-start;gap:14px}
+#scaler #screen .pxend .bk{flex:none;display:grid;place-items:center;width:30px;height:30px;margin-top:2px;padding:0;border:0;background:none;color:#fff}
+#scaler #screen .pxend .bk svg{width:22px;height:22px}
+#scaler #screen .pxend .tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#scaler #screen .pxend .tt small{font-size:12.5px;color:rgba(255,255,255,.6)}
+#scaler #screen .pxend .tt b{font-size:20px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#scaler #screen .pxend .again{flex:none;height:40px;padding:0 20px;border:0;border-radius:20px;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8);color:#fff;font-size:14px;font-weight:700}
+#scaler #screen .pxend .e2{display:flex;align-items:center;gap:14px;padding-left:44px}
+#scaler #screen .pxend .e2>b{font-size:15px;font-weight:700;white-space:nowrap}
+#scaler #screen .pxend .rt{display:flex;gap:10px}
+#scaler #screen .pxend .rt button{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;border:0;border-radius:20px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+#scaler #screen .pxend .rt button svg{width:18px;height:18px}
+#scaler #screen .pxend .rt button[aria-pressed="true"]{background:#fff;color:#141416;box-shadow:none}
+#scaler #screen .pxend .e3{display:flex;flex-direction:column;gap:8px;padding-left:44px;min-height:0}
+#scaler #screen .pxend .e3>b{font-size:15px;font-weight:700}
+#scaler #screen .pxend .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#scaler #screen .pxend .cd{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:none;text-align:left;color:inherit;min-width:0}
+#scaler #screen .pxend .cd .im{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background-size:cover;background-position:center;background-color:#2c2e36}
+#scaler #screen .pxend .cd small{font-size:12px;color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#scaler #screen .pxend svg,#scaler #screen .pxend svg *{fill:none!important}
+#scaler #screen .pxend .rt button[aria-pressed="true"] svg path:first-child{fill:none!important}
+#scaler #screen .pxend .cd{align-items:flex-start!important}
+#scaler #screen .pxend .cd small{align-self:stretch;text-align:left!important}
 </style>
 <script>
 (()=>{
@@ -11212,6 +11239,45 @@ const paint=()=>{const sc=document.querySelector("#screen");if(!sc)return;const 
  [...sc.querySelectorAll(".ldf .ldav, #rxc .rx-dock>.pxcav"),...own].forEach(a=>{let i=a.querySelector(":scope>img.pxupi");if(!src){i&&i.remove();return}if(!i){a.insertAdjacentHTML("beforeend",`<img class="pxupi" src="${src}" alt="">`)}else if(i.getAttribute("src")!==src)i.src=src})};
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;paint()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});paint()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== Player end state (landscape player): finished watching · rate · more like this ===== */
+(()=>{
+let PS="play";
+const ins=()=>{if(document.querySelector('#pxPs2'))return;const row=document.querySelector('.srow');if(!row)return;
+ row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Player<small>Show the end screen when a title finishes (turns the phone sideways)</small></span><div class="seg sm" role="group" aria-label="Player" id="pxPs2"><button data-pxps2="play" aria-pressed="true">Playing</button><button data-pxps2="end" aria-pressed="false">Finished</button></div></div>`)};
+ins();setTimeout(ins,500);addEventListener("load",ins);
+const E=x=>String(x).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+const SV=(d,extra)=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}${extra||""}</svg>`;
+const UP='<path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>';
+const DOWN='<path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/>';
+const BACK='<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>';
+const vv=()=>{try{return vote(S.id).v}catch(_){return 0}};
+const html=()=>{const t=T[S.id];const v=vv();const others=Object.keys(T).filter(k=>k!==S.id&&T[k].c!=="live"&&T[k].art);
+ const same=others.filter(k=>T[k].c===t.c),pick=[...same,...others.filter(k=>!same.includes(k))].slice(0,4);
+ return `<div class="pxend" role="dialog" aria-label="You finished watching ${E(t.name)}">
+  <div class="e1"><button type="button" class="bk" data-pxendx aria-label="Back to details">${SV(BACK)}</button><div class="tt"><small>You finished watching</small><b>${E(t.name)}</b></div><button type="button" class="again" data-pxagain>Watch again</button></div>
+  <div class="e2"><b>How was it?</b><div class="rt" role="group" aria-label="Rate ${E(t.name)}">
+   <button type="button" data-pxer="-1" aria-pressed="${v===-1}">${SV(DOWN)}<span>Not for Me</span></button>
+   <button type="button" data-pxer="1" aria-pressed="${v===1}">${SV(UP)}<span>Like</span></button>
+   <button type="button" data-pxer="2" aria-pressed="${v===2}">${SV(UP,'<path d="M20 2v4"/><path d="M22 4h-4"/>')}<span>Superlike</span></button></div></div>
+  <div class="e3"><b>More like this</b><div class="cards">${pick.map(k=>`<button type="button" class="cd" data-pxego="${k}"><span class="im" style="background-image:url(${T[k].art})"></span><small>${E(T[k].name)}</small></button>`).join("")}</div></div>
+ </div>`};
+const run=()=>{const f=document.querySelector("#screen .pxfull");const ex=f&&f.querySelector(":scope>.pxend");
+ if(PS!=="end"||!f){ex&&ex.remove();return}if(!ex)f.insertAdjacentHTML("beforeend",html())};
+const land=()=>{const b=document.querySelector('[data-pxor="land"]');if(b&&b.getAttribute("aria-pressed")!=="true")b.click()};
+const setPS=v=>{PS=v;document.querySelectorAll("[data-pxps2]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.pxps2===v))};
+window.addEventListener("click",e=>{
+ const b=e.target.closest("[data-pxps2]");if(b){setPS(b.dataset.pxps2);if(PS==="end"){const t=T[S.id];if(t&&t.c==="live"){document.querySelector('#cases [data-c="movie"]')?.click()}land();setTimeout(run,600);setTimeout(run,1400)}else run();return}
+ const end=e.target.closest("#screen .pxend");if(!end)return;e.stopImmediatePropagation();e.preventDefault();
+ if(e.target.closest("[data-pxagain]")){setPS("play");run();try{toast("Playing from the start")}catch(_){}return}
+ if(e.target.closest("[data-pxendx]")){setPS("play");run();document.querySelector('[data-pxor="port"]')?.click();return}
+ const r=e.target.closest("[data-pxer]");if(r){const val=+r.dataset.pxer;try{const v=vote(S.id);v.v=v.v===val?0:val;save();}catch(_){}const now=vv();end.querySelectorAll("[data-pxer]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.pxer===now));try{toast(now===2?"Superliked":now===1?"Liked":now===-1?"We'll show fewer like this":"Rating removed")}catch(_){}return}
+ const g=e.target.closest("[data-pxego]");if(g){const k=g.dataset.pxego;setPS("play");run();document.querySelector('[data-pxor="port"]')?.click();setTimeout(()=>{const c=T[k].c;document.querySelector(`#cases [data-c="${c}"]`)?.click();setTimeout(()=>{document.querySelector(`#titles [data-id="${k}"]`)?.click()||(S.id=k,render())},250)},300);return}},true);
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 })();
 </script>
