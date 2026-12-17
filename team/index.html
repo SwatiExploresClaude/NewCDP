@@ -10637,6 +10637,25 @@ setTimeout(go,0);
 /* settings removed: genre pills */
 .srow:has(#pxGp){display:none!important}
 #scaler #screen .room.rx .lav:has(>img.pxupi){position:relative;overflow:hidden}
+
+/* ===== renewal banner v2: no border, tinted surface, countdown ring ===== */
+#scaler #screen #pg>.pxrnb{box-shadow:none!important;border:0!important}
+#scaler #screen #pg>.pxrnb.v2{gap:12px;padding:12px 12px 12px 12px;border-radius:16px;background:linear-gradient(100deg,rgba(255,255,255,.11),rgba(255,255,255,.04) 70%)}
+#scaler #screen #pg>.pxrnb.v2.warm{background:linear-gradient(100deg,rgba(255,170,60,.22),rgba(255,170,60,.06) 75%)}
+#scaler #screen #pg>.pxrnb.v2 .rg{position:relative;flex:none;width:46px;height:46px}
+#scaler #screen #pg>.pxrnb.v2 .rg svg{width:100%;height:100%;transform:rotate(-90deg)}
+#scaler #screen #pg>.pxrnb.v2 .rg circle{fill:none;stroke-width:3.5}
+#scaler #screen #pg>.pxrnb.v2 .rg .tr{stroke:rgba(255,255,255,.14)}
+#scaler #screen #pg>.pxrnb.v2 .rg .fg{stroke:#fff;stroke-linecap:round}
+#scaler #screen #pg>.pxrnb.v2.warm .rg .fg{stroke:#ffb347}
+#scaler #screen #pg>.pxrnb.v2 .rg span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+#scaler #screen #pg>.pxrnb.v2 .rg b{font-size:16px;font-weight:800;color:#fff}
+#scaler #screen #pg>.pxrnb.v2 .rg small{margin-top:1px;font-size:8.5px;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.65)}
+#scaler #screen #pg>.pxrnb.v2.warm .rg b{color:#ffcf7a}
+#scaler #screen #pg>.pxrnb.v2 .t b{font-size:14.5px;font-weight:700;color:#fff!important}
+#scaler #screen #pg>.pxrnb.v2.warm .t b{color:#ffcf7a!important}
+#scaler #screen #pg>.pxrnb.v2 .t small{font-size:12px;line-height:1.35;color:rgba(255,255,255,.62)}
+#scaler #screen #pg>.pxrnb.x{background:linear-gradient(180deg,rgba(232,80,60,.14),rgba(255,255,255,.04) 60%)!important}
 </style>
 <script>
 (()=>{
@@ -11009,7 +11028,7 @@ const run=()=>{const pg=document.querySelector("#screen #pg");if(!pg)return;cons
     <button type="button" class="pl${PLAN==="149"?" on":""}" role="radio" aria-checked="${PLAN==="149"}" data-pxpl="149"><b>₹149</b><small>30 days</small><span>Mobile only</span></button>
    </div>
    <p class="keep">${CHK}Your watchlist and watch progress are saved</p></div>`;
- else{const warm=m==="3";h=`<div class="pxrnb${warm?" warm":""}" data-k="${key}"><div class="d"><b>${m}</b><small>days left</small></div><div class="t"><b>${warm?"Your pack ends in 3 days":"Pack ends on 16 Dec"}</b><small>Xstream Play · renew from ₹149</small></div><button type="button" class="go" data-pxrnr>Renew</button></div>`}
+ else{const warm=m==="3";const dd=+m,C=2*Math.PI*19,frac=Math.max(.04,Math.min(1,dd/30));h=`<div class="pxrnb v2${warm?" warm":""}" data-k="${key}"><div class="rg" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="tr"/><circle cx="22" cy="22" r="19" class="fg" stroke-dasharray="${(C*frac).toFixed(1)} ${C.toFixed(1)}"/></svg><span><b>${m}</b><small>days</small></span></div><div class="t"><b>${warm?"Your pack ends in 3 days":"Your pack ends on 16 Dec"}</b><small>Renew Xstream Play from ₹149 to keep watching</small></div><button type="button" class="go" data-pxrnr>Renew</button></div>`}
  const acts=pg.querySelector(":scope>.acts");const note=pg.querySelector(":scope>.ctanote");(acts||(note&&note.previousElementSibling===play?note:play)).insertAdjacentHTML("afterend",h)};
 window.addEventListener("click",e=>{const b=e.target.closest("#screen [data-pxpl]");if(!b)return;e.stopImmediatePropagation();PLAN=b.dataset.pxpl;run()},true);
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
