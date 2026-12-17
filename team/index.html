@@ -10598,6 +10598,16 @@ setTimeout(go,0);
 #scaler #screen .pxfav>.pxfst{align-items:center}
 #scaler #screen .pxfav>.pxfst i.pxsf,#scaler #screen .pxfav[style]>.pxfst>i.pxsf.pxsf.on{color:transparent!important;-webkit-text-fill-color:transparent;background:linear-gradient(90deg,#F5C33B var(--f),rgba(255,255,255,.22) var(--f));-webkit-background-clip:text;background-clip:text}
 #scaler #screen .pxfav>.pxfst .pxavi{margin-left:4px}
+
+/* Discuss › Reviews score */
+#scaler #screen .room.rx .pxs5 .l>.st{display:flex!important;align-items:center;justify-content:center;gap:4px;margin-top:10px!important;font-size:22px!important;line-height:1!important;letter-spacing:0!important}
+#scaler #screen .room.rx .pxs5 .l>small{display:block;margin-top:10px!important;font-size:15px!important}
+#scaler #screen .room.rx .pxs5 .l>.st i.pxsf{font-style:normal;color:transparent!important;-webkit-text-fill-color:transparent;background:linear-gradient(90deg,#F5C33B var(--f),rgba(255,255,255,.22) var(--f));-webkit-background-clip:text;background-clip:text}
+#scaler #screen .room.rx .pxs5 .l>.st .pxavi2{display:inline-grid;place-items:center;width:22px;height:22px;margin-left:4px;padding:0;border:0;background:none;color:rgba(255,255,255,.55);-webkit-text-fill-color:currentColor}
+#scaler #screen .room.rx .pxs5 .l>.st .pxavi2 svg{width:16px;height:16px;fill:none!important}
+#scaler #screen .room.rx .pxs5 .l>.st .pxavi2 svg *{fill:none!important}
+#scaler #screen .room.rx .pxs5 .l>.st .pxavi2[aria-expanded="true"]{color:#fff}
+#scaler #screen .room.rx .pxs5 .l>.pxavt2{max-width:260px;margin:8px auto 4px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:12.5px;line-height:1.4;text-align:center;color:rgba(255,255,255,.85)}
 </style>
 <script>
 (()=>{
@@ -11124,6 +11134,21 @@ document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c.4 0 .8.2 1 .6l2.3 4.7 5.2.8c.9.1 1.3 1.3.6 1.9l-3.8 3.7.9 5.2c.2.9-.8 1.6-1.6 1.2L12 18.4l-4.6 2.5c-.8.4-1.8-.3-1.6-1.2l.9-5.2-3.8-3.7c-.7-.6-.3-1.8.6-1.9l5.2-.8L11 3.4c.2-.4.6-.6 1-.6Z"/></svg>';
 const box=()=>`<div class="pxwr pxwrd"><div class="hd"><b>Write a review</b></div><div class="pxwst" role="radiogroup" aria-label="Rate out of 5">${[1,2,3,4,5].map(n=>`<button type="button" data-pxwrs="${n}" aria-label="${n} out of 5">${STAR}</button>`).join("")}</div><button type="button" class="tx" data-pxwrs="0">Tell other fans what you think…</button></div>`;
 const run=()=>{const w=document.querySelector("#screen .room.rx .wrev");if(!w)return;const host=w.parentElement;if(host.querySelector(":scope>.pxwrd"))return;w.insertAdjacentHTML("beforebegin",box())};
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== Discuss › Reviews score: same as the Reviews tab (fill to rating, info icon + tooltip) ===== */
+(()=>{
+const IC='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
+const run=()=>{document.querySelectorAll("#screen .room.rx .pxs5 .l").forEach(l=>{const sc=parseFloat((l.querySelector(".lau b")||{}).textContent)||0;const st=l.querySelector(":scope>.st");if(!st||!sc)return;
+ if(st.dataset.pxsf===String(sc)&&st.querySelector(".pxavi2"))return;st.dataset.pxsf=String(sc);
+ st.innerHTML=Array.from({length:5},(_,i)=>{const f=Math.round(Math.max(0,Math.min(1,sc-i))*100);return `<i class="pxsf" style="--f:${f}%">★</i>`}).join("")+`<button type="button" class="pxavi2" aria-label="How this rating is calculated" aria-expanded="false">${IC}</button>`})};
+window.addEventListener("click",e=>{const b=e.target.closest("#screen .pxavi2");if(b){e.stopImmediatePropagation();e.preventDefault();const l=b.closest(".l");let t=l.querySelector(":scope>.pxavt2");
+  if(t){t.remove();b.setAttribute("aria-expanded","false")}else{b.closest(".st").insertAdjacentHTML("afterend",`<div class="pxavt2" role="note">This rating is the average of all ratings given by viewers on Xstream.</div>`);b.setAttribute("aria-expanded","true")}return}
+ if(!e.target.closest("#screen .pxavt2")){document.querySelectorAll("#screen .pxavt2").forEach(t=>t.remove());document.querySelectorAll("#screen .pxavi2").forEach(x=>x.setAttribute("aria-expanded","false"))}},true);
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
