@@ -8912,7 +8912,7 @@ window.addEventListener("click",e=>{const b=e.target.closest("[data-pxdi]");if(!
 /* ===== Round 230: ⓘ on the star rating tag ===== */
 (()=>{
 const INFO='<svg aria-hidden="true" class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
-let SI="on";function deco(){document.querySelectorAll("#screen .pfr .pxstar, #screen #pg .pxrat.tr, #screen #pg .pxrat.ti .in").forEach(t=>{if(SI!=="on"){t.querySelector("[data-pxsi]")?.remove();return}if(t.querySelector("[data-pxsi]"))return;t.insertAdjacentHTML("beforeend",`<button type="button" class="pxsi" data-pxsi aria-label="How this rating is calculated">${INFO}</button>`)})}
+let SI="on";function deco(){document.querySelectorAll("#screen .pfr .pxstar, #screen #pg .pxrat.ti .in").forEach(t=>{if(SI!=="on"){t.querySelector("[data-pxsi]")?.remove();return}if(t.querySelector("[data-pxsi]"))return;t.insertAdjacentHTML("beforeend",`<button type="button" class="pxsi" data-pxsi aria-label="How this rating is calculated">${INFO}</button>`)})}
 function close(){document.querySelectorAll("#screen .pxrit.pxsit").forEach(x=>x.remove())}
 function open(b){close();const scr=document.querySelector("#screen");
  scr.insertAdjacentHTML("beforeend",`<div class="pxrit pxsit" role="tooltip"><p>This score is based on the average rating from viewers.</p></div>`);
@@ -10613,6 +10613,7 @@ setTimeout(go,0);
 #scaler #screen #pg .pxrat .pxsi{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:2px;padding:0;border:0;background:none;color:rgba(255,255,255,.7)}
 #scaler #screen #pg .pxrat .pxsi svg{position:static!important;width:14px!important;height:14px!important;fill:none!important}
 #scaler #screen #pg .pxrat .pxsi svg *{fill:none!important}
+#scaler #screen #pg .pxrat.tr .pxsi{display:none!important}
 </style>
 <script>
 (()=>{
