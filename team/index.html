@@ -10845,6 +10845,29 @@ setTimeout(go,0);
 #scaler #screen .pxfb .ops svg{width:24px;height:24px;fill:none!important}
 #scaler #screen .pxfb .ops svg *{fill:none!important}
 #scaler #screen .pxfb .ops button[aria-pressed="true"]{background:#fff;color:#141416;box-shadow:none}
+
+/* Home › Polls rail */
+#scaler #screen .pxhome .xpolls{align-items:stretch}
+#scaler #screen .pxhome .xpc{position:relative;flex:none;display:flex;flex-direction:column;gap:10px;width:268px;padding:12px;border-radius:12px;overflow:hidden;background:#1c1d22;isolation:isolate}
+#scaler #screen .pxhome .xpc .bg{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;filter:blur(18px) brightness(.38) saturate(1.3);transform:scale(1.2)}
+#scaler #screen .pxhome .xpc .hd{display:flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:#fff;text-align:left}
+#scaler #screen .pxhome .xpc .ps{flex:none;width:30px;height:44px;border-radius:5px;background-size:cover;background-position:center}
+#scaler #screen .pxhome .xpc .nm{display:flex;flex-direction:column;gap:1px;min-width:0}
+#scaler #screen .pxhome .xpc .nm b{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#scaler #screen .pxhome .xpc .nm small{font-size:11.5px;color:rgba(255,255,255,.6)}
+#scaler #screen .pxhome .xpc .q{font-size:15.5px;font-weight:700;line-height:1.3;color:#fff}
+#scaler #screen .pxhome .xpc .ops{display:flex;flex-direction:column;gap:7px}
+#scaler #screen .pxhome .xpc .op{position:relative;display:flex;align-items:center;gap:9px;min-height:38px;padding:5px 12px 5px 6px;border:0;border-radius:19px;overflow:hidden;background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:600;text-align:left}
+#scaler #screen .pxhome .xpc .op .fl{position:absolute;left:0;top:0;bottom:0;width:var(--f);background:rgba(255,255,255,.16);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+#scaler #screen .pxhome .xpc .op.me .fl{background:rgba(255,255,255,.32)}
+#scaler #screen .pxhome .xpc .op i{position:relative;flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);font-style:normal;font-size:11.5px;font-weight:700}
+#scaler #screen .pxhome .xpc .op.me i{background:#fff;color:#111}
+#scaler #screen .pxhome .xpc .op .tx{position:relative;flex:1;min-width:0;line-height:1.25}
+#scaler #screen .pxhome .xpc .op em{position:relative;font-style:normal;font-size:12.5px;font-weight:700}
+#scaler #screen .pxhome .xpc .ft{display:flex;align-items:center;justify-content:space-between;margin-top:auto;font-size:12px;color:rgba(255,255,255,.6)}
+#scaler #screen .pxhome .xpc .dc{display:inline-flex;align-items:center;gap:2px;padding:0;border:0;background:none;color:#fff;font-size:12.5px;font-weight:600}
+#scaler #screen .pxhome .xpc .dc svg{width:14px;height:14px}
+#scaler #screen .pxhome .xpolls>.xpc{margin:0!important}
 </style>
 <script>
 (()=>{
@@ -11463,6 +11486,15 @@ let HI=0;
 const TAGS={tlou:["New Episode","y"],panchayat:["New Episode","y"],tmkoc:["FREE","t"],farzi:["FREE","t"],hanuman:["Free Episode","t"],stranger:["New Episode","y"],jawan:["FREE","t"],twelfth:["FREE","t"],rrr:["FREE","t"]};
 const tag=k=>{const g=TAGS[k];return g?`<em class="tg ${g[1]}">${g[0]}</em>`:""};
 const PARTNERS=[["JioHotstar","assets/partner/jiohotstar_badge.png","linear-gradient(90deg,#4191ee,#9e2cca)"],["ZEE5","assets/partner/zee5_badge.png","linear-gradient(90deg,#1d1a29,#16131c)"],["SonyLIV","assets/partner/sonyliv_badge.png","#3b3f46"]];
+const PK=["panchayat","jawan","tlou","oppen","stranger","tmkoc","wuthering","rrr"];const PV={};
+const pollOf=k=>{let P=null;try{P=window.__MINE_PQ?window.__MINE_PQ(k):null}catch(_){}if(!P||!P.length)return null;return P.find(x=>x.k==="poll"&&!x.spons)||null};
+const pollCard=k=>{const t=T[k],d=pollOf(k);if(!t||!d)return "";const me=PV[k];const voted=me!=null;
+ return `<div class="xpc${voted?" voted":""}" data-k="${k}"><span class="bg" style="background-image:url(${t.art})"></span>
+  <button type="button" class="hd" data-pxopen="${k}"><span class="ps" style="background-image:url(${t.portrait||t.art})"></span><span class="nm"><b>${E(t.name)}</b><small>Poll · ${E(d.v)}</small></span></button>
+  <div class="q">${E(d.q)}</div>
+  <div class="ops">${d.o.map((o,i)=>`<button type="button" class="op${me===i?" me":""}" data-xpv="${i}" style="--f:${voted?d.f[i]:0}%"><span class="fl"></span><i>${"ABCD"[i]}</i><span class="tx">${E(o)}</span>${voted?`<em>${d.f[i]}%</em>`:""}</button>`).join("")}</div>
+  <div class="ft"><span>${voted?"Thanks for voting":E(d.left)}</span><button type="button" class="dc" data-xpd="${k}">Discuss ${I('<path d="m9 18 6-6-6-6"/>',2.4)}</button></div></div>`};
+const pollCards=()=>PK.map(pollCard).join("");
 const html=()=>{const hs=HERO();const t=T[hs[HI%hs.length]]||T.oppen;const hk=hs[HI%hs.length];
  const start=Object.keys(T).filter(k=>T[k].c!=="live"&&T[k].portrait&&!CW.some(c=>c[0]===k)).slice(0,8);
  return `<div class="xh xh2">
@@ -11477,6 +11509,8 @@ const html=()=>{const hs=HERO();const t=T[hs[HI%hs.length]]||T.oppen;const hk=hs
    <div class="xlab">Continue Watching</div>
    <div class="xrail xcw2">${cw().map(([k,l,f])=>{const tv=T[k].c==="tv";const ep=(l.match(/^S\d+ E\d+/)||[""])[0];const nm=tv&&ep&&k!=="tlou"&&k!=="panchayat"?ep:T[k].name;
      return `<div class="xcard2" data-k="${k}"><button type="button" class="th" data-pxopen="${k}" aria-label="${E(T[k].name)}"><span class="im" style="background-image:url(${T[k].art})"></span>${tag(k)}<span class="lbl">${f<.05?"WATCH":"RESUME"}</span><span class="pb"><i style="width:${Math.round(f*100)}%"></i></span></button><div class="ft"><b>${E(nm)}</b><button type="button" class="mo" data-xcw="${k}" aria-label="More options for ${E(T[k].name)}">${I(IC.more,2.4)}</button></div></div>`}).join("")}</div>
+   <div class="xlab">Polls</div>
+   <div class="xrail xpolls">${pollCards()}</div>
    <div class="xlab xlab2"><span>🔥 Start Watching</span><button type="button" class="all">See all ${I('<path d="m9 18 6-6-6-6"/>',2.4)}</button></div>
    <div class="xrail xpo2">${start.map(k=>`<button type="button" data-pxopen="${k}" aria-label="${E(T[k].name)}"><span style="background-image:url(${T[k].portrait})"></span>${tag(k)}</button>`).join("")}</div>
    <div class="xlab">Live and upcoming</div>
@@ -11507,6 +11541,8 @@ window.addEventListener("click",e=>{
   if(a.dataset.xa==="dl"){close();try{toast(`Downloading ${t.name}`)}catch(_){}return}
   if(a.dataset.xa==="r"){const val=+a.dataset.v;try{const v=vote(k);v.v=v.v===val?0:val;save()}catch(_){}let now=0;try{now=vote(k).v}catch(_){}a.closest(".cd").querySelectorAll('[data-xa="r"]').forEach(x=>x.setAttribute("aria-pressed",+x.dataset.v===now));try{toast(now===2?"Loved it":now===1?"Liked":now===-1?"We'll show fewer like this":"Rating removed")}catch(_){}return}
   if(a.dataset.xa==="rm"){close();const card=document.querySelector(`#screen .pxhome .xcard[data-k="${k}"], #screen .pxhome .xcard2[data-k="${k}"]`);if(card){card.classList.add("out");setTimeout(()=>{REMOVED.add(k);paint()},260)}try{toast("Removed from Continue watching")}catch(_){}return}}
+ const pv=e.target.closest("#screen .pxhome .xpc [data-xpv]");if(pv){e.stopImmediatePropagation();e.preventDefault();const c=pv.closest(".xpc"),k=c.dataset.k;if(PV[k]!=null)return;PV[k]=+pv.dataset.xpv;const tmp=document.createElement("div");tmp.innerHTML=pollCard(k);c.replaceWith(tmp.firstElementChild);return}
+ const pd=e.target.closest("#screen .pxhome [data-xpd]");if(pd){e.stopImmediatePropagation();e.preventDefault();const k=pd.dataset.xpd;const o=document.createElement("button");o.dataset.pxopen=k;o.hidden=true;document.querySelector("#screen .pxhome").appendChild(o);o.click();o.remove();setTimeout(()=>{try{setView("discuss")}catch(_){}},650);return}
  const hd=e.target.closest("[data-xhd]");if(hd){e.stopImmediatePropagation();HI=+hd.dataset.xhd;const h=document.querySelector("#screen .pxhome");h.dataset.xs="";const sc=h.querySelector(".xscroll");const y=sc?sc.scrollTop:0;paint();const n=h.querySelector(".xscroll");if(n)n.scrollTop=y;return}
  if(e.target.closest(".xai")){e.stopImmediatePropagation();try{toast("Ask AI: what should I watch tonight?")}catch(_){}return}
  const chip=e.target.closest(".xchips button");if(chip){chip.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===chip));return}},true);
