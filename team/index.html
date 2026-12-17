@@ -11509,10 +11509,12 @@ const html=()=>{const hs=HERO();const t=T[hs[HI%hs.length]]||T.oppen;const hk=hs
    <div class="xlab">Continue Watching</div>
    <div class="xrail xcw2">${cw().map(([k,l,f])=>{const tv=T[k].c==="tv";const ep=(l.match(/^S\d+ E\d+/)||[""])[0];const nm=tv&&ep&&k!=="tlou"&&k!=="panchayat"?ep:T[k].name;
      return `<div class="xcard2" data-k="${k}"><button type="button" class="th" data-pxopen="${k}" aria-label="${E(T[k].name)}"><span class="im" style="background-image:url(${T[k].art})"></span>${tag(k)}<span class="lbl">${f<.05?"WATCH":"RESUME"}</span><span class="pb"><i style="width:${Math.round(f*100)}%"></i></span></button><div class="ft"><b>${E(nm)}</b><button type="button" class="mo" data-xcw="${k}" aria-label="More options for ${E(T[k].name)}">${I(IC.more,2.4)}</button></div></div>`}).join("")}</div>
-   <div class="xlab">Polls</div>
-   <div class="xrail xpolls">${pollCards()}</div>
    <div class="xlab xlab2"><span>🔥 Start Watching</span><button type="button" class="all">See all ${I('<path d="m9 18 6-6-6-6"/>',2.4)}</button></div>
    <div class="xrail xpo2">${start.map(k=>`<button type="button" data-pxopen="${k}" aria-label="${E(T[k].name)}"><span style="background-image:url(${T[k].portrait})"></span>${tag(k)}</button>`).join("")}</div>
+   <div class="xlab xlab2"><span>Popular in India</span><button type="button" class="all">See all ${I('<path d="m9 18 6-6-6-6"/>',2.4)}</button></div>
+   <div class="xrail xpo2">${Object.keys(T).filter(k=>T[k].c!=="live"&&T[k].portrait&&!start.includes(k)).concat(start).slice(0,8).reverse().map(k=>`<button type="button" data-pxopen="${k}" aria-label="${E(T[k].name)}"><span style="background-image:url(${T[k].portrait})"></span>${tag(k)}</button>`).join("")}</div>
+   <div class="xlab">Polls</div>
+   <div class="xrail xpolls">${pollCards()}</div>
    <div class="xlab">Live and upcoming</div>
    <div class="xrail xli">${Object.keys(T).filter(k=>T[k].c==="live").map(k=>`<button type="button" data-pxopen="${k}" aria-label="${E(T[k].name)}"><span style="background-image:url(${T[k].art})"></span><i>LIVE</i></button>`).join("")}</div>
   </div>
