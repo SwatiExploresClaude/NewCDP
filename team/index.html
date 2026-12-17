@@ -10593,6 +10593,11 @@ setTimeout(go,0);
 #scaler #screen .room.rx .rv.pxmine .pxmineav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
 /* no rating sheet: setting removed */
 .srow:has([data-pxrso]){display:none!important}
+
+/* Reviews score: stars fill to the exact rating; info icon beside the stars */
+#scaler #screen .pxfav>.pxfst{align-items:center}
+#scaler #screen .pxfav>.pxfst i.pxsf,#scaler #screen .pxfav[style]>.pxfst>i.pxsf.pxsf.on{color:transparent!important;-webkit-text-fill-color:transparent;background:linear-gradient(90deg,#F5C33B var(--f),rgba(255,255,255,.22) var(--f));-webkit-background-clip:text;background-clip:text}
+#scaler #screen .pxfav>.pxfst .pxavi{margin-left:4px}
 </style>
 <script>
 (()=>{
@@ -10814,7 +10819,7 @@ const cnt=()=>{const t=T[S.id];const n=(t&&t.say&&t.say.n)||"";const m=n.match(/
  const sm=document.querySelector("#screen .pxs5 small");return sm?sm.textContent.trim():""};
 const run=()=>{document.querySelectorAll("#screen .pxfav").forEach(f=>{const sc=parseFloat((f.querySelector(".n b")||{}).textContent)||0;const k=S.id+"|"+sc;
  if(f.dataset.pxst===k&&f.querySelector(".pxfst"))return;f.dataset.pxst=k;f.querySelectorAll(".pxfst,.pxfrc").forEach(x=>x.remove());
- const full=Math.round(sc);const st=Array.from({length:5},(_,i)=>`<i class="${i<full?"on":""}">★</i>`).join("");
+ const st=Array.from({length:5},(_,i)=>{const f=Math.round(Math.max(0,Math.min(1,sc-i))*100);return `<i class="pxsf${f>0?" on":""}" style="--f:${f}%">★</i>`}).join("");
  const h=f.querySelector("h4");(h||f.querySelector(".n")).insertAdjacentHTML("afterend",`<div class="pxfst" aria-label="${sc} out of 5">${st}</div><small class="pxfrc">${cnt()}</small>`)})};
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
@@ -11066,11 +11071,11 @@ document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 const scale=()=>{const b=document.querySelector('[data-pxrsc][aria-pressed="true"]');return b?b.dataset.pxrsc:"hi"};
 const IC='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
 const run=()=>{const f=document.querySelector("#screen .pxfav");
- if(f){const c=f.querySelector(":scope>.pxfrc");if(c&&!c.querySelector(".pxavi"))c.insertAdjacentHTML("beforeend",`<button type="button" class="pxavi" aria-label="How this rating is calculated" aria-expanded="false">${IC}</button>`)}
+ if(f){f.querySelector(":scope>.pxfrc>.pxavi")?.remove();const c=f.querySelector(":scope>.pxfst");if(c&&!c.querySelector(".pxavi"))c.insertAdjacentHTML("beforeend",`<button type="button" class="pxavi" aria-label="How this rating is calculated" aria-expanded="false">${IC}</button>`)}
  const w=document.querySelector("#screen .pxwr .pxwst");if(w){const lo=scale()==="lo";const k=lo?"lo":"hi";let l=w.parentElement.querySelector(":scope>.pxwsl");
   if(scale()==="off"){l&&l.remove()}else if(!l||l.dataset.k!==k){l&&l.remove();w.insertAdjacentHTML("afterend",`<div class="pxwsl" data-k="${k}" aria-hidden="true"><span>${lo?"Good":"Bad"}</span><span>${lo?"Bad":"Good"}</span></div>`)}}};
 window.addEventListener("click",e=>{const b=e.target.closest("#screen .pxavi");if(b){e.stopImmediatePropagation();e.preventDefault();const f=b.closest(".pxfav");let t=f.querySelector(":scope>.pxavt");
-  if(t){t.remove();b.setAttribute("aria-expanded","false")}else{b.closest(".pxfrc").insertAdjacentHTML("afterend",`<div class="pxavt" role="note">This rating is the average of all ratings given by viewers on Xstream.</div>`);b.setAttribute("aria-expanded","true")}return}
+  if(t){t.remove();b.setAttribute("aria-expanded","false")}else{(b.closest(".pxfst")||b.closest(".pxfrc")).insertAdjacentHTML("afterend",`<div class="pxavt" role="note">This rating is the average of all ratings given by viewers on Xstream.</div>`);b.setAttribute("aria-expanded","true")}return}
  if(!e.target.closest("#screen .pxavt")){const t=document.querySelector("#screen .pxavt");if(t){t.remove();document.querySelector("#screen .pxavi")?.setAttribute("aria-expanded","false")}}
  if(e.target.closest("[data-pxrsc]"))setTimeout(run,60)},true);
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
