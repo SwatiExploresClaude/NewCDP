@@ -10893,6 +10893,12 @@ setTimeout(go,0);
 #scaler #screen .pxwr .pxwin:not(.open) .pxwta{min-height:0!important;height:20px!important;line-height:20px!important;overflow:hidden;white-space:nowrap}
 #scaler #screen .pxwr .pxwin:not(.open) .pxwft{display:none!important}
 #scaler #screen .pxwr .pxwin.open .pxwta{min-height:44px!important}
+
+/* overall-rating colour setting removed (thresholds always on) */
+.srow:has(#pxOc){display:none!important}
+#scaler #screen .pxfav .n b.pxtone,#scaler #screen .room.rx .pxs5 .lau b.pxtone{text-shadow:none!important}
+/* player end panel: no blur, just a dark fade under the content */
+#scaler #screen .pxfull>.pxend{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border-radius:0!important;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.55) 30%,rgba(0,0,0,.82) 100%)!important}
 </style>
 <script>
 (()=>{
@@ -11636,6 +11642,20 @@ document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 (()=>{
 window.addEventListener("focusin",e=>{if(e.target.classList&&e.target.classList.contains("pxwta"))e.target.closest(".pxwin")?.classList.add("open")},true);
 window.addEventListener("focusout",e=>{const ta=e.target;if(!(ta.classList&&ta.classList.contains("pxwta")))return;setTimeout(()=>{const w=ta.closest(".pxwr");if(!w||document.activeElement===ta)return;const on=w.querySelector(".pxwst button.on");if(!ta.value.trim()&&!on)ta.closest(".pxwin")?.classList.remove("open")},150)},true);
+})();
+</script>
+<script>
+/* ===== Demo low scores so the average-rating colours can be seen ===== */
+(()=>{
+const DEMO={rrr:1.8,stranger:3.4};
+const _rs=window.revScore;if(typeof _rs==="function"){window.revScore=function(t){for(const k in DEMO)if(T[k]===t)return DEMO[k];return _rs.apply(this,arguments)}}
+for(const k in DEMO){const t=T[k];if(t&&t.cards&&t.cards[0]){t.cards[0][2]=String(t.cards[0][2]).replace(/★\s*[\d.]+/,"★ "+DEMO[k])}}
+/* average rating text: red < 2, orange < 4, white from 4 */
+const tone=v=>v<2?"#ff5a4f":v<4?"#ff9f3f":"";
+const run=()=>{document.querySelectorAll("#screen .pxfav .n b, #screen .room.rx .pxs5 .lau b").forEach(b=>{const v=parseFloat(b.textContent)||0;const c=tone(v);b.style.color=c?c:"";b.classList.toggle("pxtone",!!c)})};
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 })();
 </script>
 </body></html>
