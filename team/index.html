@@ -2135,6 +2135,38 @@ img{display:block;max-width:100%}
 .fpv{background:rgba(10,14,16,.78)!important;color:#89CBC7!important;letter-spacing:.12em!important;font-size:9.5px!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 </style>
 
+<!-- CDP-AVATARS-UNIFY:START (17 Dec 2026) one avatar style everywhere: the Discuss comment avatar (blob with two eyes, one colour per name) -->
+<style>
+#screen .mine-u{position:relative;overflow:hidden!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:transparent!important;font-size:0!important}
+#screen .mine-u>:not(.mine-ub){visibility:hidden!important}
+#screen .mine-u>.mine-ub{position:absolute;inset:0;z-index:3;display:block;border-radius:50%}
+#screen .mine-u>.mine-ub svg{display:block;width:100%;height:100%}
+</style>
+<script>
+(()=>{
+const H=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
+const BLOB=[["#1593ea","#9be3ff","#2cbaf6"],["#e8397a","#ffc0d8","#ff5d98"],["#0fae78","#a8f3d6","#22d095"],["#7546e8","#d6c6ff","#9670ff"],["#f2780f","#ffd5a8","#ff9a3d"],["#0d9fb5","#aaf1f8","#20c2d6"],["#e2333f","#ffc1c6","#ff5662"],["#4466ee","#c6d3ff","#6b8cff"],["#d99500","#ffe7a3","#f5b81a"],["#bb3cc0","#f6c6f8","#dc63e0"]];
+let BLOBN=0;
+function blob(h){const [bg,glow,mid]=BLOB[h%BLOB.length];const id="ub"+(++BLOBN);const tilt=((h>>4)%3)-1;
+ return `<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true" style="display:block;border-radius:50%">
+ <defs><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg}"/><stop offset="1" stop-color="${bg}"/></linearGradient>
+ <radialGradient id="${id}g" gradientUnits="userSpaceOnUse" cx="50" cy="106" r="68"><stop offset="0" stop-color="${mid}"/><stop offset=".66" stop-color="${mid}"/><stop offset=".84" stop-color="${glow}"/><stop offset=".95" stop-color="#f4fcff"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
+ <radialGradient id="${id}e" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dff4ff"/></radialGradient>
+ <filter id="${id}f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter></defs>
+ <rect width="100" height="100" fill="url(#${id}b)"/>
+ <ellipse cx="50" cy="106" rx="68" ry="68" fill="url(#${id}g)" filter="url(#${id}f)"/>
+ <ellipse cx="${40+tilt}" cy="67" rx="8.5" ry="11" fill="url(#${id}e)" opacity=".9"/><ellipse cx="${62+tilt}" cy="63" rx="8.5" ry="11" fill="url(#${id}e)" opacity=".9"/></svg>`}
+/* same colours as Discuss: live chat uses the sender's name, composers use "me" like the Discuss composer */
+function put(a,h){if(a.dataset.uh===String(h)&&a.querySelector(":scope>.mine-ub"))return;a.dataset.uh=h;a.classList.add("mine-u");a.querySelector(":scope>.mine-ub")?.remove();a.insertAdjacentHTML("beforeend",`<span class="mine-ub" aria-hidden="true">${blob(h)}</span>`)}
+function go(){const sc=document.getElementById("screen");if(!sc)return;
+ sc.querySelectorAll(".ldm .ldi").forEach(a=>{const p=a.closest("p,li,div");const nm=((p&&p.querySelector("b"))||{}).textContent||a.textContent||"";put(a,H(nm.trim()))});
+ sc.querySelectorAll(".ldf .ldav,#rxc .rx-dock>.pxcav").forEach(a=>put(a,H("me")))}
+let q=0;const kick=()=>{if(q)return;q=setTimeout(()=>{q=0;go()},60)};
+const start=()=>{new MutationObserver(kick).observe(document.body,{childList:true,subtree:true});go()};
+document.getElementById("scaler")?start():document.addEventListener("DOMContentLoaded",start);window.addEventListener("load",go);
+})();
+</script>
+<!-- CDP-AVATARS-UNIFY:END -->
 <script src="devmode.js" defer></script>
 <div class="app">
   <aside class="rail" aria-label="Prototype controls">
