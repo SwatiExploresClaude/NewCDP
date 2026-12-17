@@ -10882,16 +10882,17 @@ setTimeout(go,0);
 /* 2. smaller Write a review box */
 #scaler #screen .pxwr{padding:12px 14px!important;border-radius:14px!important;margin-top:14px!important}
 #scaler #screen .pxwr .hd b{font-size:14.5px!important}
-#scaler #screen .pxwr .pxwst{margin:8px 0 2px!important;gap:4px!important}
-#scaler #screen .pxwr .pxwst button{width:38px!important;height:38px!important}
-#scaler #screen .pxwr .pxwst svg{width:30px!important;height:30px!important}
-#scaler #screen .pxwr .pxwsl{width:206px!important;margin-bottom:8px!important;font-size:10.5px!important}
-#scaler #screen .pxwr .pxwsl span{width:38px!important}
 #scaler #screen .pxwr .pxwin{padding:8px 10px 6px!important;border-radius:10px!important}
-#scaler #screen .pxwr .pxwta{min-height:34px!important;font-size:13px!important}
 #scaler #screen .pxwr .pxwpost{height:28px!important;padding:0 14px!important;font-size:12.5px!important}
 /* 3. overall rating coloured by score (variant) */
 #scaler #screen.pxocon .pxfav .n b[style*="--oc"],#scaler #screen.pxocon .room.rx .pxs5 .lau b[style*="--oc"]{color:var(--oc)!important;text-shadow:0 0 28px color-mix(in srgb,var(--oc) 35%,transparent)}
+
+/* Write a review: collapsed single-line field, opens on tap */
+#scaler #screen .pxwr .pxwin{transition:padding .2s}
+#scaler #screen .pxwr .pxwin:not(.open){padding:0 14px!important;height:44px;display:flex;align-items:center}
+#scaler #screen .pxwr .pxwin:not(.open) .pxwta{min-height:0!important;height:20px!important;line-height:20px!important;overflow:hidden;white-space:nowrap}
+#scaler #screen .pxwr .pxwin:not(.open) .pxwft{display:none!important}
+#scaler #screen .pxwr .pxwin.open .pxwta{min-height:44px!important}
 </style>
 <script>
 (()=>{
@@ -11177,7 +11178,7 @@ const ST={};const st=()=>ST[S.id]||(ST[S.id]={n:0,t:""});
 const scale=()=>{const b=document.querySelector('[data-pxrsc][aria-pressed="true"]');return b?b.dataset.pxrsc:"hi"};
 const tip=()=>scale()==="lo"?"Rate from 1 to 5: 1 = Good, 5 = Bad":"Rate from 1 to 5: 1 = Bad, 5 = Good";
 const paint=w=>{const s=st();w.querySelectorAll(".pxwst [data-pxwrs]").forEach(x=>x.classList.toggle("on",s.n>0&&+x.dataset.pxwrs<=s.n));
- const p=w.querySelector(".pxwpost");if(p)p.disabled=!s.n;const c=w.querySelector(".pxwcnt");if(c)c.textContent=s.t.length+"/300"};
+ const p=w.querySelector(".pxwpost");if(p)p.disabled=!s.n;const wi=w.querySelector(".pxwin"),ta=w.querySelector(".pxwta");if(wi)wi.classList.toggle("open",!!(s.n||s.t.trim())||document.activeElement===ta);const c=w.querySelector(".pxwcnt");if(c)c.textContent=s.t.length+"/300"};
 const enhance=()=>{document.querySelectorAll("#screen .pxwr").forEach(en);mine()};
 const en=w=>{
  const ib=w.querySelector(".pxwi");const sc=scale();
@@ -11628,6 +11629,13 @@ window.addEventListener("click",e=>{const b=e.target.closest("[data-pxoc]");if(!
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* Write a review: single-line field that opens on focus */
+(()=>{
+window.addEventListener("focusin",e=>{if(e.target.classList&&e.target.classList.contains("pxwta"))e.target.closest(".pxwin")?.classList.add("open")},true);
+window.addEventListener("focusout",e=>{const ta=e.target;if(!(ta.classList&&ta.classList.contains("pxwta")))return;setTimeout(()=>{const w=ta.closest(".pxwr");if(!w||document.activeElement===ta)return;const on=w.querySelector(".pxwst button.on");if(!ta.value.trim()&&!on)ta.closest(".pxwin")?.classList.remove("open")},150)},true);
 })();
 </script>
 </body></html>
