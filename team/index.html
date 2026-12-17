@@ -10660,6 +10660,8 @@ setTimeout(go,0);
 /* ===== player end state ===== */
 #scaler #screen .pxfull>.pxend{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;gap:14px;padding:22px 56px 18px 44px;background:#18191d;color:#fff;animation:pxendIn .35s ease}
 @keyframes pxendIn{from{opacity:0}to{opacity:1}}
+#scaler #screen .pxfull>.pxend.pxslide{animation:pxendUp .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes pxendUp{from{transform:translateY(100%)}to{transform:none}}
 #scaler #screen .pxend .e1{display:flex;align-items:flex-start;gap:14px}
 #scaler #screen .pxend .bk{flex:none;display:grid;place-items:center;width:30px;height:30px;margin-top:2px;padding:0;border:0;background:none;color:#fff}
 #scaler #screen .pxend .bk svg{width:22px;height:22px}
@@ -11265,12 +11267,15 @@ const html=()=>{const t=T[S.id];const v=vv();const others=Object.keys(T).filter(
    <button type="button" data-pxer="2" aria-pressed="${v===2}">${SV(UP,'<path d="M20 2v4"/><path d="M22 4h-4"/>')}<span>Superlike</span></button></div></div>
   <div class="e3"><b>More like this</b><div class="cards">${pick.map(k=>`<button type="button" class="cd" data-pxego="${k}"><span class="im" style="background-image:url(${T[k].art})"></span><small>${E(T[k].name)}</small></button>`).join("")}</div></div>
  </div>`};
+let SLIDE=false;
 const run=()=>{const f=document.querySelector("#screen .pxfull");const ex=f&&f.querySelector(":scope>.pxend");
- if(PS!=="end"||!f){ex&&ex.remove();return}if(!ex)f.insertAdjacentHTML("beforeend",html())};
+ if(PS!=="end"||!f){ex&&ex.remove();return}if(!ex){f.insertAdjacentHTML("beforeend",html());if(SLIDE){SLIDE=false;f.querySelector(":scope>.pxend").classList.add("pxslide")}}};
 const land=()=>{const b=document.querySelector('[data-pxor="land"]');if(b&&b.getAttribute("aria-pressed")!=="true")b.click()};
 const setPS=v=>{PS=v;document.querySelectorAll("[data-pxps2]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.pxps2===v))};
 window.addEventListener("click",e=>{
- const b=e.target.closest("[data-pxps2]");if(b){setPS(b.dataset.pxps2);if(PS==="end"){const t=T[S.id];if(t&&t.c==="live"){document.querySelector('#cases [data-c="movie"]')?.click()}land();setTimeout(run,600);setTimeout(run,1400)}else run();return}
+ const b=e.target.closest("[data-pxps2]");if(b){clearTimeout(window.__pxEndT);const want=b.dataset.pxps2;setPS(want);if(want==="end"){PS="play";run();const t=T[S.id];if(t&&t.c==="live"){document.querySelector('#cases [data-c="movie"]')?.click()}land();
+   /* let the title play for 5s, then slide the end screen up */
+   window.__pxEndT=setTimeout(()=>{if(document.querySelector('[data-pxps2="end"]')?.getAttribute("aria-pressed")!=="true")return;PS="end";SLIDE=true;run()},5600)}else run();return}
  const end=e.target.closest("#screen .pxend");if(!end)return;e.stopImmediatePropagation();e.preventDefault();
  if(e.target.closest("[data-pxagain]")){setPS("play");run();try{toast("Playing from the start")}catch(_){}return}
  if(e.target.closest("[data-pxendx]")){setPS("play");run();document.querySelector('[data-pxor="port"]')?.click();return}
