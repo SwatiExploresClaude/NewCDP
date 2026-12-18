@@ -11381,9 +11381,9 @@ document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 <script>
 /* ===== Option: tags row with 2 tags; rating placed elsewhere (trailer / under title / meta line) ===== */
 (()=>{
-let TS="two",RP="title";
+let TS="two",RP="trailer";
 const ins=()=>{if(document.querySelector('#pxRp'))return;const row=document.querySelector('.srow');if(!row)return;
- row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Rating placement<small>Where the star rating sits (the tags row shows 2 tags)</small></span><div class="seg sm" role="group" aria-label="Rating placement" id="pxRp"><button data-pxrp="trailer" aria-pressed="false">On trailer</button><button data-pxrp="title" aria-pressed="true">Under title</button></div></div>`)};
+ row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Rating placement<small>Where the star rating sits (the tags row shows 2 tags)</small></span><div class="seg sm" role="group" aria-label="Rating placement" id="pxRp"><button data-pxrp="trailer" aria-pressed="true">On trailer</button><button data-pxrp="title" aria-pressed="false">Under title</button></div></div>`)};
 ins();setTimeout(ins,500);addEventListener("load",ins);
 const chip=(v,c,cls,extra)=>`<span class="pxrat ${cls}" data-v="${v}" style="--rc:${c}" aria-label="Rated ${v} out of 5"><img src="assets/x3d/star.png" alt=""><b>${v}</b><small>/5</small>${extra||""}</span>`;
 const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;const t=T[S.id];const on=TS==="two"&&t&&t.c!=="live";sc.classList.toggle("pxts2",!!on);
