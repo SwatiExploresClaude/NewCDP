@@ -10984,6 +10984,19 @@ setTimeout(go,0);
 #scaler #screen #pg .pxrails:has(>.pxrl.pxhg:first-child){padding-top:0!important}
 #scaler #screen .room.rx .ac>.pxrepa,#scaler #screen .room.rx .nm>.pxrepi{color:#ff5a4f!important}
 #scaler #screen #ldock .ldm>p>.pxrepl{color:#ff5a4f!important}
+/* compact overall rating lives on the "What viewers say" heading */
+#scaler #screen .h2.pxovh{display:flex!important;align-items:center;justify-content:space-between;gap:10px}
+#scaler #screen.pxovc .h2>.pxfav{display:inline-flex!important;align-items:center;gap:6px;flex:none;margin:0!important;padding:0!important;min-height:0!important;background:none!important;box-shadow:none!important;font-weight:400}
+#scaler #screen.pxovc .h2>.pxfav .n{display:inline-flex!important;margin:0!important;gap:0!important}
+#scaler #screen.pxovc .h2>.pxfav .n b{font-size:18px!important;line-height:22px!important;font-weight:800}
+#scaler #screen.pxovc .h2>.pxfav .pxfst{display:inline-flex!important;align-items:center;gap:1px;margin:0!important}
+#scaler #screen.pxovc .h2>.pxfav .pxfst .pxsf{font-size:12px!important}
+#scaler #screen.pxovc .h2>.pxfav .pxavi{margin-left:3px!important}
+#scaler #screen.pxovc .h2>.pxfav h4,#scaler #screen.pxovc .h2>.pxfav>p,#scaler #screen.pxovc .h2>.pxfav .pxrsc,#scaler #screen.pxovc .h2>.pxfav>.pxfrc{display:none!important}
+#scaler #screen.pxovc .h2>.pxfav>.pxavt{position:absolute;right:0;top:calc(100% + 6px);z-index:5;width:220px;text-align:left;font-size:12px;line-height:1.4}
+#scaler #screen.pxovc .h2>.pxfav{position:relative}
+#scaler #screen #pg>.pxrnb.v3.warm .go{background:rgba(255,255,255,.12)!important;color:#fff!important}
+#scaler #screen.pxovc .h2>.pxfav>.pxavt{background:#2c2c31!important;color:rgba(255,255,255,.9)!important;padding:10px 12px!important;border-radius:10px!important;box-shadow:0 8px 24px rgba(0,0,0,.5)!important;font-weight:400!important;letter-spacing:0}
 </style>
 <script>
 (()=>{
@@ -11795,7 +11808,11 @@ let OV="large";
 const ins=()=>{if(document.querySelector('#pxOv'))return;const rp=document.querySelector('#pxRst')||document.querySelector('#pxRp');if(!rp)return;
  rp.closest(".srow").insertAdjacentHTML("afterend",`<div class="srow"><span>Overall rating in Reviews<small>Large centred score, or a compact one-line score</small></span><div class="seg sm" role="group" aria-label="Overall rating in Reviews" id="pxOv"><button data-pxov="large" aria-pressed="true">Large</button><button data-pxov="compact" aria-pressed="false">Compact</button></div></div>`)};
 ins();setTimeout(ins,900);addEventListener("load",ins);
-const apply=()=>{const sc=document.querySelector("#screen");sc&&sc.classList.toggle("pxovc",OV==="compact")};
+const place=()=>{document.querySelectorAll("#screen .pxfav").forEach(f=>{const body=f.closest(".body,#body");if(!body)return;
+  if(OV==="compact"){const h=[...body.querySelectorAll(":scope>.h2")].find(x=>/What viewers say/.test(x.textContent));if(h&&f.parentElement!==h){h.classList.add("pxovh");h.appendChild(f)}}
+  else if(f.parentElement.classList.contains("h2")){const h=f.parentElement;h.classList.remove("pxovh");const w=body.querySelector(":scope>.pxwr");body.insertBefore(f,w||body.firstChild)}})};
+const apply=()=>{const sc=document.querySelector("#screen");sc&&sc.classList.toggle("pxovc",OV==="compact");place()};
+new MutationObserver(()=>{if(OV==="compact")requestAnimationFrame(place)}).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxov]");if(!b)return;OV=b.dataset.pxov;document.querySelectorAll("[data-pxov]").forEach(x=>x.setAttribute("aria-pressed",x===b));apply();
  const t=T[S.id];if(t&&t.c==="live")document.querySelector('#cases [data-c="movie"]')?.click();setTimeout(()=>{const tb=[...document.querySelectorAll('#screen .tabs > *')].find(x=>/Reviews/.test(x.textContent));tb&&tb.click();setTimeout(()=>document.querySelector("#screen .pxfav")?.scrollIntoView({block:"center",behavior:"smooth"}),300)},200)},true);
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};apply();
