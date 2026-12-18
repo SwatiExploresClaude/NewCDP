@@ -10956,6 +10956,13 @@ setTimeout(go,0);
 #scaler #screen .room.rx .rx-c .ac [data-pxreply],#scaler #screen .room.rx .rx-r .ac [data-pxreply]{font-size:13px!important;font-weight:600!important}
 #scaler #screen .room.rx .ac>.pxrepa{display:inline-flex!important;align-items:center;justify-content:center;width:22px;height:22px;margin-left:-4px!important;padding:0!important;border:0;background:none;color:rgba(232,232,240,.42)}
 #scaler #screen .room.rx .ac>.pxrepa svg{width:16px!important;height:16px!important;stroke-width:1.8!important;fill:none!important}
+/* RATING compact */
+#scaler #screen.pxratc #pg>.pxrat.ti{margin:8px auto 0!important;padding:0!important;gap:4px!important;height:18px;line-height:18px;border-radius:0!important;background:none!important;box-shadow:none!important}
+#scaler #screen.pxratc #pg>.pxrat.ti .in{gap:4px!important;line-height:18px}
+#scaler #screen.pxratc #pg>.pxrat.ti img{width:13px!important;height:13px!important}
+#scaler #screen.pxratc #pg>.pxrat.ti b{font-size:14px!important;line-height:18px}
+#scaler #screen.pxratc #pg>.pxrat.ti small{font-size:11px!important;line-height:18px}
+#scaler #screen.pxratc #pg>.pfr{margin-top:12px!important}
 </style>
 <script>
 (()=>{
@@ -11740,6 +11747,19 @@ window.addEventListener("click",e=>{const a=e.target.closest("#screen .pxrvd .px
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== Option: rating style under the title: Tag (default) / Compact (no background, slim) ===== */
+(()=>{
+let RS="tag";
+const ins=()=>{if(document.querySelector('#pxRst'))return;const rp=document.querySelector('#pxRp');if(!rp)return;
+ rp.closest(".srow").insertAdjacentHTML("afterend",`<div class="srow"><span>Rating style<small>Under-title rating: tag with background, or a slim line with no background</small></span><div class="seg sm" role="group" aria-label="Rating style" id="pxRst"><button data-pxrst="tag" aria-pressed="true">Tag</button><button data-pxrst="compact" aria-pressed="false">Compact</button></div></div>`)};
+ins();setTimeout(ins,700);addEventListener("load",ins);
+const apply=()=>{const sc=document.querySelector("#screen");sc&&sc.classList.toggle("pxratc",RS==="compact")};
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxrst]");if(!b)return;RS=b.dataset.pxrst;document.querySelectorAll("[data-pxrst]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ const t=document.querySelector('[data-pxrp="title"]');if(t&&t.getAttribute("aria-pressed")!=="true")t.click();apply()},true);
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};apply();
 })();
 </script>
 </body></html>
