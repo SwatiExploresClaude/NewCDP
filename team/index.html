@@ -10963,6 +10963,27 @@ setTimeout(go,0);
 #scaler #screen.pxratc #pg>.pxrat.ti b{font-size:14px!important;line-height:18px}
 #scaler #screen.pxratc #pg>.pxrat.ti small{font-size:11px!important;line-height:18px}
 #scaler #screen.pxratc #pg>.pfr{margin-top:12px!important}
+/* ROUND: write box, compact rating, live X, renewal box, MLT gap, red report */
+#scaler #screen .pxwr .pxwin.open .pxwta{min-height:20px!important;height:20px;line-height:20px!important;overflow-y:auto}
+#scaler #screen .pxwr .pxwin.open{padding:12px 14px 10px!important}
+#scaler #screen .pxwr .pxwin.open .pxwft{margin-top:6px!important}
+#scaler #screen.pxovc .pxfav{display:grid!important;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:2px;align-items:center;text-align:left!important;padding:4px 0 6px!important;margin:6px 0 4px!important;min-height:0!important}
+#scaler #screen.pxovc .pxfav .n{grid-row:1/3;margin:0!important;gap:0!important}
+#scaler #screen.pxovc .pxfav .n img{display:none!important}
+#scaler #screen.pxovc .pxfav .n b{font-size:34px!important;line-height:38px!important}
+#scaler #screen.pxovc .pxfav h4{grid-column:2;margin:0!important;font-size:13px!important;line-height:18px;text-align:left;justify-content:flex-start}
+#scaler #screen.pxovc .pxfav .pxfst{grid-column:2;justify-content:flex-start!important;margin:0!important;font-size:14px!important}
+#scaler #screen.pxovc .pxfav .pxfst .pxsf{font-size:14px!important}
+#scaler #screen.pxovc .pxfav>p,#scaler #screen.pxovc .pxfav .pxrsc{display:none!important}
+#scaler #screen.pxovc .pxfav>.pxfrc{grid-column:2;margin:0!important;text-align:left}
+#scaler #screen #ldock [data-ldtg] .pxx{width:16px!important;height:16px!important;transform:none!important}
+#scaler #screen #pg>.pxrnb.v3,#scaler #screen #pg>.pxrnb.v3x{padding:14px 14px 14px 16px!important;border-radius:14px!important;background:rgba(255,255,255,.06)!important;margin:22px 18px 0!important}
+#scaler #screen #pg>.pxrnb.v3.warm{background:linear-gradient(100deg,rgba(255,170,60,.16),rgba(255,170,60,.06))!important}
+#scaler #screen #pg>.pxrnb.v3 .bar{margin-top:12px}
+#scaler #screen #pg .pxrails>.pxrl.pxhg:first-child{margin-top:4px!important}
+#scaler #screen #pg .pxrails:has(>.pxrl.pxhg:first-child){padding-top:0!important}
+#scaler #screen .room.rx .ac>.pxrepa,#scaler #screen .room.rx .nm>.pxrepi{color:#ff5a4f!important}
+#scaler #screen #ldock .ldm>p>.pxrepl{color:#ff5a4f!important}
 </style>
 <script>
 (()=>{
@@ -11760,6 +11781,30 @@ const apply=()=>{const sc=document.querySelector("#screen");sc&&sc.classList.tog
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxrst]");if(!b)return;RS=b.dataset.pxrst;document.querySelectorAll("[data-pxrst]").forEach(x=>x.setAttribute("aria-pressed",x===b));
  const t=document.querySelector('[data-pxrp="title"]');if(t&&t.getAttribute("aria-pressed")!=="true")t.click();apply()},true);
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};apply();
+})();
+</script>
+<script>
+/* ===== Round: write box auto-grow; compact overall rating option; live chat close icon ===== */
+(()=>{
+/* write a review: one line when open too, grows with the text */
+const fit=ta=>{if(!ta)return;ta.style.height="auto";ta.style.height=Math.min(ta.scrollHeight,140)+"px"};
+window.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("pxwta"))fit(e.target)});
+window.addEventListener("focusin",e=>{if(e.target.classList&&e.target.classList.contains("pxwta"))requestAnimationFrame(()=>fit(e.target))});
+/* overall rating size */
+let OV="large";
+const ins=()=>{if(document.querySelector('#pxOv'))return;const rp=document.querySelector('#pxRst')||document.querySelector('#pxRp');if(!rp)return;
+ rp.closest(".srow").insertAdjacentHTML("afterend",`<div class="srow"><span>Overall rating in Reviews<small>Large centred score, or a compact one-line score</small></span><div class="seg sm" role="group" aria-label="Overall rating in Reviews" id="pxOv"><button data-pxov="large" aria-pressed="true">Large</button><button data-pxov="compact" aria-pressed="false">Compact</button></div></div>`)};
+ins();setTimeout(ins,900);addEventListener("load",ins);
+const apply=()=>{const sc=document.querySelector("#screen");sc&&sc.classList.toggle("pxovc",OV==="compact")};
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxov]");if(!b)return;OV=b.dataset.pxov;document.querySelectorAll("[data-pxov]").forEach(x=>x.setAttribute("aria-pressed",x===b));apply();
+ const t=T[S.id];if(t&&t.c==="live")document.querySelector('#cases [data-c="movie"]')?.click();setTimeout(()=>{const tb=[...document.querySelectorAll('#screen .tabs > *')].find(x=>/Reviews/.test(x.textContent));tb&&tb.click();setTimeout(()=>document.querySelector("#screen .pxfav")?.scrollIntoView({block:"center",behavior:"smooth"}),300)},200)},true);
+const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};apply();
+/* live chat: close (X) instead of the down arrow */
+const X='<svg class="pxx" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+const run=()=>{document.querySelectorAll("#screen .pxwta").forEach(ta=>{if(ta.rows!==1)ta.rows=1;if(ta.closest(".pxwin.open"))fit(ta);else ta.style.height=""});document.querySelectorAll("#screen #ldock [data-ldtg]").forEach(b=>{if(!b.querySelector(".pxx")){b.innerHTML=X;b.setAttribute("aria-label","Close live chat")}})};
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 })();
 </script>
 </body></html>
