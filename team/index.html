@@ -11135,6 +11135,30 @@ setTimeout(go,0);
 #scaler #screen.pxetl .pxex>b.run .mq .d{display:inline}
 @keyframes pxmq{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--mw)))}}
 @media (prefers-reduced-motion:reduce){#scaler #screen.pxetl .pxex>b.run .mq{animation:none}#scaler #screen.pxetl .pxex>b.run{text-overflow:ellipsis!important}#scaler #screen.pxetl .pxex>b.run .mq .d{display:none}}
+/* XSTREAM SCORE badge (shared) */
+#scaler #screen .pxxb{display:inline-flex;align-items:center;gap:4px;flex:none;height:18px;padding:0 8px;border-radius:9px;background:linear-gradient(180deg,#ffd862,#eab01f);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);color:#2a1a00;white-space:nowrap;line-height:1}
+#scaler #screen .pxxb i{font-style:italic;font-weight:900;font-size:9.5px;letter-spacing:.04em}
+#scaler #screen .pxxb u{text-decoration:none;font-weight:800;font-size:8px;letter-spacing:.12em}
+/* where a badge is already drawn another way, hide this one */
+#scaler #screen.pxovi .pxwr>.hd>.pxfav>.pxxb,#scaler #screen.pxovm .pxfav>.pxxb{display:none!important}
+/* under-title tag: badge then score */
+#scaler #screen #pg>.pxrat.ti>.pxxb{margin-right:2px}
+#scaler #screen.pxratc #pg>.pxrat.ti>.pxxb{height:16px;padding:0 6px}
+/* Large: badge centred above the score */
+#scaler #screen:not(.pxovi):not(.pxovs):not(.pxovc):not(.pxovm) .pxfav>.pxxb{display:flex;width:max-content;margin:0 auto 8px}
+/* Side by side: small badge above the number */
+#scaler #screen.pxovs .pxfav>.pxxb{height:16px;padding:0 6px;margin-bottom:2px}
+#scaler #screen.pxovs .pxfav>.pxxb i{font-size:8.5px}#scaler #screen.pxovs .pxfav>.pxxb u{font-size:7px}
+/* Compact (on What viewers say): badge first in the row */
+#scaler #screen.pxovc .h2>.pxfav>.pxxb{order:-1;height:16px;padding:0 6px}
+#scaler #screen.pxovc .h2>.pxfav>.pxxb i{font-size:8.5px}#scaler #screen.pxovc .h2>.pxfav>.pxxb u{font-size:7px}
+/* first section under the tabs sits as close as More like this */
+#scaler #screen #pg .pxrails>.pxrl:first-child{margin-top:4px!important}
+#scaler #screen #pg .pxrails:has(>.pxrl:first-child){padding-top:0!important}
+#scaler #screen .h2.pxovh{white-space:nowrap}
+#scaler #screen.pxovc .h2>.pxfav{gap:4px!important}
+#scaler #screen.pxovc .h2>.pxfav .n b{font-size:16px!important}
+#scaler #screen.pxovc .h2>.pxfav .pxfst .pxsf{font-size:10.5px!important}
 </style>
 <script>
 (()=>{
@@ -12049,6 +12073,16 @@ window.addEventListener("click",e=>{const b=e.target.closest("[data-pxet]");if(!
  setTimeout(()=>{const h=[...document.querySelectorAll("#screen .pxrh")].find(x=>/Extras/.test(x.textContent));h&&h.scrollIntoView({block:"center",behavior:"smooth"})},150)},true);
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run();poke()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== XSTREAM SCORE badge wherever the overall rating shows ===== */
+(()=>{
+const B='<span class="pxxb" aria-hidden="true"><i>XSTREAM</i><u>SCORE</u></span>';
+const run=()=>{document.querySelectorAll("#screen #pg>.pxrat.ti, #screen .pxfav").forEach(el=>{if(el.querySelector(":scope>.pxxb"))return;el.insertAdjacentHTML("afterbegin",B)})};
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 })();
 </script>
