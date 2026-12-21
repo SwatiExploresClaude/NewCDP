@@ -2141,6 +2141,14 @@ img{display:block;max-width:100%}
 #screen .mine-u>:not(.mine-ub){visibility:hidden!important}
 #screen .mine-u>.mine-ub{position:absolute;inset:0;z-index:3;display:block;border-radius:50%}
 #screen .mine-u>.mine-ub svg{display:block;width:100%;height:100%}
+/* profile sheet: the same dark bottom sheet as Report, and the Discuss blob avatars */
+#scaler #screen #sheet.pxav1{background:rgba(0,0,0,.55)!important}
+#scaler #screen #sheet.pxav1 .card{border-radius:22px 22px 0 0!important;padding:10px 20px 26px!important;background:#1c1d21!important;border:0!important;box-shadow:0 -10px 30px rgba(0,0,0,.45)!important}
+#scaler #screen #sheet.pxav1 .grab{width:36px!important;height:4px!important;margin:0 auto 14px!important;border-radius:2px!important;background:rgba(255,255,255,.25)!important}
+#scaler #screen #sheet.pxav1 .nsok{height:48px!important;margin-top:18px!important;border-radius:6px!important;background:var(--ctag)!important;color:#141416!important;font-size:15px!important;font-weight:700!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(0,0,0,.25)!important}
+#scaler #screen #sheet.pxav1 .nsok:disabled{background:rgba(255,255,255,.12)!important;color:rgba(255,255,255,.4)!important;box-shadow:none!important}
+#scaler #screen #sheet.pxav1 .nsno{height:44px!important;margin-top:6px!important;color:rgba(255,255,255,.7)!important;font-size:14px!important;font-weight:600!important}
+#scaler #screen #sheet.pxav1 .avbig>svg,#scaler #screen #sheet.pxav1 .av1row>[data-avp]>svg{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:50%}
 </style>
 <script>
 (()=>{
@@ -2160,7 +2168,14 @@ function blob(h){const [bg,glow,mid]=BLOB[h%BLOB.length];const id="ub"+(++BLOBN)
 function put(a,h){if(a.dataset.uh===String(h)&&a.querySelector(":scope>.mine-ub"))return;a.dataset.uh=h;a.classList.add("mine-u");a.querySelector(":scope>.mine-ub")?.remove();a.insertAdjacentHTML("beforeend",`<span class="mine-ub" aria-hidden="true">${blob(h)}</span>`)}
 function go(){const sc=document.getElementById("screen");if(!sc)return;
  sc.querySelectorAll(".ldm .ldi").forEach(a=>{const p=a.closest("p,li,div");const nm=((p&&p.querySelector("b"))||{}).textContent||a.textContent||"";put(a,H(nm.trim()))});
- sc.querySelectorAll(".ldf .ldav,#rxc .rx-dock>.pxcav").forEach(a=>put(a,H("me")))}
+ const mi=myIdx();sc.querySelectorAll(".ldf .ldav,#rxc .rx-dock>.pxcav").forEach(a=>put(a,mi==null?H("me"):mi));sheetAv();myComments(mi)}
+/* profile sheet and your own comments: the blob you picked (palette index = avatar number) */
+function myIdx(){try{return (U&&U.name&&Number.isInteger(U.av))?U.av:null}catch(e){return null}}
+function sheetAv(){const sh=document.querySelector("#screen #sheet.pxav1");if(!sh)return;
+ sh.querySelectorAll(".av1row>[data-avp]").forEach(b=>{const i=+b.dataset.avp;if(b.dataset.bv===String(i)&&b.querySelector(":scope>svg"))return;b.dataset.bv=i;b.querySelectorAll(":scope>img,:scope>svg").forEach(x=>x.remove());b.insertAdjacentHTML("beforeend",blob(i))});
+ const big=sh.querySelector("#avBig");if(!big||sh.querySelector(".av1up.on"))return;const c=sh.querySelector('[data-avp][aria-checked="true"]');const i=c?+c.dataset.avp:0;
+ if(big.dataset.bv===String(i)&&big.querySelector(":scope>svg"))return;big.dataset.bv=i;big.innerHTML=blob(i)}
+function myComments(i){if(i==null)return;document.querySelectorAll("#screen .room .rx-c").forEach(c=>{if(!c.querySelector(".nm .tag"))return;const a=c.querySelector(".lav");if(!a||(a.dataset.mav===String(i)&&a.querySelector("svg")))return;a.dataset.mav=i;a.style.setProperty("background","transparent","important");a.innerHTML=blob(i)})}
 let q=0;const kick=()=>{if(q)return;q=setTimeout(()=>{q=0;go()},60)};
 const start=()=>{new MutationObserver(kick).observe(document.body,{childList:true,subtree:true});go()};
 document.getElementById("scaler")?start():document.addEventListener("DOMContentLoaded",start);window.addEventListener("load",go);
@@ -11004,6 +11019,7 @@ setTimeout(go,0);
 #scaler #screen #pg>button.play[data-pxrnl="x"] svg,#scaler #screen #pg>button.play[data-pxrnl="x"] svg *{fill:none!important;stroke:currentColor!important}
 #scaler #screen #pg>button.play[data-pxrnl="x"] svg{width:18px!important;height:18px!important}
 #scaler #screen #pg>.media>.pxexpc{display:none!important}
+#scaler #screen #pg>.media>.pxrat.tr .pxxs{margin-left:3px;padding-left:7px;border-left:1px solid rgba(255,255,255,.22);font-size:11.5px;font-weight:600;line-height:14px;color:rgba(255,255,255,.78);white-space:nowrap}
 </style>
 <script>
 (()=>{
@@ -11396,7 +11412,7 @@ const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;const t=
  const c=window.__pxRC?window.__pxRC(v):"#3dbb6e";
  const cnt=((t.say&&t.say.n)||"").match(/([\d.,]+\s*[KLCr]*)\s*ratings/i);const cn=cnt?cnt[1].replace(/\s+/g,"")+" ratings":"";
  let html,host,where;
- if(want==="trailer"){host=pg.querySelector(":scope>.media");where="beforeend";html=chip(v,c,"tr")}
+ if(want==="trailer"){host=pg.querySelector(":scope>.media");where="beforeend";html=chip(v,c,"tr",'<span class="pxxs">Xstream score</span>').replace('aria-label="Rated','aria-label="Xstream score: rated')}
  else if(want==="title"){host=pg.querySelector(":scope>.logo")||pg.querySelector(":scope>.pfr");where="afterend";html=`<div class="pxrat ti" data-v="${v}" style="--rc:${c}"><span class="in"><img src="assets/x3d/star.png" alt=""><b>${v}</b><small>/5</small></span>${cn?`<em>${cn}</em>`:""}</div>`}
  else{host=pg.querySelector(".pxmeta");where="afterbegin";html=chip(v,c,"me")}
  if(!host)return;host.insertAdjacentHTML(where,html);const n=pg.querySelector(".pxrat");if(n)n.dataset.k=k};
