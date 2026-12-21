@@ -11052,6 +11052,19 @@ setTimeout(go,0);
 #scaler #screen.pxovs .pxwr .pxwin{margin-top:8px!important}
 #scaler #screen.pxovs .pxwr .pxwsl{width:100%!important;margin:0 0 2px!important;font-size:11px!important}
 #scaler #screen.pxovs .pxwr .pxwsl span{width:36px!important}
+/* IN REVIEW BOX: average sits in the Write a review header */
+#scaler #screen.pxovi .pxwr>.hd{display:flex!important;align-items:center;justify-content:space-between;gap:10px}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav{position:relative;display:inline-flex!important;align-items:center;gap:5px;flex:none;margin:0!important;padding:0!important;min-height:0!important;background:none!important;box-shadow:none!important;text-align:left}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav::before{content:"Avg";font-size:11px;font-weight:600;color:rgba(255,255,255,.5);margin-right:1px}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav .n{display:inline-flex!important;margin:0!important;gap:0!important}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav .n img{display:none!important}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav .n b{font-size:17px!important;line-height:20px!important;font-weight:800;color:#fff!important}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav .pxfst{display:inline-flex!important;align-items:center;gap:1px;margin:0!important}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav .pxfst .pxsf{font-size:11.5px!important}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav .pxavi{margin-left:3px!important}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav h4,#scaler #screen.pxovi .pxwr>.hd>.pxfav>p,#scaler #screen.pxovi .pxwr>.hd>.pxfav .pxrsc,#scaler #screen.pxovi .pxwr>.hd>.pxfav>.pxfrc{display:none!important}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav>.pxavt{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:6;width:220px;text-align:left;font-size:12px;line-height:1.4;font-weight:400;background:#2c2c31!important;color:rgba(255,255,255,.9)!important;padding:10px 12px!important;border-radius:10px!important;box-shadow:0 8px 24px rgba(0,0,0,.5)!important}
+#scaler #screen.pxovi #body>.pxwr,#scaler #screen.pxovi .pxrvd>.pxwr{margin-top:14px!important}
 </style>
 <script>
 (()=>{
@@ -11859,15 +11872,16 @@ const fit=ta=>{if(!ta)return;ta.style.height="auto";ta.style.height=Math.min(ta.
 window.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("pxwta"))fit(e.target)});
 window.addEventListener("focusin",e=>{if(e.target.classList&&e.target.classList.contains("pxwta"))requestAnimationFrame(()=>fit(e.target))});
 /* overall rating size */
-let OV="side";
+let OV="inbox";
 const ins=()=>{if(document.querySelector('#pxOv'))return;const rp=document.querySelector('#pxRst')||document.querySelector('#pxRp');if(!rp)return;
- rp.closest(".srow").insertAdjacentHTML("afterend",`<div class="srow"><span>Overall rating in Reviews<small>Large centred score, or a compact one-line score</small></span><div class="seg sm" role="group" aria-label="Overall rating in Reviews" id="pxOv"><button data-pxov="side" aria-pressed="true">Side by side</button><button data-pxov="large" aria-pressed="false">Large</button><button data-pxov="compact" aria-pressed="false">Compact</button></div></div>`)};
+ rp.closest(".srow").insertAdjacentHTML("afterend",`<div class="srow"><span>Overall rating in Reviews<small>Large centred score, or a compact one-line score</small></span><div class="seg sm" role="group" aria-label="Overall rating in Reviews" id="pxOv"><button data-pxov="inbox" aria-pressed="true">In review box</button><button data-pxov="side" aria-pressed="false">Side by side</button><button data-pxov="large" aria-pressed="false">Large</button><button data-pxov="compact" aria-pressed="false">Compact</button></div></div>`)};
 ins();setTimeout(ins,900);addEventListener("load",ins);
 const place=()=>{document.querySelectorAll("#screen .pxfav").forEach(f=>{const body=f.closest(".body,#body");if(!body)return;
-  if(OV==="compact"){const h=[...body.querySelectorAll(":scope>.h2")].find(x=>/What viewers say/.test(x.textContent));if(h&&f.parentElement!==h){h.classList.add("pxovh");h.appendChild(f)}}
-  else if(f.parentElement.classList.contains("h2")){const h=f.parentElement;h.classList.remove("pxovh");const w=body.querySelector(":scope>.pxwr");body.insertBefore(f,w||body.firstChild)}})};
-const apply=()=>{const sc=document.querySelector("#screen");if(sc){sc.classList.toggle("pxovc",OV==="compact");sc.classList.toggle("pxovs",OV==="side")}place()};
-new MutationObserver(()=>{if(OV==="compact")requestAnimationFrame(place)}).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});
+  let h=null;if(OV==="compact")h=[...body.querySelectorAll(":scope>.h2")].find(x=>/What viewers say/.test(x.textContent));else if(OV==="inbox")h=body.querySelector(":scope>.pxwr>.hd");
+  if(h){if(f.parentElement!==h){if(OV==="compact")h.classList.add("pxovh");h.appendChild(f)}return}
+  if(f.parentElement!==body){f.parentElement.classList.remove("pxovh");const w=body.querySelector(":scope>.pxwr");body.insertBefore(f,w||body.firstChild)}})};
+const apply=()=>{const sc=document.querySelector("#screen");if(sc){sc.classList.toggle("pxovc",OV==="compact");sc.classList.toggle("pxovs",OV==="side");sc.classList.toggle("pxovi",OV==="inbox")}place()};
+new MutationObserver(()=>{if(OV!=="side"&&OV!=="large")requestAnimationFrame(place);else if(document.querySelector("#screen .pxwr .pxfav, #screen .h2>.pxfav"))requestAnimationFrame(place)}).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxov]");if(!b)return;OV=b.dataset.pxov;document.querySelectorAll("[data-pxov]").forEach(x=>x.setAttribute("aria-pressed",x===b));apply();
  const t=T[S.id];if(t&&t.c==="live")document.querySelector('#cases [data-c="movie"]')?.click();setTimeout(()=>{const tb=[...document.querySelectorAll('#screen .tabs > *')].find(x=>/Reviews/.test(x.textContent));tb&&tb.click();setTimeout(()=>document.querySelector("#screen .pxfav")?.scrollIntoView({block:"center",behavior:"smooth"}),300)},200)},true);
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};apply();
