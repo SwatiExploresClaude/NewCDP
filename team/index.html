@@ -11022,6 +11022,36 @@ setTimeout(go,0);
 #scaler #screen #pg>.media>.pxrat.tr .pxxs{order:-1;display:inline-flex;align-items:stretch;height:18px;margin-right:4px;border-radius:4px;overflow:hidden;white-space:nowrap;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
 #scaler #screen #pg>.media>.pxrat.tr .pxxs i{display:flex;align-items:center;padding:0 5px;background:linear-gradient(135deg,#ff3b3b,#d0101f);color:#fff;font-style:normal;font-size:9.5px;font-weight:900;letter-spacing:.07em;line-height:1}
 #scaler #screen #pg>.media>.pxrat.tr .pxxs u{display:flex;align-items:center;padding:0 5px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.88);text-decoration:none;font-size:8.5px;font-weight:800;letter-spacing:.14em;line-height:1}
+/* REVIEW STARS: colour by score / 3D star; number always white */
+#scaler #screen .pxfav .n b,#scaler #screen .pxfav .n b.pxtone{color:#fff!important}
+#scaler #screen .pxfav>.pxfst i.pxsf,#scaler #screen .pxfav[style]>.pxfst>i.pxsf.pxsf.on{background:linear-gradient(90deg,var(--sc,#F5C33B) var(--f),rgba(255,255,255,.22) var(--f))!important;-webkit-background-clip:text!important;background-clip:text!important}
+#scaler #screen.pxst3 .pxfav .pxfst i.pxsf{position:relative;display:inline-block;width:1em;height:1em;background:none!important;color:transparent!important;-webkit-text-fill-color:transparent!important;overflow:hidden;vertical-align:-.12em;margin-right:1px}
+#scaler #screen.pxst3 .pxfav .pxfst i.pxsf::before,#scaler #screen.pxst3 .pxfav .pxfst i.pxsf::after{content:"";position:absolute;left:0;top:0;height:100%;background:url(assets/x3d/star.png) left center/1em 1em no-repeat}
+#scaler #screen.pxst3 .pxfav .pxfst i.pxsf::before{width:100%;opacity:.22;filter:grayscale(1)}
+#scaler #screen.pxst3 .pxfav .pxfst i.pxsf::after{width:var(--f)}
+/* SIDE BY SIDE: small score left, write a review right */
+#scaler #screen.pxovs #body:has(>.pxfav),#scaler #screen.pxovs .pxrvd:has(>.pxfav){display:grid!important;grid-template-columns:88px minmax(0,1fr);column-gap:12px}
+#scaler #screen.pxovs #body:has(>.pxfav)>*,#scaler #screen.pxovs .pxrvd:has(>.pxfav)>*{grid-column:1/-1}
+#scaler #screen.pxovs #body>.pxfav,#scaler #screen.pxovs .pxrvd>.pxfav{grid-column:1;grid-row:1;align-self:center;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:14px 0 0!important;padding:0!important;min-height:0!important;text-align:center}
+#scaler #screen.pxovs #body>.pxwr,#scaler #screen.pxovs .pxrvd>.pxwr{grid-column:2;grid-row:1;margin:14px 0 0!important}
+#scaler #screen.pxovs .pxfav .n{margin:0!important;gap:0!important}
+#scaler #screen.pxovs .pxfav .n img{width:16px!important;height:auto!important}
+#scaler #screen.pxovs .pxfav .n b{font-size:34px!important;line-height:38px!important;margin:0 2px}
+#scaler #screen.pxovs .pxfav h4,#scaler #screen.pxovs .pxfav>p,#scaler #screen.pxovs .pxfav .pxrsc{display:none!important}
+#scaler #screen.pxovs .pxfav .pxfst{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:1px;margin:0!important;max-width:88px}
+#scaler #screen.pxovs .pxfav .pxfst .pxsf{font-size:12px!important}
+#scaler #screen.pxovs .pxfav .pxfst .pxavi{flex-basis:100%;display:flex;justify-content:center;margin:4px 0 0!important}
+#scaler #screen.pxovs .pxfav>.pxfrc{margin:0!important;font-size:11px!important}
+#scaler #screen.pxovs .pxfav>.pxavt{position:absolute;z-index:6;width:220px;left:0;margin-top:8px;background:#2c2c31!important;padding:10px 12px!important;border-radius:10px!important;box-shadow:0 8px 24px rgba(0,0,0,.5)!important;text-align:left}
+#scaler #screen.pxovs .pxfav{position:relative}
+#scaler #screen.pxovs .pxwr{padding:12px 12px 12px!important}
+#scaler #screen.pxovs .pxwr .hd b{font-size:14px!important}
+#scaler #screen.pxovs .pxwr .pxwst{gap:4px!important;justify-content:space-between!important;margin:8px 0 2px!important}
+#scaler #screen.pxovs .pxwr .pxwst button{width:36px!important;height:36px!important}
+#scaler #screen.pxovs .pxwr .pxwst svg{width:30px!important;height:30px!important}
+#scaler #screen.pxovs .pxwr .pxwin{margin-top:8px!important}
+#scaler #screen.pxovs .pxwr .pxwsl{width:100%!important;margin:0 0 2px!important;font-size:11px!important}
+#scaler #screen.pxovs .pxwr .pxwsl span{width:36px!important}
 </style>
 <script>
 (()=>{
@@ -11770,7 +11800,7 @@ const DEMO={rrr:1.8,wuthering:2.6,stranger:3.2,barbie:3.8};
 const _rs=window.revScore;if(typeof _rs==="function"){window.revScore=function(t){for(const k in DEMO)if(T[k]===t)return DEMO[k];return _rs.apply(this,arguments)}}
 for(const k in DEMO){const t=T[k];if(t&&t.cards&&t.cards[0]){t.cards[0][2]=String(t.cards[0][2]).replace(/★\s*[\d.]+/,"★ "+DEMO[k])}}
 /* average rating text: red < 2, orange < 4, white from 4 */
-const tone=v=>v<2?"#ff5a4f":v<4?"#ff9f3f":"";
+const tone=v=>"";
 const run=()=>{document.querySelectorAll("#screen .pxfav .n b, #screen .room.rx .pxs5 .lau b").forEach(b=>{const v=parseFloat(b.textContent)||0;const c=tone(v);b.style.color=c?c:"";b.classList.toggle("pxtone",!!c)})};
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
@@ -11829,14 +11859,14 @@ const fit=ta=>{if(!ta)return;ta.style.height="auto";ta.style.height=Math.min(ta.
 window.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("pxwta"))fit(e.target)});
 window.addEventListener("focusin",e=>{if(e.target.classList&&e.target.classList.contains("pxwta"))requestAnimationFrame(()=>fit(e.target))});
 /* overall rating size */
-let OV="large";
+let OV="side";
 const ins=()=>{if(document.querySelector('#pxOv'))return;const rp=document.querySelector('#pxRst')||document.querySelector('#pxRp');if(!rp)return;
- rp.closest(".srow").insertAdjacentHTML("afterend",`<div class="srow"><span>Overall rating in Reviews<small>Large centred score, or a compact one-line score</small></span><div class="seg sm" role="group" aria-label="Overall rating in Reviews" id="pxOv"><button data-pxov="large" aria-pressed="true">Large</button><button data-pxov="compact" aria-pressed="false">Compact</button></div></div>`)};
+ rp.closest(".srow").insertAdjacentHTML("afterend",`<div class="srow"><span>Overall rating in Reviews<small>Large centred score, or a compact one-line score</small></span><div class="seg sm" role="group" aria-label="Overall rating in Reviews" id="pxOv"><button data-pxov="side" aria-pressed="true">Side by side</button><button data-pxov="large" aria-pressed="false">Large</button><button data-pxov="compact" aria-pressed="false">Compact</button></div></div>`)};
 ins();setTimeout(ins,900);addEventListener("load",ins);
 const place=()=>{document.querySelectorAll("#screen .pxfav").forEach(f=>{const body=f.closest(".body,#body");if(!body)return;
   if(OV==="compact"){const h=[...body.querySelectorAll(":scope>.h2")].find(x=>/What viewers say/.test(x.textContent));if(h&&f.parentElement!==h){h.classList.add("pxovh");h.appendChild(f)}}
   else if(f.parentElement.classList.contains("h2")){const h=f.parentElement;h.classList.remove("pxovh");const w=body.querySelector(":scope>.pxwr");body.insertBefore(f,w||body.firstChild)}})};
-const apply=()=>{const sc=document.querySelector("#screen");sc&&sc.classList.toggle("pxovc",OV==="compact");place()};
+const apply=()=>{const sc=document.querySelector("#screen");if(sc){sc.classList.toggle("pxovc",OV==="compact");sc.classList.toggle("pxovs",OV==="side")}place()};
 new MutationObserver(()=>{if(OV==="compact")requestAnimationFrame(place)}).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxov]");if(!b)return;OV=b.dataset.pxov;document.querySelectorAll("[data-pxov]").forEach(x=>x.setAttribute("aria-pressed",x===b));apply();
  const t=T[S.id];if(t&&t.c==="live")document.querySelector('#cases [data-c="movie"]')?.click();setTimeout(()=>{const tb=[...document.querySelectorAll('#screen .tabs > *')].find(x=>/Reviews/.test(x.textContent));tb&&tb.click();setTimeout(()=>document.querySelector("#screen .pxfav")?.scrollIntoView({block:"center",behavior:"smooth"}),300)},200)},true);
@@ -11844,6 +11874,23 @@ const _render=window.render;window.render=function(){const r=_render.apply(this,
 /* live chat: close (X) instead of the down arrow */
 const X='<svg class="pxx" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
 const run=()=>{document.querySelectorAll("#screen .pxwta").forEach(ta=>{if(ta.rows!==1)ta.rows=1;if(ta.closest(".pxwin.open"))fit(ta);else ta.style.height=""});document.querySelectorAll("#screen #ldock [data-ldtg]").forEach(b=>{if(!b.querySelector(".pxx")){b.innerHTML=X;b.setAttribute("aria-label","Close live chat")}})};
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== Review stars: coloured by score (default) or the 3D Xstream star ===== */
+(()=>{
+let RS2="score";
+const ins=()=>{if(document.querySelector('#pxRs2'))return;const rp=document.querySelector('#pxOv');if(!rp)return;
+ rp.closest(".srow").insertAdjacentHTML("afterend",`<div class="srow"><span>Review stars<small>Stars under the overall rating: coloured by score, or the Xstream score star</small></span><div class="seg sm" role="group" aria-label="Review stars" id="pxRs2"><button data-pxrs2="score" aria-pressed="true">By score</button><button data-pxrs2="x3d" aria-pressed="false">Xstream star</button></div></div>`)};
+ins();setTimeout(ins,1100);addEventListener("load",ins);
+const col=v=>v<3?"#ff4d42":v<4.5?"#ff9b2f":"#f5c33b";
+const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;sc.classList.toggle("pxst3",RS2==="x3d");
+ sc.querySelectorAll(".pxfav").forEach(f=>{const v=parseFloat((f.querySelector(".n b")||{}).textContent)||0;if(v)f.style.setProperty("--sc",RS2==="score"?col(v):"#f5c33b")})};
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxrs2]");if(!b)return;RS2=b.dataset.pxrs2;document.querySelectorAll("[data-pxrs2]").forEach(x=>x.setAttribute("aria-pressed",x===b));run();
+ const t=T[S.id];if(t&&t.c==="live")document.querySelector('#cases [data-c="movie"]')?.click();setTimeout(()=>{const tb=[...document.querySelectorAll('#screen .tabs > *')].find(x=>/Reviews/.test(x.textContent));tb&&tb.click();setTimeout(()=>document.querySelector("#screen .pxfav")?.scrollIntoView({block:"center",behavior:"smooth"}),300)},200)},true);
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
