@@ -11055,7 +11055,9 @@ setTimeout(go,0);
 /* IN REVIEW BOX: average sits in the Write a review header */
 #scaler #screen.pxovi .pxwr>.hd{display:flex!important;align-items:center;justify-content:space-between;gap:10px}
 #scaler #screen.pxovi .pxwr>.hd>.pxfav{position:relative;display:inline-flex!important;align-items:center;gap:5px;flex:none;margin:0!important;padding:0!important;min-height:0!important;background:none!important;box-shadow:none!important;text-align:left}
-#scaler #screen.pxovi .pxwr>.hd>.pxfav::before{content:"Avg";font-size:11px;font-weight:600;color:rgba(255,255,255,.5);margin-right:1px}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav::before,#scaler #screen.pxovi .pxwr>.hd>.pxfav::after{display:flex;align-items:center;height:16px;padding:0 4px;font-size:8.5px;font-weight:900;line-height:1;letter-spacing:.07em}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav::before{content:"XSTREAM";order:-2;border-radius:3px 0 0 3px;background:linear-gradient(135deg,#ff3b3b,#d0101f);color:#fff}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav::after{content:"SCORE";order:-1;margin:0 3px 0 -5px;border-radius:0 3px 3px 0;background:rgba(255,255,255,.12);color:rgba(255,255,255,.88);font-size:7.5px;font-weight:800;letter-spacing:.14em}
 #scaler #screen.pxovi .pxwr>.hd>.pxfav .n{display:inline-flex!important;margin:0!important;gap:0!important}
 #scaler #screen.pxovi .pxwr>.hd>.pxfav .n img{display:none!important}
 #scaler #screen.pxovi .pxwr>.hd>.pxfav .n b{font-size:17px!important;line-height:20px!important;font-weight:800;color:#fff!important}
@@ -11065,6 +11067,16 @@ setTimeout(go,0);
 #scaler #screen.pxovi .pxwr>.hd>.pxfav h4,#scaler #screen.pxovi .pxwr>.hd>.pxfav>p,#scaler #screen.pxovi .pxwr>.hd>.pxfav .pxrsc,#scaler #screen.pxovi .pxwr>.hd>.pxfav>.pxfrc{display:none!important}
 #scaler #screen.pxovi .pxwr>.hd>.pxfav>.pxavt{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:6;width:220px;text-align:left;font-size:12px;line-height:1.4;font-weight:400;background:#2c2c31!important;color:rgba(255,255,255,.9)!important;padding:10px 12px!important;border-radius:10px!important;box-shadow:0 8px 24px rgba(0,0,0,.5)!important}
 #scaler #screen.pxovi #body>.pxwr,#scaler #screen.pxovi .pxrvd>.pxwr{margin-top:14px!important}
+#scaler #screen.pxovi .pxwr>.hd>b{white-space:nowrap;flex:none}
+#scaler #screen.pxovi .pxwr>.hd{gap:6px!important}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav{gap:4px!important;min-width:0}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav::before,#scaler #screen.pxovi .pxwr>.hd>.pxfav::after{padding:0 3px!important}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav::before{font-size:8px!important;letter-spacing:.05em!important}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav::after{font-size:7px!important;letter-spacing:.1em!important;margin:0 2px 0 -4px!important}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav .n b{font-size:15px!important}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav .pxfst .pxsf{font-size:10px!important}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav .pxavi{margin-left:1px!important}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav .pxavi svg{width:14px!important;height:14px!important}
 </style>
 <script>
 (()=>{
