@@ -11125,6 +11125,16 @@ setTimeout(go,0);
 #scaler #screen .pxmeter .lg span{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:rgba(255,255,255,.62);white-space:nowrap}
 #scaler #screen .pxmeter .lg i{width:8px;height:8px;border-radius:50%;flex:none}
 #scaler #screen .pxmeter .lg b{font-weight:700;color:#fff;margin-left:1px}
+/* EXTRAS TITLES */
+#scaler #screen.pxetn .pxex>b{display:none!important}
+#scaler #screen.pxetl .pxex>b{display:block!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important;-webkit-line-clamp:unset!important;-webkit-box-orient:unset!important}
+#scaler #screen.pxetl .pxex>b .mq{white-space:nowrap}
+#scaler #screen.pxetl .pxex>b .mq .d{display:none;padding-left:28px}
+#scaler #screen.pxetl .pxex>b.run{text-overflow:clip!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 14px),transparent)}
+#scaler #screen.pxetl .pxex>b.run .mq{display:inline-block;animation:pxmq var(--md,8s) linear infinite}
+#scaler #screen.pxetl .pxex>b.run .mq .d{display:inline}
+@keyframes pxmq{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--mw)))}}
+@media (prefers-reduced-motion:reduce){#scaler #screen.pxetl .pxex>b.run .mq{animation:none}#scaler #screen.pxetl .pxex>b.run{text-overflow:ellipsis!important}#scaler #screen.pxetl .pxex>b.run .mq .d{display:none}}
 </style>
 <script>
 (()=>{
@@ -12010,6 +12020,35 @@ window.addEventListener("click",e=>{const b=e.target.closest("#screen .pxmeter .
  if(t){t.remove();b.setAttribute("aria-expanded","false")}else{m.querySelector(".mh").insertAdjacentHTML("afterend",`<div class="pxmt" role="note">This rating is the average of all ratings given by viewers on Xstream. The arc shows how the ratings split from 1 to 5 stars.</div>`);b.setAttribute("aria-expanded","true")}},true);
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== Option: Extras titles: Short (default) / None / Long with marquee after 1s idle ===== */
+(()=>{
+let ET="short";
+const ins=()=>{if(document.querySelector('#pxEt'))return;const row=document.querySelector('.srow');if(!row)return;
+ row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Extras titles<small>Text under extras videos: short, none, or a long line that scrolls after 1s idle</small></span><div class="seg sm" role="group" aria-label="Extras titles" id="pxEt"><button data-pxet="short" aria-pressed="true">Short</button><button data-pxet="none" aria-pressed="false">None</button><button data-pxet="long" aria-pressed="false">Long</button></div></div>`)};
+ins();setTimeout(ins,1300);addEventListener("load",ins);
+const E=x=>String(x).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+const longOf=(o,i)=>{const t=T[S.id]||{};const syn=(document.querySelector("#screen #pg>.syn2")||{}).textContent||"";const s1=syn.replace(/\s*more\s*$/,"").split(/(?<=[.!?])\s/)[0].replace(/\.\.\.$/,"").trim();
+ const extra=["First look at the story, the cast and the scale of the film","Behind the scenes with the cast and crew","A closer look at how the biggest scenes were made"][i%3];
+ return `${o} · ${t.name||""} · ${extra}`};
+const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;sc.classList.toggle("pxetn",ET==="none");sc.classList.toggle("pxetl",ET==="long");
+ sc.querySelectorAll(".pxex>b").forEach((b,i)=>{if(b.dataset.o==null)b.dataset.o=b.textContent;
+  if(ET==="long"){if(b.dataset.m!=="1"){const L=E(longOf(b.dataset.o,i));b.dataset.m="1";b.innerHTML=`<span class="mq"><span>${L}</span><span class="d" aria-hidden="true">${L}</span></span>`;b.setAttribute("title",longOf(b.dataset.o,i))}}
+  else if(b.dataset.m==="1"){b.dataset.m="";b.textContent=b.dataset.o;b.removeAttribute("title")}})};
+/* marquee: start after 1s with no interaction; any interaction stops it */
+let idle=0;const stop=()=>{document.querySelectorAll("#screen .pxex>b.run").forEach(b=>b.classList.remove("run"))};
+const start=()=>{if(ET!=="long")return;document.querySelectorAll("#screen .pxex>b").forEach(b=>{const m=b.querySelector(".mq>span");if(!m)return;const over=m.getBoundingClientRect().width>b.clientWidth+2;if(!over)return;
+  const w=m.getBoundingClientRect().width+28;b.style.setProperty("--mw",w+"px");b.style.setProperty("--md",(w/32).toFixed(1)+"s");b.classList.add("run")})};
+const poke=()=>{stop();clearTimeout(idle);idle=setTimeout(start,1000)};
+["pointerdown","pointermove","wheel","keydown","touchstart"].forEach(ev=>window.addEventListener(ev,poke,{passive:true,capture:true}));
+document.addEventListener("scroll",poke,{passive:true,capture:true});
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxet]");if(!b)return;ET=b.dataset.pxet;document.querySelectorAll("[data-pxet]").forEach(x=>x.setAttribute("aria-pressed",x===b));run();poke();
+ setTimeout(()=>{const h=[...document.querySelectorAll("#screen .pxrh")].find(x=>/Extras/.test(x.textContent));h&&h.scrollIntoView({block:"center",behavior:"smooth"})},150)},true);
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run();poke()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 })();
 </script>
