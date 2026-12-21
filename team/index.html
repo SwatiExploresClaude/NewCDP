@@ -11019,7 +11019,9 @@ setTimeout(go,0);
 #scaler #screen #pg>button.play[data-pxrnl="x"] svg,#scaler #screen #pg>button.play[data-pxrnl="x"] svg *{fill:none!important;stroke:currentColor!important}
 #scaler #screen #pg>button.play[data-pxrnl="x"] svg{width:18px!important;height:18px!important}
 #scaler #screen #pg>.media>.pxexpc{display:none!important}
-#scaler #screen #pg>.media>.pxrat.tr .pxxs{margin-left:3px;padding-left:7px;border-left:1px solid rgba(255,255,255,.22);font-size:11.5px;font-weight:600;line-height:14px;color:rgba(255,255,255,.78);white-space:nowrap}
+#scaler #screen #pg>.media>.pxrat.tr .pxxs{order:-1;display:inline-flex;align-items:stretch;height:18px;margin-right:4px;border-radius:4px;overflow:hidden;white-space:nowrap;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+#scaler #screen #pg>.media>.pxrat.tr .pxxs i{display:flex;align-items:center;padding:0 5px;background:linear-gradient(135deg,#ff3b3b,#d0101f);color:#fff;font-style:normal;font-size:9.5px;font-weight:900;letter-spacing:.07em;line-height:1}
+#scaler #screen #pg>.media>.pxrat.tr .pxxs u{display:flex;align-items:center;padding:0 5px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.88);text-decoration:none;font-size:8.5px;font-weight:800;letter-spacing:.14em;line-height:1}
 </style>
 <script>
 (()=>{
@@ -11412,7 +11414,7 @@ const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;const t=
  const c=window.__pxRC?window.__pxRC(v):"#3dbb6e";
  const cnt=((t.say&&t.say.n)||"").match(/([\d.,]+\s*[KLCr]*)\s*ratings/i);const cn=cnt?cnt[1].replace(/\s+/g,"")+" ratings":"";
  let html,host,where;
- if(want==="trailer"){host=pg.querySelector(":scope>.media");where="beforeend";html=chip(v,c,"tr",'<span class="pxxs">Xstream score</span>').replace('aria-label="Rated','aria-label="Xstream score: rated')}
+ if(want==="trailer"){host=pg.querySelector(":scope>.media");where="beforeend";html=chip(v,c,"tr",'<span class="pxxs" aria-hidden="true"><i>XSTREAM</i><u>SCORE</u></span>').replace('aria-label="Rated','aria-label="Xstream score: rated')}
  else if(want==="title"){host=pg.querySelector(":scope>.logo")||pg.querySelector(":scope>.pfr");where="afterend";html=`<div class="pxrat ti" data-v="${v}" style="--rc:${c}"><span class="in"><img src="assets/x3d/star.png" alt=""><b>${v}</b><small>/5</small></span>${cn?`<em>${cn}</em>`:""}</div>`}
  else{host=pg.querySelector(".pxmeta");where="afterbegin";html=chip(v,c,"me")}
  if(!host)return;host.insertAdjacentHTML(where,html);const n=pg.querySelector(".pxrat");if(n)n.dataset.k=k};
