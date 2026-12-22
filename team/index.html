@@ -11337,6 +11337,14 @@ setTimeout(go,0);
 #scaler #screen.pxovi.pxovi .pxwr .pxwst svg{width:37px!important;height:37px!important}
 #scaler #screen.pxovi.pxovi .pxwr .pxwsl{width:252px!important;font-weight:400!important;color:rgba(255,255,255,.72)!important;font-size:12px!important}
 #scaler #screen.pxovi.pxovi .pxwr .pxwsl span{width:44px!important}
+/* Reviews tab: black continues to the end of the page */
+#scaler #screen.pxovi.pxovi #body:has(>.pxwr),#scaler #screen.pxovi.pxovi .pxrvd:has(>.pxwr){position:relative}
+#scaler #screen.pxovi.pxovi #body:has(>.pxwr)::after,#scaler #screen.pxovi.pxovi .pxrvd:has(>.pxwr)::after{content:"";position:absolute;left:0;right:0;top:100%;height:100vh;background:#030303;pointer-events:none;z-index:0}
+#scaler #screen.pxovi.pxovi #body:has(>.pxwr)::after,#scaler #screen.pxovi.pxovi .pxrvd:has(>.pxwr)::after{height:96px!important}
+#scaler #screen.pxovi.pxovi .pxrvd:has(>.pxwr){margin-left:-16px!important;margin-right:-16px!important;padding-left:16px!important;padding-right:16px!important}
+#scaler #screen.pxovi.pxovi #body:has(>.pxwr)::after{height:110px!important}
+#scaler #screen.pxovi.pxovi .room.rx:has(section[data-rxp="r"]:not([hidden]) .pxrvd>.pxwr){background:#030303!important}
+#scaler #screen.pxovi.pxovi .room.rx:has(section[data-rxp="r"]:not([hidden]) .pxrvd>.pxwr) .rx-glow{opacity:0!important}
 </style>
 <script>
 (()=>{
