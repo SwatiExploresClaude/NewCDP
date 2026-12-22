@@ -11354,6 +11354,8 @@ setTimeout(go,0);
 #scaler #screen #pg>.media>.pxrat.tr>small,#scaler #screen #pg>.media>.pxrat.tr[style]>small{color:rgba(255,255,255,.55)!important;-webkit-text-fill-color:rgba(255,255,255,.55)!important}
 #scaler #screen.pxovi .pxwr>.hd>.pxfav .n{display:inline-flex!important;align-items:center!important;gap:4px!important}
 #scaler #screen.pxovi .pxwr>.hd>.pxfav .n::before{content:"";width:15px;height:15px;flex:none;background:url(assets/x3d/star.png) center/contain no-repeat}
+/* filled rating icons: no outline stroke */
+#scaler #screen [data-act="rate2"] svg.luf path,#scaler #screen [data-act="rate2"] .sli2 svg path,#scaler #screen .rp2 button[aria-pressed="true"] svg path,#scaler #screen .rp button[aria-pressed="true"] svg path{stroke:transparent!important;stroke-width:0!important}
 </style>
 <script>
 (()=>{
@@ -12294,9 +12296,9 @@ document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 <script>
 /* ===== Option: header Watch now: Primary (default) or Secondary glass ===== */
 (()=>{
-let HW="primary";
+let HW="secondary";
 const ins=()=>{if(document.querySelector('#pxHw'))return;const row=document.querySelector('.srow');if(!row)return;
- row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Header Watch now<small>Watch now in the sticky top bar, Discuss and live chat headers</small></span><div class="seg sm" role="group" aria-label="Header Watch now" id="pxHw"><button data-pxhw="primary" aria-pressed="true">Primary</button><button data-pxhw="secondary" aria-pressed="false">Secondary</button></div></div>`)};
+ row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Header Watch now<small>Watch now in the sticky top bar, Discuss and live chat headers</small></span><div class="seg sm" role="group" aria-label="Header Watch now" id="pxHw"><button data-pxhw="primary" aria-pressed="false">Primary</button><button data-pxhw="secondary" aria-pressed="true">Secondary</button></div></div>`)};
 ins();setTimeout(ins,1400);addEventListener("load",ins);
 const apply=()=>{const sc=document.querySelector("#screen");sc&&sc.classList.toggle("pxhw2",HW==="secondary")};
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxhw]");if(!b)return;HW=b.dataset.pxhw;document.querySelectorAll("[data-pxhw]").forEach(x=>x.setAttribute("aria-pressed",x===b));apply();
