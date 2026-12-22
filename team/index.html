@@ -11341,14 +11341,14 @@ setTimeout(go,0);
 #scaler #screen.pxovi.pxovi #body:has(>.pxwr),#scaler #screen.pxovi.pxovi .pxrvd:has(>.pxwr){position:relative}
 #scaler #screen.pxovi.pxovi #body:has(>.pxwr)::after,#scaler #screen.pxovi.pxovi .pxrvd:has(>.pxwr)::after{content:"";position:absolute;left:0;right:0;top:100%;height:100vh;background:#030303;pointer-events:none;z-index:0}
 #scaler #screen.pxovi.pxovi #body:has(>.pxwr)::after,#scaler #screen.pxovi.pxovi .pxrvd:has(>.pxwr)::after{height:96px!important}
-#scaler #screen.pxovi.pxovi .pxrvd:has(>.pxwr){margin-left:-16px!important;margin-right:-16px!important;padding-left:16px!important;padding-right:16px!important}
 #scaler #screen.pxovi.pxovi #body:has(>.pxwr)::after{height:110px!important}
-#scaler #screen.pxovi.pxovi .room.rx:has(section[data-rxp="r"]:not([hidden]) .pxrvd>.pxwr){background:#030303!important}
-#scaler #screen.pxovi.pxovi .room.rx:has(section[data-rxp="r"]:not([hidden]) .pxrvd>.pxwr) .rx-glow{opacity:0!important}
 /* review box: glow inside the card, base = More like this background */
 #scaler #screen.pxovi.pxovi .pxwr{box-shadow:none!important;
  background:radial-gradient(55% 75% at 0% 0%,rgba(225,30,30,.32),transparent 68%) padding-box,radial-gradient(55% 75% at 100% 100%,rgba(225,30,30,.30),transparent 68%) padding-box,linear-gradient(var(--pgt,#0a0a0b),var(--pgt,#0a0a0b)) padding-box,
  linear-gradient(135deg,rgba(235,45,40,.75),rgba(255,255,255,.10) 22%,rgba(255,255,255,.07) 50%,rgba(255,255,255,.10) 78%,rgba(235,45,40,.75)) border-box!important}
+/* Reviews tab: back to the normal page background */
+#scaler #screen.pxovi.pxovi.pxovi #body:has(>.pxwr),#scaler #screen.pxovi.pxovi.pxovi .pxrvd:has(>.pxwr){background:none!important}
+#scaler #screen.pxovi.pxovi.pxovi #body:has(>.pxwr)::after,#scaler #screen.pxovi.pxovi.pxovi .pxrvd:has(>.pxwr)::after{content:none!important;display:none!important}
 </style>
 <script>
 (()=>{
