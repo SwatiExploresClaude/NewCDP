@@ -11428,6 +11428,11 @@ setTimeout(go,0);
 #scaler #screen .pxrvl.on svg{fill:#ff5a6e!important;stroke:#ff5a6e}
 #scaler #screen .pxrvl.pop svg{animation:pxlkpop .35s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pxlkpop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+/* Post with no rating: nudge to pick stars */
+#scaler #screen .pxwr .pxwneed{margin:6px 0 0;text-align:center;font-size:12.5px;font-weight:600;color:#ff8a7a}
+#scaler #screen .pxwr .pxwst.pxshake{animation:pxshake .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes pxshake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-5px)}40%,60%{transform:translateX(5px)}}
+#scaler #screen .pxwr .pxwpost:not(:disabled){opacity:1!important}
 </style>
 <script>
 (()=>{
@@ -11713,7 +11718,7 @@ const ST={};const st=()=>ST[S.id]||(ST[S.id]={n:0,t:""});
 const scale=()=>{const b=document.querySelector('[data-pxrsc][aria-pressed="true"]');return b?b.dataset.pxrsc:"hi"};
 const tip=()=>scale()==="lo"?"Rate from 1 to 5: 1 = Good, 5 = Bad":"Rate from 1 to 5: 1 = Bad, 5 = Good";
 const paint=w=>{const s=st();w.querySelectorAll(".pxwst [data-pxwrs]").forEach(x=>x.classList.toggle("on",s.n>0&&+x.dataset.pxwrs<=s.n));
- const p=w.querySelector(".pxwpost");if(p)p.disabled=!s.n;const wi=w.querySelector(".pxwin"),ta=w.querySelector(".pxwta");if(wi)wi.classList.toggle("open",!!(s.n||s.t.trim())||document.activeElement===ta);const c=w.querySelector(".pxwcnt");if(c)c.textContent=s.t.length+"/300"};
+ const p=w.querySelector(".pxwpost");if(p)p.disabled=!s.n&&!s.t.trim();if(s.n)w.querySelector(".pxwneed")?.remove();const wi=w.querySelector(".pxwin"),ta=w.querySelector(".pxwta");if(wi)wi.classList.toggle("open",!!(s.n||s.t.trim())||document.activeElement===ta);const c=w.querySelector(".pxwcnt");if(c)c.textContent=s.t.length+"/300"};
 const enhance=()=>{document.querySelectorAll("#screen .pxwr").forEach(en);mine()};
 const en=w=>{
  const ib=w.querySelector(".pxwi");const sc=scale();
@@ -11733,7 +11738,8 @@ const mine=()=>{mineD();document.querySelectorAll("#screen #body .pxrvs, #screen
  if(L.dataset.pxmine===k&&L.querySelectorAll(":scope>.pxrv.pxmine").length===R.length)return;L.dataset.pxmine=k;L.querySelectorAll(":scope>.pxrv.pxmine").forEach(x=>x.remove());
  const nm=(U.name||"You").replace(/[<>&]/g,"");const av=(typeof U==="object"&&U.av!=null&&U.av>=0)?`assets/av${(U.av%8)+1}.jpg`:"assets/av3.jpg";
  L.insertAdjacentHTML("afterbegin",R.map(r=>`<div class="pxrv pxmine"><span class="lav pxav" aria-hidden="true"><img class="pxavi" src="${av}" alt=""></span><div><div class="h"><b>${nm}</b><span class="imr">★ <b>${r.s}</b>/5</span><small>now</small></div><p>${String(r.t).replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}</p></div></div>`).join(""))};
-const post=w=>{const s=st();if(!s.n)return;const body=s.t.trim();U.myr=U.myr||{};U.myr[S.id]=s.n;
+const nudge=w=>{const row=w.querySelector(".pxwst");if(row){row.classList.remove("pxshake");void row.offsetWidth;row.classList.add("pxshake")}if(!w.querySelector(".pxwneed")){const lab=w.querySelector(".pxwsl")||row;lab&&lab.insertAdjacentHTML("afterend",'<p class="pxwneed" role="alert">Tap a star to rate before posting</p>')}};
+const post=w=>{const s=st();if(!s.n){nudge(w);return}const body=s.t.trim();U.myr=U.myr||{};U.myr[S.id]=s.n;
  if(body.length>=3){U.rev=U.rev||{};(U.rev[S.id]=U.rev[S.id]||[]).unshift({s:s.n,t:body})}
  try{save()}catch(_){}
  const n=s.n;ST[S.id]={n:0,t:""};toast(body.length>=3?`Rated ${n}/5 · review posted`:`Rated ${n}/5`);
