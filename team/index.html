@@ -11399,6 +11399,35 @@ setTimeout(go,0);
 #scaler #screen .mqp>.mqi,#scaler #screen .tx>b.mqp .mqi{animation:pxmqp var(--mqt,5s) ease-in-out infinite alternate!important}
 #scaler #screen.pxetl .pxex>b.run .mq{animation:pxmq var(--md,8s) linear infinite!important}
 }
+/* YOUR REVIEW on top + review likes */
+#scaler #screen .pxhasmy>.pxwr,#scaler #screen .pxhasmy>.pxrvs>.pxrv.pxmine{display:none!important}
+#scaler #screen .pxmy{position:relative;margin:14px 0 4px;padding:14px 14px 14px;border-radius:16px;background:rgba(255,255,255,.06)}
+#scaler #screen .pxmy .mh{display:flex;align-items:center;gap:10px}
+#scaler #screen .pxmy .lav{width:34px;height:34px;flex:none;border-radius:50%;overflow:hidden}
+#scaler #screen .pxmy .lav img{width:100%;height:100%;object-fit:cover}
+#scaler #screen .pxmy .who{flex:1;min-width:0}
+#scaler #screen .pxmy .who b{display:block;font-size:14.5px;font-weight:700;color:#fff}
+#scaler #screen .pxmy .who small{display:block;font-size:12px;color:rgba(255,255,255,.55);margin-top:1px}
+#scaler #screen .pxmy .pxfr1{margin:0 2px 0 0}
+#scaler #screen .pxmyk{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:50%;color:rgba(255,255,255,.75)}
+#scaler #screen .pxmyk svg{width:18px;height:18px;fill:currentColor}
+#scaler #screen .pxmyk[aria-expanded="true"]{background:rgba(255,255,255,.1)}
+#scaler #screen .pxmy .st{margin-top:10px;font-size:15px;letter-spacing:1px;line-height:1}
+#scaler #screen .pxmy .st i{font-style:normal;color:rgba(255,255,255,.22)}
+#scaler #screen .pxmy .st i.on{color:#f5c33b}
+#scaler #screen .pxmy p{margin:8px 0 0;font-size:14px;line-height:1.5;color:rgba(255,255,255,.88)}
+#scaler #screen .pxmy p.nt{font-size:13px;color:rgba(255,255,255,.55)}
+#scaler #screen .pxmym{position:absolute;right:10px;top:50px;z-index:20;min-width:190px;padding:6px;border-radius:14px;background:#2a2a2f;box-shadow:0 14px 34px rgba(0,0,0,.55);animation:pxpop .16s ease-out}
+#scaler #screen .pxmym button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:10px;font-size:14.5px;color:#fff;text-align:left}
+#scaler #screen .pxmym button:active{background:rgba(255,255,255,.08)}
+#scaler #screen .pxmym button svg{width:18px;height:18px;fill:none!important;color:rgba(255,255,255,.75)}
+#scaler #screen .pxmym [data-pxmy="del"]{color:#ff6b62}#scaler #screen .pxmym [data-pxmy="del"] svg{color:#ff6b62}
+#scaler #screen .pxrvl{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:4px 10px 4px 0;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.6)}
+#scaler #screen .pxrvl svg{width:18px;height:18px;fill:none!important;stroke:currentColor;stroke-width:1.8}
+#scaler #screen .pxrvl.on{color:#ff5a6e}
+#scaler #screen .pxrvl.on svg{fill:#ff5a6e!important;stroke:#ff5a6e}
+#scaler #screen .pxrvl.pop svg{animation:pxlkpop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pxlkpop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
 </style>
 <script>
 (()=>{
@@ -12372,6 +12401,56 @@ const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;sc.class
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxfr]");if(!b)return;FR=b.dataset.pxfr==="first";document.querySelectorAll("[data-pxfr]").forEach(x=>x.setAttribute("aria-pressed",x===b));
  const t=T[S.id];if(t&&t.c==="live")document.querySelector('#cases [data-c="movie"]')?.click();
  setTimeout(()=>{run();const tb=[...document.querySelectorAll('#screen .tabs > *')].find(x=>/Reviews/.test(x.textContent));tb&&tb.click();setTimeout(()=>{run();const pg=document.querySelector("#screen #pg"),tabs=document.querySelector("#screen #pg>.tabs");if(pg&&tabs)pg.scrollTo({top:tabs.offsetTop-110,behavior:"smooth"})},250)},200)},true);
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
+})();
+</script>
+<script>
+/* ===== Reviews: like any review; your own review sits at the top (Google Maps pattern) ===== */
+(()=>{
+const E=x=>String(x).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+const H='<svg aria-hidden="true" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg>';
+const DOTS='<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>';
+const PEN='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>';
+const BIN='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>';
+const SHR='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
+const hs=t=>{let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))>>>0;return h};
+const LK=(()=>{try{return JSON.parse(localStorage.getItem("pxrvlk")||"{}")}catch(_){return {}}})();
+const saveLK=()=>{try{localStorage.setItem("pxrvlk",JSON.stringify(LK))}catch(_){}};
+const fmt=n=>n>=1000?(n/1000).toFixed(1).replace(/\.0$/,"")+"K":String(n);
+const mineRev=()=>{const R=((U.rev||{})[S.id]||[]);const r=(U.myr||{})[S.id];if(R.length)return {s:R[0].s,t:R[0].t};if(r)return {s:r,t:""};return null};
+const avatar=()=>U.avImg?`<img class="pxavi" src="${U.avImg}" alt="">`:`<img class="pxavi" src="assets/av${((U.av!=null&&U.av>=0?U.av:2)%8)+1}.jpg" alt="">`;
+const stars=n=>Array.from({length:5},(_,i)=>`<i class="${i<n?"on":""}">★</i>`).join("");
+const card=m=>{const nm=E(U.name||"You");const first=document.querySelector("#screen.pxfirst")?'<span class="pxfr1">First review</span>':"";
+ return `<div class="pxmy" data-k="${E(S.id+"|"+m.s+"|"+m.t)}"><div class="mh"><span class="lav pxav">${avatar()}</span><div class="who"><b>${nm}</b><small>Your review · Just now</small></div>${first}<button type="button" class="pxmyk" aria-label="Review options" aria-haspopup="menu" aria-expanded="false">${DOTS}</button></div>
+  <div class="st" aria-label="${m.s} out of 5">${stars(m.s)}</div>${m.t?`<p>${E(m.t)}</p>`:`<p class="nt">You rated it ${m.s}/5. Tap ⋮ › Edit review to add a few words.</p>`}</div>`};
+const menu=()=>`<div class="pxmym" role="menu"><button type="button" role="menuitem" data-pxmy="edit">${PEN}<span>Edit review</span></button><button type="button" role="menuitem" data-pxmy="del">${BIN}<span>Delete review</span></button><button type="button" role="menuitem" data-pxmy="share">${SHR}<span>Share review</span></button></div>`;
+const run=()=>{const m=mineRev();
+ document.querySelectorAll("#screen #body, #screen .pxrvd").forEach(b=>{const w=b.querySelector(":scope>.pxwr");let c=b.querySelector(":scope>.pxmy");
+  if(!w){c&&c.remove();return}
+  b.classList.toggle("pxhasmy",!!m);
+  if(!m){c&&c.remove();return}
+  const k=S.id+"|"+m.s+"|"+m.t;if(c&&c.dataset.k===k)return;c&&c.remove();w.insertAdjacentHTML("afterend",card(m))});
+ /* likes on every review card */
+ document.querySelectorAll("#screen .pxrvs>.pxrv:not(.pxmine)").forEach(r=>{if(r.querySelector(".pxrvl"))return;const nm=(r.querySelector(".h b")||{}).textContent||"";const key=S.id+"|"+nm;const base=18+hs(key)%420;const on=!!LK[key];
+  const host=r.querySelector(":scope>div")||r;host.insertAdjacentHTML("beforeend",`<button type="button" class="pxrvl${on?" on":""}" data-pxrvl="${E(key)}" data-n="${base}" aria-pressed="${on}" aria-label="Like this review">${H}<span>${fmt(base+(on?1:0))}</span></button>`)})};
+const close=()=>{document.querySelectorAll("#screen .pxmym").forEach(x=>x.remove());document.querySelectorAll("#screen .pxmyk").forEach(x=>x.setAttribute("aria-expanded","false"))};
+const inDisc=()=>{const sc=document.querySelector("#screen");return !!(sc&&sc.classList.contains("discuss"))};const curBox=()=>inDisc()?document.querySelector("#screen .room.rx .pxrvd>.pxwr"):document.querySelector("#screen #body>.pxwr");const toReviews=after=>{const inD=inDisc();const pg=document.querySelector("#screen #pg");const y=pg?pg.scrollTop:0;try{render()}catch(_){}
+ setTimeout(()=>{if(inD)document.querySelector('#screen .room.rx [data-rx="r"]')?.click();else{const pg2=document.querySelector("#screen #pg");if(pg2)pg2.scrollTop=y}setTimeout(()=>{run();after&&after()},120)},60)};
+window.addEventListener("click",e=>{
+ const lk=e.target.closest("#screen .pxrvl");if(lk){e.stopImmediatePropagation();e.preventDefault();const k=lk.dataset.pxrvl;LK[k]=!LK[k];if(!LK[k])delete LK[k];saveLK();const on=!!LK[k];lk.classList.toggle("on",on);lk.setAttribute("aria-pressed",on);lk.querySelector("span").textContent=fmt(+lk.dataset.n+(on?1:0));if(on){lk.classList.remove("pop");void lk.offsetWidth;lk.classList.add("pop")}return}
+ const kb=e.target.closest("#screen .pxmyk");if(kb){e.stopImmediatePropagation();e.preventDefault();const open=kb.getAttribute("aria-expanded")==="true";close();if(!open){kb.insertAdjacentHTML("afterend",menu());kb.setAttribute("aria-expanded","true")}return}
+ const it=e.target.closest("#screen [data-pxmy]");if(it){e.stopImmediatePropagation();e.preventDefault();const m=mineRev();close();if(!m)return;const act=it.dataset.pxmy;
+  if(act==="share"){try{toast("Link to your review copied")}catch(_){}return}
+  if(U.rev&&U.rev[S.id]&&U.rev[S.id].length)U.rev[S.id].shift();if(U.myr)delete U.myr[S.id];try{save()}catch(_){}
+  if(act==="del"){toReviews();try{toast("Review deleted")}catch(_){}return}
+  if(act==="edit"){toReviews(()=>{const w=curBox();if(!w)return;
+   w.querySelector(`.pxwst [data-pxwrs="${m.s}"]`)?.click();w.scrollIntoView({block:"center",behavior:"smooth"});
+   const fill=(n)=>{const w2=curBox();const ta=w2&&w2.querySelector(".pxwta");if(!ta){if(n<10)setTimeout(()=>fill(n+1),100);return}if(ta.value!==m.t){ta.value=m.t;ta.dispatchEvent(new Event("input",{bubbles:true}))}if(n<4)setTimeout(()=>fill(n+1),120);else{ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}};fill(0)});return}}
+ if(!e.target.closest("#screen .pxmym"))close()},true);
+/* after posting, bring your review into view */
+window.addEventListener("click",e=>{if(!e.target.closest("#screen .pxwpost"))return;setTimeout(()=>{run();const c=inDisc()?document.querySelector("#screen .room.rx .pxrvd>.pxmy"):document.querySelector("#screen #body>.pxmy");c&&c.scrollIntoView({block:"center",behavior:"smooth"})},700)});
 let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
