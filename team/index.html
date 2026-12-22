@@ -11225,6 +11225,16 @@ setTimeout(go,0);
 /* Bold X logo a little smaller */
 #scaler #screen.pxbx .pxxb i,#scaler #screen.pxbx #pg>.media>.pxrat.tr .pxxs i,#scaler #screen.pxbx .pxmeter .mb i{width:69px!important;height:20px!important}
 #scaler #screen.pxbx.pxovi .pxwr>.hd>.pxfav::before{width:66px!important;height:19px!important}
+/* FIRST TO REVIEW */
+#scaler #screen.pxfirst .pxrat,#scaler #screen.pxfirst .pxfav,#scaler #screen.pxfirst .pxmeter,#scaler #screen.pxfirst #body>.pxmen,#scaler #screen.pxfirst .pxrvd>.pxmen,#scaler #screen.pxfirst #body:has(>.pxwr)>.h2,#scaler #screen.pxfirst .pxrvd>.h2,#scaler #screen.pxfirst #body>.vsay,#scaler #screen.pxfirst .pxrvd>.vsay,#scaler #screen.pxfirst .pxallrev,#scaler #screen.pxfirst .pxrvs>.pxrv:not(.pxmine),#scaler #screen.pxfirst .pxrvs:not(:has(>.pxmine)),#scaler #screen.pxfirst #body>.pxpollc{display:none!important}
+#scaler #screen.pxfirst .pxwr{margin-top:12px!important}
+#scaler #screen .pxfr0{display:flex;align-items:center;gap:14px;margin:16px 0 4px;padding:14px 16px;border-radius:16px;background:linear-gradient(120deg,rgba(245,195,59,.14),rgba(245,195,59,.04) 70%)}
+#scaler #screen .pxfr0 img{width:46px;height:46px;flex:none;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+#scaler #screen .pxfr0 b{display:block;font-size:15.5px;font-weight:700;color:#fff}
+#scaler #screen .pxfr0 p{margin:3px 0 0;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.65)}
+#scaler #screen .pxfr1{margin-left:auto;padding:2px 8px;border-radius:9px;background:rgba(245,195,59,.16);color:#f5c33b;font-size:10.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+#scaler #screen.pxfirstd .pxrvs{margin-top:16px!important}
+#scaler #screen.pxfirst.pxfirst .pxwr>.hd>.pxfav,#scaler #screen.pxfirst.pxfirst .h2>.pxfav,#scaler #screen.pxfirst.pxfirst #body>.pxfav,#scaler #screen.pxfirst.pxfirst .pxrvd>.pxfav,#scaler #screen.pxfirst.pxfirst #pg>.media>.pxrat,#scaler #screen.pxfirst.pxfirst #pg>.pxrat{display:none!important}
 </style>
 <script>
 (()=>{
@@ -12163,6 +12173,29 @@ const apply=()=>{const sc=document.querySelector("#screen");sc&&sc.classList.tog
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxhw]");if(!b)return;HW=b.dataset.pxhw;document.querySelectorAll("[data-pxhw]").forEach(x=>x.setAttribute("aria-pressed",x===b));apply();
  const pg=document.querySelector("#screen #pg");if(pg&&pg.scrollTop<400&&!document.querySelector("#screen .room.rx, #screen #ldock.open"))pg.scrollTo({top:700,behavior:"smooth"})},true);
 const _render=window.render;window.render=function(){const r=_render.apply(this,arguments);apply();return r};apply();
+})();
+</script>
+<script>
+/* ===== Situation: the user is the first to review ===== */
+(()=>{
+let FR=false;
+const ins=()=>{if(document.querySelector('#pxFr'))return;const row=document.querySelector('.srow');if(!row)return;
+ row.parentElement.insertAdjacentHTML("afterbegin",`<div class="srow"><span>Reviews<small>A title with reviews, or one where you'd be the first to review</small></span><div class="seg sm" role="group" aria-label="Reviews state" id="pxFr"><button data-pxfr="has" aria-pressed="true">Has reviews</button><button data-pxfr="first" aria-pressed="false">First to review</button></div></div>`)};
+ins();setTimeout(ins,1500);addEventListener("load",ins);
+const E=x=>String(x).replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]));
+const mine=()=>((U.rev||{})[S.id]||[]).length>0;
+const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;sc.classList.toggle("pxfirst",FR);sc.classList.toggle("pxfirstd",FR&&mine());
+ sc.querySelectorAll("#body, .pxrvd").forEach(b=>{const w=b.querySelector(":scope>.pxwr");let e=b.querySelector(":scope>.pxfr0");
+  const hd=w&&w.querySelector(":scope>.hd>b");if(hd){if(hd.dataset.o==null)hd.dataset.o=hd.firstChild?hd.firstChild.textContent:"Write a review";const want=FR&&!mine()?"Be the first to review":hd.dataset.o;if(hd.firstChild&&hd.firstChild.nodeType===3&&hd.firstChild.textContent!==want)hd.firstChild.textContent=want}
+  if(!FR||!w||mine()){e&&e.remove();}
+  else if(!e){const t=T[S.id]||{};w.insertAdjacentHTML("beforebegin",`<div class="pxfr0"><img src="assets/x3d/review.png" alt=""><div><b>No reviews yet</b><p>Be the first to rate and review ${E(t.name||"this title")}. Your review helps other fans decide what to watch.</p></div></div>`)}
+  const L=b.querySelector(":scope>.pxrvs");if(L){const m=L.querySelector(".pxrv.pxmine");if(FR&&m&&!m.querySelector(".pxfr1"))m.querySelector(".h")?.insertAdjacentHTML("beforeend",'<span class="pxfr1">First review</span>');if(!FR)L.querySelectorAll(".pxfr1").forEach(x=>x.remove())}})};
+window.addEventListener("click",e=>{const b=e.target.closest("[data-pxfr]");if(!b)return;FR=b.dataset.pxfr==="first";document.querySelectorAll("[data-pxfr]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ const t=T[S.id];if(t&&t.c==="live")document.querySelector('#cases [data-c="movie"]')?.click();
+ setTimeout(()=>{run();const tb=[...document.querySelectorAll('#screen .tabs > *')].find(x=>/Reviews/.test(x.textContent));tb&&tb.click();setTimeout(()=>{run();const pg=document.querySelector("#screen #pg"),tabs=document.querySelector("#screen #pg>.tabs");if(pg&&tabs)pg.scrollTo({top:tabs.offsetTop-110,behavior:"smooth"})},250)},200)},true);
+let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
+const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
+document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 })();
 </script>
 </body></html>
