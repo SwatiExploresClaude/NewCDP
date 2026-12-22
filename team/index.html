@@ -11384,6 +11384,12 @@ setTimeout(go,0);
  animation:pxwBorder 6s linear infinite}
 @media (prefers-reduced-motion:reduce){#scaler #screen.pxovi.pxovi.pxovi .pxwr .pxwin::after{animation:none}}
 #scaler #screen #pg>.pxrnb .keep svg,#scaler #screen #pg>.pxrnb .keep svg *{fill:none!important;stroke:currentColor!important}
+/* ping-pong marquee for cut-off episode titles (after 1s idle) */
+#scaler #screen .tx>b .mqi{display:inline}
+#scaler #screen .tx>b.mqp{text-overflow:clip!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6px,#000 calc(100% - 10px),transparent);mask-image:linear-gradient(90deg,transparent,#000 6px,#000 calc(100% - 10px),transparent)}
+#scaler #screen .tx>b.mqp .mqi{display:inline-block;animation:pxmqp var(--mqt,5s) ease-in-out infinite alternate}
+@keyframes pxmqp{0%,18%{transform:translateX(0)}82%,100%{transform:translateX(var(--mqd,0))}}
+@media (prefers-reduced-motion:reduce){#scaler #screen .tx>b.mqp .mqi{animation:none}#scaler #screen .tx>b.mqp{text-overflow:ellipsis!important}}
 </style>
 <script>
 (()=>{
@@ -12298,11 +12304,15 @@ const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;sc.class
   if(ET==="long"){if(b.dataset.m!=="1"){const L=E(longOf(b.dataset.o,i));b.dataset.m="1";b.innerHTML=`<span class="mq"><span>${L}</span><span class="d" aria-hidden="true">${L}</span></span>`;b.setAttribute("title",longOf(b.dataset.o,i))}}
   else if(b.dataset.m==="1"){b.dataset.m="";b.textContent=b.dataset.o;b.removeAttribute("title")}})};
 /* marquee: start after 1s with no interaction; any interaction stops it */
-let idle=0;const stop=()=>{document.querySelectorAll("#screen .pxex>b.run").forEach(b=>b.classList.remove("run"))};
-const start=()=>{if(ET!=="long")return;document.querySelectorAll("#screen .pxex>b").forEach(b=>{const m=b.querySelector(".mq>span");if(!m)return;const over=m.getBoundingClientRect().width>b.clientWidth+2;if(!over)return;
+let idle=0;const stop=()=>{stopPP();document.querySelectorAll("#screen .pxex>b.run").forEach(b=>b.classList.remove("run"))};
+const SEL="#screen .tx>b";
+const wrap=el=>{if(el.querySelector(":scope>.mqi"))return el.querySelector(":scope>.mqi");const sp=document.createElement("span");sp.className="mqi";while(el.firstChild)sp.appendChild(el.firstChild);el.appendChild(sp);return sp};
+const startPP=()=>{document.querySelectorAll(SEL).forEach(el=>{if(getComputedStyle(el).textOverflow!=="ellipsis")return;const sp=wrap(el);const over=sp.getBoundingClientRect().width-el.clientWidth;if(over<=2)return;el.style.setProperty("--mqd",(-over-6)+"px");el.style.setProperty("--mqt",Math.max(3,over/22+2).toFixed(1)+"s");el.classList.add("mqp")})};
+const stopPP=()=>document.querySelectorAll("#screen .mqp").forEach(el=>el.classList.remove("mqp"));
+const start=()=>{startPP();if(ET!=="long")return;document.querySelectorAll("#screen .pxex>b").forEach(b=>{const m=b.querySelector(".mq>span");if(!m)return;const over=m.getBoundingClientRect().width>b.clientWidth+2;if(!over)return;
   const w=m.getBoundingClientRect().width+28;b.style.setProperty("--mw",w+"px");b.style.setProperty("--md",(w/32).toFixed(1)+"s");b.classList.add("run")})};
 const poke=()=>{stop();clearTimeout(idle);idle=setTimeout(start,1000)};
-["pointerdown","pointermove","wheel","keydown","touchstart"].forEach(ev=>window.addEventListener(ev,poke,{passive:true,capture:true}));
+["pointerdown","wheel","keydown","touchstart"].forEach(ev=>window.addEventListener(ev,poke,{passive:true,capture:true}));
 document.addEventListener("scroll",poke,{passive:true,capture:true});
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxet]");if(!b)return;ET=b.dataset.pxet;document.querySelectorAll("[data-pxet]").forEach(x=>x.setAttribute("aria-pressed",x===b));run();poke();
  setTimeout(()=>{const h=[...document.querySelectorAll("#screen .pxrh")].find(x=>/Extras/.test(x.textContent));h&&h.scrollIntoView({block:"center",behavior:"smooth"})},150)},true);
