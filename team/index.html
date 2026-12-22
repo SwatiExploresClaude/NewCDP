@@ -11250,6 +11250,11 @@ setTimeout(go,0);
 #scaler #screen .pxmeter.pxvmt .lg{display:grid!important;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:8px;padding:0 6px}
 #scaler #screen .pxmeter.pxvmt .lg span{justify-content:flex-start}
 #scaler #screen .pxmeter.pxvmt .lg b{margin-left:auto!important}
+/* VERDICT METER: text centred inside the arc, number in white */
+#scaler #screen .pxmeter.pxvmt .g{width:250px!important}
+#scaler #screen .pxmeter.pxvmt .c{bottom:2px!important;gap:1px!important}
+#scaler #screen .pxmeter.pxvmt .c b{font-size:34px!important;line-height:36px!important;color:#fff!important}
+#scaler #screen .pxmeter.pxvmt .c b small{color:#fff!important;opacity:1!important;font-size:16px!important}
 </style>
 <script>
 (()=>{
@@ -12059,7 +12064,7 @@ window.addEventListener("focusin",e=>{if(e.target.classList&&e.target.classList.
 /* overall rating size */
 let OV="inbox";
 const ins=()=>{if(document.querySelector('#pxOv'))return;const rp=document.querySelector('#pxRst')||document.querySelector('#pxRp');if(!rp)return;
- rp.closest(".srow").insertAdjacentHTML("afterend",`<div class="srow"><span>Overall rating in Reviews<small>Large centred score, or a compact one-line score</small></span><div class="seg sm" role="group" aria-label="Overall rating in Reviews" id="pxOv"><button data-pxov="inbox" aria-pressed="true">In review box</button><button data-pxov="meter" aria-pressed="false">Meter</button><button data-pxov="verdict" aria-pressed="false">Verdict meter</button><button data-pxov="side" aria-pressed="false">Side by side</button><button data-pxov="large" aria-pressed="false">Large</button><button data-pxov="compact" aria-pressed="false">Compact</button></div></div>`)};
+ rp.closest(".srow").insertAdjacentHTML("afterend",`<div class="srow"><span>Overall rating in Reviews<small>Large centred score, or a compact one-line score</small></span><div class="seg sm" role="group" aria-label="Overall rating in Reviews" id="pxOv"><button data-pxov="inbox" aria-pressed="true">In review box</button><button data-pxov="verdict" aria-pressed="false">Verdict meter</button><button data-pxov="side" aria-pressed="false">Side by side</button><button data-pxov="large" aria-pressed="false">Large</button><button data-pxov="compact" aria-pressed="false">Compact</button></div></div>`)};
 ins();setTimeout(ins,900);addEventListener("load",ins);
 const place=()=>{document.querySelectorAll("#screen .pxfav").forEach(f=>{const body=f.closest(".body,#body");if(!body)return;
   let h=null;if(OV==="compact")h=[...body.querySelectorAll(":scope>.h2")].find(x=>/What viewers say/.test(x.textContent));else if(OV==="inbox")h=body.querySelector(":scope>.pxwr>.hd");
@@ -12134,7 +12139,7 @@ const htmlV=v=>{const P5=dist(v);const P=[P5[0]+P5[1],P5[2],P5[3],P5[4]];const t
  const t=T[S.id]||{};let h=0;for(const ch of String(S.id))h=(h*31+ch.charCodeAt(0))>>>0;const total=24000+(h%40000);const nTop=Math.round(total*P[top]/100);
  return `<div class="pxmeter pxvmt" data-v="${v}" data-k="v" role="img" aria-label="Xstream verdict: ${VL[top]} ${P[top]}%. ${P.map((x,i)=>`${VL[i]} ${x}%`).join(", ")}">
   <div class="mh"><span class="mb"><i>XSTREAM</i><u>SCORE</u></span><button type="button" class="pxavi" aria-label="How the verdict is calculated" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button></div>
-  <div class="g"><svg viewBox="0 0 200 104" aria-hidden="true"><g fill="none" stroke-width="${SW}" stroke-linecap="round">${segsOf(P,VC)}</g></svg><div class="c"><b style="color:${VC[top]}">${P[top]}<small>%</small></b><em style="color:${VC[top]}">${VL[top]}</em><span>${fmtN(nTop)}/${fmtN(total)} votes</span></div></div>
+  <div class="g"><svg viewBox="0 0 200 104" aria-hidden="true"><g fill="none" stroke-width="${SW}" stroke-linecap="round">${segsOf(P,VC)}</g></svg><div class="c"><b>${P[top]}<small>%</small></b><em style="color:${VC[top]}">${VL[top]}</em><span>${fmtN(nTop)}/${fmtN(total)} votes</span></div></div>
   <div class="lg">${P.map((x,i)=>`<span><i style="background:${VC[i]}"></i>${VL[i]}<b>${x<1?"<1":x}%</b></span>`).join("")}</div></div>`};
 const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;const on=sc.classList.contains("pxovm");const vm=sc.classList.contains("pxovv");
  sc.querySelectorAll("#body, .pxrvd").forEach(b=>{const f=b.querySelector(".pxfav");let m=b.querySelector(":scope>.pxmeter");
