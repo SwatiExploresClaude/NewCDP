@@ -11349,6 +11349,11 @@ setTimeout(go,0);
 /* Reviews tab: back to the normal page background */
 #scaler #screen.pxovi.pxovi.pxovi #body:has(>.pxwr),#scaler #screen.pxovi.pxovi.pxovi .pxrvd:has(>.pxwr){background:none!important}
 #scaler #screen.pxovi.pxovi.pxovi #body:has(>.pxwr)::after,#scaler #screen.pxovi.pxovi.pxovi .pxrvd:has(>.pxwr)::after{content:none!important;display:none!important}
+/* trailer score in white; 3D star before the score in the review box */
+#scaler #screen #pg>.media>.pxrat.tr>b,#scaler #screen #pg>.media>.pxrat.tr[style]>b{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#scaler #screen #pg>.media>.pxrat.tr>small,#scaler #screen #pg>.media>.pxrat.tr[style]>small{color:rgba(255,255,255,.55)!important;-webkit-text-fill-color:rgba(255,255,255,.55)!important}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav .n{display:inline-flex!important;align-items:center!important;gap:4px!important}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav .n::before{content:"";width:15px;height:15px;flex:none;background:url(assets/x3d/star.png) center/contain no-repeat}
 </style>
 <script>
 (()=>{
