@@ -12083,9 +12083,9 @@ document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 <script>
 /* ===== Option: Xstream score badge: gold pill (default) or circular seal ===== */
 (()=>{
-let SB="boldx";
+let SB="boldxy";
 const ins=()=>{if(document.querySelector('#pxSb'))return;const rp=document.querySelector('#pxRp');if(!rp)return;
- rp.closest(".srow").insertAdjacentHTML("afterend",`<div class="srow"><span>Score badge<small>Xstream score branding: gold pill, or a round seal whose ring fills to the score</small></span><div class="seg sm" role="group" aria-label="Score badge" id="pxSb"><button data-pxsb="pill" aria-pressed="false">Pill</button><button data-pxsb="seal" aria-pressed="false">Seal</button><button data-pxsb="mono" aria-pressed="false">Monogram</button><button data-pxsb="boldx" aria-pressed="true">Bold X</button><button data-pxsb="boldxy" aria-pressed="false">Bold X yellow</button></div></div>`)};
+ rp.closest(".srow").insertAdjacentHTML("afterend",`<div class="srow"><span>Score badge<small>Xstream score branding: gold pill, or a round seal whose ring fills to the score</small></span><div class="seg sm" role="group" aria-label="Score badge" id="pxSb"><button data-pxsb="pill" aria-pressed="false">Pill</button><button data-pxsb="seal" aria-pressed="false">Seal</button><button data-pxsb="mono" aria-pressed="false">Monogram</button><button data-pxsb="boldx" aria-pressed="false">Bold X</button><button data-pxsb="boldxy" aria-pressed="true">Bold X yellow</button></div></div>`)};
 ins();setTimeout(ins,1200);addEventListener("load",ins);
 const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;sc.classList.toggle("pxseal",SB==="seal");sc.classList.toggle("pxmono",SB==="mono");sc.classList.toggle("pxbx",SB==="boldx"||SB==="boldxy");sc.classList.toggle("pxbxy",SB==="boldxy");
  sc.querySelectorAll(".pxrat.tr").forEach(x=>{const v=parseFloat(x.dataset.v)||0;x.style.setProperty("--p",(v/5*100).toFixed(1)+"%")});
