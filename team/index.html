@@ -11274,6 +11274,32 @@ setTimeout(go,0);
 #scaler #screen.pxovi .pxwr .pxwta{font-size:14.5px!important}
 #scaler #screen.pxovi .pxwr .pxwta::placeholder{color:rgba(255,255,255,.5)}
 #scaler #screen.pxovi.pxbx .pxwr>.hd>.pxfav::before{width:82px!important;height:24px!important}
+/* REVIEW BOX v3: compact, corner-red border, icon, divider, tab glow */
+#scaler #screen.pxovi .pxwr{padding:12px 14px 14px!important;
+ background:radial-gradient(60% 70% at 0% 0%,rgba(210,24,24,.22),transparent 60%) padding-box,radial-gradient(55% 65% at 100% 100%,rgba(210,24,24,.22),transparent 62%) padding-box,linear-gradient(#0b0b0d,#0b0b0d) padding-box,
+ linear-gradient(135deg,rgba(240,50,40,.85),rgba(255,255,255,.10) 26%,rgba(255,255,255,.06) 50%,rgba(255,255,255,.10) 74%,rgba(240,50,40,.85)) border-box!important}
+#scaler #screen.pxovi .pxwr>.hd{min-height:28px}
+#scaler #screen.pxovi .pxwr>.hd b{display:inline-flex!important;align-items:center;gap:9px}
+#scaler #screen.pxovi .pxwr>.hd b::before{content:"";width:24px;height:24px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ff4a45'/%3E%3Cstop offset='1' stop-color='%23c5121e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M6 3h16a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H11l-5.2 4.3c-.7.6-1.8.1-1.8-.8V21a4 4 0 0 1-2-3.5V7a4 4 0 0 1 4-4Z' fill='url(%23g)'/%3E%3Cpath d='m14 7.2 1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5Z' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 6px rgba(220,30,30,.45))}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav .n{padding-left:9px!important;margin-left:3px!important;border-left:1px solid rgba(255,255,255,.18)!important}
+#scaler #screen.pxovi .pxwr .pxwst{margin:8px 0 0!important}
+#scaler #screen.pxovi .pxwr .pxwst button{width:42px!important;height:40px!important}
+#scaler #screen.pxovi .pxwr .pxwst svg{width:32px!important;height:32px!important}
+#scaler #screen.pxovi .pxwr .pxwsl{position:relative;margin:0 0 10px!important;font-size:11.5px!important}
+#scaler #screen.pxovi .pxwr .pxwsl::before{content:"";position:absolute;left:52px;right:52px;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent)}
+#scaler #screen.pxovi .pxwr .pxwin{border:1px solid transparent!important;box-shadow:none!important;background:linear-gradient(#1a1a1d,#1a1a1d) padding-box,linear-gradient(90deg,rgba(240,50,40,.75),rgba(255,255,255,.12) 30%,rgba(255,255,255,.12)) border-box!important}
+#scaler #screen.pxovi .pxwr .pxwin:not(.open){height:44px!important}
+#scaler #screen.pxovi .pxwr .pxwin::before{left:15px;width:17px;height:17px}
+/* whole Reviews tab: soft red ambience */
+#scaler #screen.pxovi #body:has(>.pxwr),#scaler #screen.pxovi .pxrvd:has(>.pxwr){background:radial-gradient(90% 260px at 0% 0%,rgba(200,20,20,.16),transparent 70%),radial-gradient(80% 320px at 100% 340px,rgba(200,20,20,.10),transparent 70%)!important}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav .n b::before{content:none!important;display:none!important}
+#scaler #screen.pxovi .pxwr>.hd>.pxfav .n b{display:inline-flex!important;gap:0!important}
+#scaler #screen.pxovi .pxwr>.hd>b{font-size:16px!important;gap:8px!important}
+#scaler #screen.pxovi .pxwr>.hd>b::before{width:22px!important;height:22px!important}
+#scaler #screen.pxovi .pxwr .pxwst{width:270px!important;margin:8px auto 0!important;display:flex!important;justify-content:space-between!important;gap:0!important}
+#scaler #screen.pxovi .pxwr .pxwsl{width:270px!important;margin:0 auto 10px!important}
+#scaler #screen.pxovi .pxwr .pxwsl span{width:42px!important}
+#scaler #screen.pxovi .pxwr .pxwsl::before{left:56px!important;right:56px!important}
 </style>
 <script>
 (()=>{
