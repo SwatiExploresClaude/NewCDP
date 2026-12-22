@@ -11171,6 +11171,17 @@ setTimeout(go,0);
 #scaler #screen #ldock .pxdcta *{color:#fff!important;-webkit-text-fill-color:#fff!important}
 #scaler #screen #ldock .pxdcta svg,#scaler #screen #ldock .pxdcta svg *{fill:#fff!important;stroke:#fff!important}
 #scaler #screen #ldock .pxdcta:active{background:rgba(255,255,255,.26)!important}
+/* MONOGRAM badge: gold XS tile + stacked XSTREAM / SCORE */
+#scaler #screen.pxmono .pxxb,#scaler #screen.pxmono #pg>.media>.pxrat.tr .pxxs,#scaler #screen.pxmono .pxmeter .mb{display:inline-flex!important;align-items:center!important;gap:5px!important;height:auto!important;padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;transform:none}
+#scaler #screen.pxmono .pxxb i,#scaler #screen.pxmono #pg>.media>.pxrat.tr .pxxs i,#scaler #screen.pxmono .pxmeter .mb i{display:grid!important;place-items:center;width:20px;height:20px;padding:0!important;border-radius:6px;background:linear-gradient(145deg,#ffe07a,#e9a816)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 3px rgba(0,0,0,.35);font-size:0!important;transform:none!important}
+#scaler #screen.pxmono .pxxb i::before,#scaler #screen.pxmono #pg>.media>.pxrat.tr .pxxs i::before,#scaler #screen.pxmono .pxmeter .mb i::before{content:"XS";font-size:9px;font-weight:900;font-style:italic;letter-spacing:-.02em;color:#2a1a00;line-height:1}
+#scaler #screen.pxmono .pxxb u,#scaler #screen.pxmono #pg>.media>.pxrat.tr .pxxs u,#scaler #screen.pxmono .pxmeter .mb u{display:flex!important;flex-direction:column;padding:0!important;background:none!important;font-size:0!important;line-height:1}
+#scaler #screen.pxmono .pxxb u::before,#scaler #screen.pxmono #pg>.media>.pxrat.tr .pxxs u::before,#scaler #screen.pxmono .pxmeter .mb u::before{content:"XSTREAM";font-size:8.5px;font-weight:900;letter-spacing:.09em;color:#fff;line-height:10px}
+#scaler #screen.pxmono .pxxb u::after,#scaler #screen.pxmono #pg>.media>.pxrat.tr .pxxs u::after,#scaler #screen.pxmono .pxmeter .mb u::after{content:"SCORE";font-size:7px;font-weight:800;letter-spacing:.26em;color:#f5c33b;line-height:9px}
+#scaler #screen.pxmono #pg>.media>.pxrat.tr .pxxs{margin-right:6px!important;padding-right:8px!important;border-right:1px solid rgba(255,255,255,.16)!important}
+/* review header (pseudo badge) */
+#scaler #screen.pxmono.pxovi .pxwr>.hd>.pxfav::before{content:"XS"!important;display:grid!important;place-items:center;width:20px;height:20px!important;padding:0!important;border-radius:6px!important;background:linear-gradient(145deg,#ffe07a,#e9a816)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)!important;color:#2a1a00!important;font-size:9px!important;font-weight:900!important;font-style:italic;letter-spacing:-.02em!important}
+#scaler #screen.pxmono.pxovi .pxwr>.hd>.pxfav::after{content:"XSTREAM\A SCORE"!important;white-space:pre;height:auto!important;margin:0 4px 0 0!important;padding:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#fff!important;font-size:7.5px!important;font-weight:900!important;letter-spacing:.09em!important;line-height:9px!important}
 </style>
 <script>
 (()=>{
@@ -12021,9 +12032,9 @@ document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 (()=>{
 let SB="pill";
 const ins=()=>{if(document.querySelector('#pxSb'))return;const rp=document.querySelector('#pxRp');if(!rp)return;
- rp.closest(".srow").insertAdjacentHTML("afterend",`<div class="srow"><span>Score badge<small>Xstream score branding: gold pill, or a round seal whose ring fills to the score</small></span><div class="seg sm" role="group" aria-label="Score badge" id="pxSb"><button data-pxsb="pill" aria-pressed="true">Pill</button><button data-pxsb="seal" aria-pressed="false">Seal</button></div></div>`)};
+ rp.closest(".srow").insertAdjacentHTML("afterend",`<div class="srow"><span>Score badge<small>Xstream score branding: gold pill, or a round seal whose ring fills to the score</small></span><div class="seg sm" role="group" aria-label="Score badge" id="pxSb"><button data-pxsb="pill" aria-pressed="true">Pill</button><button data-pxsb="seal" aria-pressed="false">Seal</button><button data-pxsb="mono" aria-pressed="false">Monogram</button></div></div>`)};
 ins();setTimeout(ins,1200);addEventListener("load",ins);
-const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;sc.classList.toggle("pxseal",SB==="seal");
+const run=()=>{const sc=document.querySelector("#screen");if(!sc)return;sc.classList.toggle("pxseal",SB==="seal");sc.classList.toggle("pxmono",SB==="mono");
  sc.querySelectorAll(".pxrat.tr").forEach(x=>{const v=parseFloat(x.dataset.v)||0;x.style.setProperty("--p",(v/5*100).toFixed(1)+"%")});
  sc.querySelectorAll(".pxfav").forEach(f=>{const v=parseFloat((f.querySelector(".n b")||{}).textContent)||0;f.style.setProperty("--p",(v/5*100).toFixed(1)+"%")})};
 window.addEventListener("click",e=>{const b=e.target.closest("[data-pxsb]");if(!b)return;SB=b.dataset.pxsb;document.querySelectorAll("[data-pxsb]").forEach(x=>x.setAttribute("aria-pressed",x===b));
