@@ -11368,6 +11368,10 @@ setTimeout(go,0);
 @keyframes pxwBorder{to{--pxwa:675deg}}
 @media (prefers-reduced-motion:reduce){#scaler #screen.pxovi.pxovi .pxwr::after{animation:none}}
 #scaler #screen.pxovi.pxovi .pxwr .pxwin{background:linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.07)),var(--pgt,#141416)!important}
+/* review card border: dark red base, moving red (no grey) */
+#scaler #screen.pxovi.pxovi .pxwr{background:radial-gradient(55% 75% at 0% 0%,rgba(225,30,30,.32),transparent 68%) padding-box,radial-gradient(55% 75% at 100% 100%,rgba(225,30,30,.30),transparent 68%) padding-box,linear-gradient(var(--pgt,#0a0a0b),var(--pgt,#0a0a0b)) padding-box,
+ linear-gradient(rgba(110,16,18,.85),rgba(110,16,18,.85)) border-box!important}
+#scaler #screen.pxovi.pxovi .pxwr::after{background:conic-gradient(from var(--pxwa),rgba(225,45,40,0) 0deg,rgba(225,45,40,.6) 40deg,rgba(225,45,40,0) 95deg,rgba(225,45,40,0) 180deg,rgba(225,45,40,.6) 220deg,rgba(225,45,40,0) 275deg,rgba(225,45,40,0) 360deg)!important}
 </style>
 <script>
 (()=>{
