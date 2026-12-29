@@ -7439,9 +7439,13 @@ function personHTML(name){const t=T[S.id];const me=(t.cast||[]).find(x=>x&&x[1]=
  const WP={"Game of Thrones":"assets/r/poster_got.jpg"};/* only titles we have real posters for */
  const work=feat.map(poster).join("")+(b&&b[2]?b[2].filter(f=>WP[f[1]]).map(f=>`<div class="pxp pxrp" aria-label="${esc(f[1])}, ${f[0]}"><span class="im" style="background-image:url(${WP[f[1]]})"></span></div>`).join(""):"");
  return `<div class="pxperson" role="dialog" aria-label="${esc(name)}"><header class="pph"><button data-pxpx aria-label="Back">${IX.back}</button><b>${esc(name)}</b><span></span></header>
-  <div class="ppb"><h2>${esc(name)}</h2><p class="ppbio">${esc(bio)}</p>
-  ${aw.length?`<div class="ppaw"><div class="pxrh"><b>Awards</b></div>${aw.map(a=>`<div class="ppa">${TROPHY}<span>${esc(a)}</span></div>`).join("")}</div>`:""}
-  <div class="pxrails"><section class="pxrl pxhg pxppg"><div class="pxrh"><b>Movies and shows</b></div><div class="pxrr">${work}</div></section>
+  <div class="ppb"><h2>${esc(name)}</h2>
+  <div class="pxrails">${(()=>{const feat=Object.keys(T).filter(k=>T[k].c!=="live"&&(T[k].portrait||T[k].art)&&(T[k].cast||[]).some(x=>x&&x[1]===name));const mv=feat.filter(k=>T[k].c!=="tv").map(poster).join("");
+   const tvx=b&&b[2]?b[2].filter(f=>WP[f[1]]).map(f=>`<div class="pxp pxrp" aria-label="${esc(f[1])}, ${f[0]}"><span class="im" style="background-image:url(${WP[f[1]]})"></span></div>`).join(""):"";
+   const tv=feat.filter(k=>T[k].c==="tv").map(poster).join("")+tvx;
+   const nm=(feat.filter(k=>T[k].c!=="tv").length),nt=(feat.filter(k=>T[k].c==="tv").length)+(tvx.match(/class="pxp/g)||[]).length;
+   const tabs=[["mv","Movies",nm,mv||`<p class="ppnone">No movies with ${esc(name.split(" ")[0])} on Xstream yet</p>`],["tv","TV shows",nt,tv||`<p class="ppnone">No TV shows with ${esc(name.split(" ")[0])} on Xstream yet</p>`]];
+   return `<section class="pxrl pxhg pxppg"><div class="pptabs" role="tablist">${tabs.map((x,i)=>`<button type="button" role="tab" data-pxpt="${x[0]}" aria-selected="${i===0}">${x[1]} <span>${x[2]}</span></button>`).join("")}</div>${tabs.map((x,i)=>`<div class="pxrr" data-pxpp="${x[0]}"${i?" hidden":""}>${x[3]}</div>`).join("")}</section>`})()}
   <section class="pxrl"><div class="pxrh"><b>Fans of ${esc(name.split(" ")[0])} also watch</b></div><div class="pxrr">${sim.map(poster).join("")}</div></section></div></div></div>`}
 function openPerson(name){const scr=$("#screen");$$(".pxperson",scr).forEach(x=>x.remove());scr.insertAdjacentHTML("beforeend",personHTML(name));const el=$(".pxperson",scr);requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("show")))}
 function closePerson(){const el=$("#screen .pxperson");if(!el)return;el.classList.remove("show");setTimeout(()=>el.remove(),320)}
@@ -11469,6 +11473,15 @@ setTimeout(go,0);
 #scaler #screen.pxtts.pxtts #pg>.media>.pxrat.tr>.spl .spt small{font-size:6.3px!important;letter-spacing:.3em!important;margin-top:1.5px!important;line-height:7.5px!important}
 #scaler #screen.pxtts.pxtts #pg>.media>.pxrat.tr>b{font-size:15px!important}
 #scaler #screen.pxtts.pxtts #pg>.media>.pxrat.tr>small{font-size:10.5px!important;margin-left:2px!important}
+/* cast page tabs */
+#scaler #screen .pxperson .pptabs{display:flex;gap:24px;margin:18px 0 14px;border-bottom:1px solid rgba(255,255,255,.12)}
+#scaler #screen .pxperson .pptabs button{position:relative;padding:0 0 10px;font-size:15px;font-weight:600;color:rgba(255,255,255,.55)}
+#scaler #screen .pxperson .pptabs button span{font-size:12px;font-weight:600;color:rgba(255,255,255,.4);margin-left:2px}
+#scaler #screen .pxperson .pptabs button[aria-selected="true"]{color:#fff}
+#scaler #screen .pxperson .pptabs button[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:#fff}
+#scaler #screen .pxperson .pxppg .pxrr[hidden]{display:none!important}
+#scaler #screen .pxperson .pxppg{margin-top:8px!important}
+#scaler #screen .pxperson .ppnone{grid-column:1/-1;margin:4px 0 8px;font-size:13.5px;color:rgba(255,255,255,.55)}
 </style>
 <script>
 (()=>{
@@ -12514,5 +12527,10 @@ let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
 const go=()=>{new MutationObserver(sched).observe(document.querySelector("#scaler")||document.body,{childList:true,subtree:true});run()};
 document.readyState==="loading"?addEventListener("DOMContentLoaded",go):go();
 })();
+</script>
+<script>
+/* cast page: Movies / TV shows tabs */
+window.addEventListener("click",e=>{const t=e.target.closest("#screen .pxperson [data-pxpt]");if(!t)return;e.stopImmediatePropagation();const sec=t.closest(".pxppg");
+ sec.querySelectorAll("[data-pxpt]").forEach(x=>x.setAttribute("aria-selected",x===t));sec.querySelectorAll("[data-pxpp]").forEach(p=>p.hidden=p.dataset.pxpp!==t.dataset.pxpt)},true);
 </script>
 </body></html>
